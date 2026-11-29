@@ -316,5 +316,260 @@ addVisuals([
    }
   ],
   "caption": "Pre-trained AI services need no ML expertise; SageMaker AI is for building your own models."
+ },
+ {
+  "id": "ml-pipeline",
+  "kind": "compare",
+  "title": "Phases of the ML lifecycle",
+  "columns": [
+   {
+    "id": "goal",
+    "label": "Business goal"
+   },
+   {
+    "id": "frame",
+    "label": "ML problem framing"
+   },
+   {
+    "id": "data",
+    "label": "Data processing"
+   },
+   {
+    "id": "develop",
+    "label": "Model development"
+   },
+   {
+    "id": "deploy",
+    "label": "Deployment"
+   },
+   {
+    "id": "monitor",
+    "label": "Monitoring"
+   }
+  ],
+  "rows": [
+   {
+    "label": "What happens",
+    "cells": [
+     "Define the problem, the value and how success is measured",
+     "Decide what to predict (the label) and which metric to optimize",
+     "Collect, clean and prepare data; feature engineering",
+     "Train, tune and evaluate models",
+     "Put the model behind an endpoint or batch job to make predictions",
+     "Watch quality and drift; trigger retraining"
+    ],
+    "key": true
+   },
+   {
+    "label": "AWS example",
+    "cells": [
+     "Amazon Quick dashboards of business data",
+     "Workshops with business and data teams",
+     "Amazon S3, AWS Glue, AWS Glue DataBrew",
+     "Amazon SageMaker AI training jobs",
+     "SageMaker AI endpoints, Amazon Bedrock",
+     "SageMaker Model Monitor, Amazon CloudWatch"
+    ]
+   }
+  ],
+  "caption": "The phases form a loop: monitoring results feed back into data processing and retraining."
+ },
+ {
+  "id": "model-sources",
+  "kind": "compare",
+  "title": "Where a model comes from and how it is served",
+  "columns": [
+   {
+    "id": "managed",
+    "label": "Managed API (Amazon Bedrock)"
+   },
+   {
+    "id": "jumpstart",
+    "label": "Open source pre-trained (SageMaker JumpStart)"
+   },
+   {
+    "id": "selfhost",
+    "label": "Self-hosted endpoint (SageMaker AI)"
+   },
+   {
+    "id": "custom",
+    "label": "Custom model trained from scratch"
+   }
+  ],
+  "rows": [
+   {
+    "label": "What it is",
+    "cells": [
+     "Call FMs from Amazon and other providers through one API; no servers",
+     "Ready pre-trained models you deploy and can fine-tune in your account",
+     "You pick the instances and container that serve your model",
+     "You collect data and train a model of your own design"
+    ],
+    "key": true
+   },
+   {
+    "label": "Tradeoff",
+    "cells": [
+     "Fastest start, pay per use, less control over hosting",
+     "Quick start with more control; you pay for the instances",
+     "Most control over hardware and network; you size and scale it",
+     "Most data, time and cost; full control of the model"
+    ]
+   }
+  ],
+  "caption": "Start from a pre-trained model when you can; train from scratch only for unique needs and data."
+ },
+ {
+  "id": "aws-ai-tools",
+  "kind": "compare",
+  "title": "AWS tools along the AI lifecycle",
+  "columns": [
+   {
+    "id": "bedrock",
+    "label": "Amazon Bedrock"
+   },
+   {
+    "id": "quick",
+    "label": "Amazon Quick"
+   },
+   {
+    "id": "kiro",
+    "label": "Kiro"
+   },
+   {
+    "id": "sagemaker",
+    "label": "Amazon SageMaker AI"
+   },
+   {
+    "id": "jumpstart",
+    "label": "SageMaker JumpStart"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Use it to",
+    "cells": [
+     "Build GenAI apps with foundation models through one API",
+     "Ask questions, analyze data, build dashboards, automate tasks and do research with AI agents",
+     "Turn prompts into specs, then code, docs and tests with AI agents",
+     "Build, train, tune, deploy and monitor ML models",
+     "Start from pre-trained and open source models"
+    ],
+    "key": true
+   },
+   {
+    "label": "Who uses it",
+    "cells": [
+     "Developers",
+     "Business users; no ML expertise needed",
+     "Developers",
+     "Data scientists and ML engineers",
+     "Data scientists and developers"
+    ]
+   }
+  ],
+  "caption": "Quick for business users, Kiro for coding, Bedrock for GenAI apps, SageMaker AI for custom ML."
+ },
+ {
+  "id": "mlops-concepts",
+  "kind": "compare",
+  "title": "MLOps concepts",
+  "columns": [
+   {
+    "id": "experiment",
+    "label": "Experimentation"
+   },
+   {
+    "id": "repeat",
+    "label": "Repeatable processes"
+   },
+   {
+    "id": "scale",
+    "label": "Scalable systems"
+   },
+   {
+    "id": "debt",
+    "label": "Technical debt"
+   },
+   {
+    "id": "ready",
+    "label": "Production readiness"
+   },
+   {
+    "id": "monitor",
+    "label": "Model monitoring"
+   },
+   {
+    "id": "retrain",
+    "label": "Re-training"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Means",
+    "cells": [
+     "Try and track many runs: data, code, parameters, results",
+     "Pipelines that run the same steps the same way every time",
+     "Infrastructure that grows with data and traffic",
+     "Hidden cost of manual, one-off and undocumented work",
+     "Tested, secure, observable and approved before release",
+     "Watch data drift and model quality after release",
+     "Train again on fresh data when quality drops or on a schedule"
+    ],
+    "key": true
+   }
+  ],
+  "caption": "MLOps applies DevOps ideas to ML so models move from experiment to production and stay good."
+ },
+ {
+  "id": "model-metrics",
+  "kind": "compare",
+  "title": "Model metrics and business metrics",
+  "columns": [
+   {
+    "id": "accuracy",
+    "label": "Accuracy"
+   },
+   {
+    "id": "precision",
+    "label": "Precision"
+   },
+   {
+    "id": "recall",
+    "label": "Recall"
+   },
+   {
+    "id": "f1",
+    "label": "F1 score"
+   },
+   {
+    "id": "business",
+    "label": "Business metrics"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Measures",
+    "cells": [
+     "Share of all predictions that are correct",
+     "Of the items flagged positive, how many really are",
+     "Of the real positives, how many were found",
+     "Harmonic mean of precision and recall",
+     "Cost per user, development cost, customer feedback, ROI"
+    ],
+    "key": true
+   },
+   {
+    "label": "Use when",
+    "cells": [
+     "Classes are balanced",
+     "False alarms are costly (good email marked as spam)",
+     "Missing a positive is costly (missed fraud or disease)",
+     "You need one score that balances both, often on imbalanced data",
+     "Deciding if the model is worth it to the business"
+    ]
+   }
+  ],
+  "caption": "Accuracy misleads when one class is rare; pair model metrics with business metrics."
  }
 ]);
