@@ -1,6 +1,6 @@
 # Writing an explainer
 
-An explainer is a visual essay in `data/explainers/<id>.js`, registered with `addExplainers([...])` and listed in `data/manifest.js`.
+An explainer is a visual essay, written as an `addExplainers([...])` file and loaded into `data/content.db` with `sim import`.
 
 ## Page order
 

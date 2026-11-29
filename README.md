@@ -9,18 +9,31 @@ Offline study and exam simulator for cloud certifications. First certification: 
 
 ## Run
 
+Needs Rust (MSVC toolchain). From `simulation/`:
+
 ```
-cd simulation
-uv run --no-project tools/serve.py
+cargo run --release --manifest-path server/Cargo.toml -- serve
 ```
 
-Open http://127.0.0.1:8000. Progress is saved in the browser (localStorage).
+Open http://localhost:8000. Content is in `simulation/data/content.db` (SQLite, read through rusqlite). Progress is saved in `simulation/data/progress.db` (not committed) and in the browser.
+
+## Content
+
+New content files (`addQuestions([...]);` and the other add* formats) are loaded with:
+
+```
+cargo run --release --manifest-path server/Cargo.toml -- import --cert <id> <file.js>...
+cargo run --release --manifest-path server/Cargo.toml -- stats
+```
+
+An existing id is updated in place.
 
 ## Checks
 
 ```
 uv run tools/validate.py
 uv run tools/check_refs.py
+cargo test --release --manifest-path server/Cargo.toml
 ```
 
 Adding another certification: see `simulation/docs/certifications.md`.

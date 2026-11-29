@@ -1,8 +1,8 @@
 # Projects
 
 A project is an AWS solution told in 7 scenes on an isometric diagram: `#/projects/<id>/<scene>`.
-One file per project in `data/projects/<id>.js`, listed in `data/manifest.js`, calling `addProjects([...])`.
-Projects not built yet are stubs in `data/projects/planned.js` (`addProjectStubs`: id, tag, track, domain, title, icons, skills); delete the stub when the project file is added. `validate.py` prints how many of the 107 skills built and planned projects cover.
+Each project is written as an `addProjects([...])` file and loaded into `data/content.db` with `sim import`.
+Projects not built yet are stubs (`addProjectStubs`: id, tag, track, domain, title, icons, skills); importing the project removes the stub with the same id. `validate.py` prints how many of the 107 skills built and planned projects cover.
 
 ## Fields
 

@@ -1,3 +1,4 @@
+-- Schema of data/content.db (reference; the database is committed and changed with `sim import`).
 -- Content of all credentials. Each row keeps the full object in `json`; the other columns are for queries and order.
 CREATE TABLE certifications(id TEXT PRIMARY KEY, pos INTEGER NOT NULL, json TEXT NOT NULL);
 CREATE TABLE roles(id TEXT PRIMARY KEY, pos INTEGER NOT NULL, json TEXT NOT NULL);

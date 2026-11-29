@@ -34,10 +34,6 @@ pub fn init_progress(conn: &Connection) -> rusqlite::Result<()> {
     conn.execute_batch("CREATE TABLE IF NOT EXISTS progress(key TEXT PRIMARY KEY, value TEXT NOT NULL, updated INTEGER NOT NULL);")
 }
 
-pub fn create_schema(conn: &Connection) -> rusqlite::Result<()> {
-    conn.execute_batch(include_str!("../schema.sql"))
-}
-
 fn text(v: &Value, key: &str) -> String {
     v[key].as_str().unwrap_or_default().to_string()
 }
@@ -60,6 +56,12 @@ pub fn put_item(tx: &Transaction, cert: &str, kind: &str, pos: i64, item: &Value
          ON CONFLICT(cert, kind, id) DO UPDATE SET json = excluded.json",
         params![cert, kind, text(item, "id"), pos, item.to_string()],
     )?;
+    Ok(())
+}
+
+/// Remove one item, for example the stub of a project that is now built.
+pub fn delete_item(tx: &Transaction, cert: &str, kind: &str, id: &str) -> rusqlite::Result<()> {
+    tx.execute("DELETE FROM items WHERE cert = ?1 AND kind = ?2 AND id = ?3", params![cert, kind, id])?;
     Ok(())
 }
 
