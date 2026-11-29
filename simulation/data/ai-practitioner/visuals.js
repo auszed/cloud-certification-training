@@ -1884,5 +1884,92 @@ addVisuals([
    }
   ],
   "caption": "Combine automated metrics with human review."
+ },
+ {
+  "id": "transparency",
+  "kind": "compare",
+  "title": "Transparent and explainable models",
+  "columns": [
+   {
+    "id": "transparent",
+    "label": "Transparent model"
+   },
+   {
+    "id": "opaque",
+    "label": "Opaque (black box) model"
+   },
+   {
+    "id": "cards",
+    "label": "SageMaker Model Cards"
+   },
+   {
+    "id": "evals",
+    "label": "Bedrock Evaluations"
+   },
+   {
+    "id": "open",
+    "label": "Open source models and data"
+   }
+  ],
+  "rows": [
+   {
+    "label": "What it gives",
+    "cells": [
+     "You can see how inputs lead to outputs, for example a decision tree or linear model",
+     "Hard to see why it gave an output, for example a large neural network",
+     "One place to document intended use, risk rating, training details and evaluation results",
+     "Scores for quality, safety and accuracy that show how a model behaves",
+     "Weights, code, data and licenses that others can inspect"
+    ],
+    "key": true
+   },
+   {
+    "label": "Tradeoff",
+    "cells": [
+     "Easier to explain; may be less accurate on complex tasks",
+     "Often more accurate; needs extra tools to explain",
+     "Must be kept up to date",
+     "Shows behavior, not inner reasons",
+     "Openness helps audits but can also help misuse"
+    ]
+   }
+  ],
+  "caption": "More interpretable models are easier to trust but can perform worse; measure both."
+ },
+ {
+  "id": "human-centered",
+  "kind": "compare",
+  "title": "Human-centered design for explainable AI",
+  "columns": [
+   {
+    "id": "disclose",
+    "label": "Tell users it is AI"
+   },
+   {
+    "id": "why",
+    "label": "Explain decisions"
+   },
+   {
+    "id": "feedback",
+    "label": "Feedback mechanisms"
+   },
+   {
+    "id": "override",
+    "label": "Human review and override"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Example",
+    "cells": [
+     "A label that the answer was written by AI",
+     "Show the main reasons or sources behind a result",
+     "Thumbs up or down, report a problem",
+     "A person can check and change an AI decision"
+    ],
+    "key": true
+   }
+  ],
+  "caption": "People should understand, question and correct AI decisions that affect them."
  }
 ]);
