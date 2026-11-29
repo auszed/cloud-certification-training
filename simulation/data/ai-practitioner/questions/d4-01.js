@@ -634,7 +634,7 @@ addQuestions([
    "Wrong: chunking splits documents."
   ],
   "refs": [
-   "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-detect-data-bias.html"
+   "https://aws.amazon.com/ai/responsible-ai/"
   ],
   "visual": {
    "use": "dataset-traits",
@@ -813,7 +813,7 @@ addQuestions([
    "Wrong: throughput is not shown."
   ],
   "refs": [
-   "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-detect-data-bias.html"
+   "https://aws.amazon.com/ai/responsible-ai/"
   ],
   "visual": {
    "use": "bias-variance",
@@ -887,7 +887,7 @@ addQuestions([
    "Wrong: batch makes predictions."
   ],
   "refs": [
-   "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-detect-data-bias.html"
+   "https://aws.amazon.com/ai/responsible-ai/"
   ],
   "visual": {
    "use": "bias-detection",
@@ -975,7 +975,7 @@ addQuestions([
   "type": "multi",
   "question": "Which TWO help detect bias in an ML model? (Select TWO.)",
   "options": [
-   "Bias metrics from Amazon SageMaker Clarify",
+   "Standard bias metrics, such as disparate impact, per group",
    "Comparing results across subgroups",
    "Raising the temperature",
    "Adding Amazon CloudFront",
@@ -986,7 +986,7 @@ addQuestions([
    1
   ],
   "hint": "Measure by group.",
-  "explanation": "SageMaker Clarify computes bias metrics, and subgroup analysis compares results by group.",
+  "explanation": "Standard bias metrics are formulas computed from labels and predictions for each group, and subgroup analysis compares results by group.",
   "optionNotes": [
    "Correct: bias metrics.",
    "Correct: subgroup analysis.",
@@ -995,12 +995,13 @@ addQuestions([
    "Wrong: cost tracking."
   ],
   "refs": [
-   "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-detect-data-bias.html"
+   "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-availability-change.html",
+   "https://aws.amazon.com/ai/responsible-ai/"
   ],
   "visual": {
    "use": "bias-detection",
    "map": [
-    "clarify",
+    "metrics",
     "subgroup",
     null,
     null,

@@ -1867,8 +1867,8 @@ addVisuals([
     "label": "Subgroup analysis"
    },
    {
-    "id": "clarify",
-    "label": "SageMaker Clarify"
+    "id": "metrics",
+    "label": "Bias metrics"
    }
   ],
   "rows": [
@@ -1878,7 +1878,7 @@ addVisuals([
      "Check labels for errors and disagreement between labelers",
      "People review samples of outputs for unfair or untrue content",
      "Compare metrics for each group, such as age or region",
-     "Computes bias metrics on data and models and explains predictions"
+     "Standard formulas, such as disparate impact, computed per group from labels and predictions"
     ],
     "key": true
    }
