@@ -1474,5 +1474,182 @@ addVisuals([
    }
   ],
   "caption": "Point production at a saved version so later edits do not change live behavior until tested."
+ },
+ {
+  "id": "finetune-methods",
+  "kind": "compare",
+  "title": "Ways to adapt an FM by training",
+  "columns": [
+   {
+    "id": "instruction",
+    "label": "Instruction tuning"
+   },
+   {
+    "id": "domain",
+    "label": "Domain adaptation"
+   },
+   {
+    "id": "transfer",
+    "label": "Transfer learning"
+   },
+   {
+    "id": "cpt",
+    "label": "Continued pre-training"
+   },
+   {
+    "id": "rlhf",
+    "label": "RLHF"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Data",
+    "cells": [
+     "Examples of instructions and good responses",
+     "Text or examples from one field, such as law or medicine",
+     "A model trained on one task, plus data for a related task",
+     "Large amounts of unlabeled domain text",
+     "Human rankings of model responses"
+    ],
+    "key": true
+   },
+   {
+    "label": "Result",
+    "cells": [
+     "Follows instructions better",
+     "Knows the field's terms and style",
+     "Learns the new task faster with less data",
+     "Absorbs new domain knowledge",
+     "Responses closer to what people prefer"
+    ]
+   }
+  ],
+  "caption": "All of these change the model's weights; prompting and RAG do not."
+ },
+ {
+  "id": "finetune-data",
+  "kind": "compare",
+  "title": "Preparing data to fine-tune an FM",
+  "columns": [
+   {
+    "id": "curation",
+    "label": "Curation"
+   },
+   {
+    "id": "governance",
+    "label": "Governance"
+   },
+   {
+    "id": "size",
+    "label": "Size"
+   },
+   {
+    "id": "labeling",
+    "label": "Labeling"
+   },
+   {
+    "id": "represent",
+    "label": "Representativeness"
+   },
+   {
+    "id": "rlhf",
+    "label": "Human feedback"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Means",
+    "cells": [
+     "Remove duplicates, errors and low-quality examples",
+     "Track sources, rights, consent and sensitive data",
+     "Enough examples for the task; quality beats quantity",
+     "Accurate, consistent answers for each example",
+     "Covers all the users, cases and groups the model will serve",
+     "People rate or rank outputs to guide training (RLHF)"
+    ],
+    "key": true
+   }
+  ],
+  "caption": "A small, clean, representative dataset usually beats a large, messy one."
+ },
+ {
+  "id": "app-eval",
+  "kind": "compare",
+  "title": "Evaluating apps built on FMs",
+  "columns": [
+   {
+    "id": "rag",
+    "label": "RAG application"
+   },
+   {
+    "id": "agent",
+    "label": "Agent"
+   },
+   {
+    "id": "workflow",
+    "label": "Workflow"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Check",
+    "cells": [
+     "Is the retrieved context relevant, and is the answer correct and faithful to it?",
+     "Does the agent pick the right tools and complete the task?",
+     "Does each step produce the right output, and does the whole flow succeed?"
+    ],
+    "key": true
+   },
+   {
+    "label": "AWS help",
+    "cells": [
+     "Amazon Bedrock RAG evaluations",
+     "Amazon Bedrock AgentCore Evaluations",
+     "Test sets, logs and traces for each step"
+    ]
+   }
+  ],
+  "caption": "Evaluate the whole application, not only the model."
+ },
+ {
+  "id": "alignment-metrics",
+  "kind": "compare",
+  "title": "Is the AI app meeting business goals?",
+  "columns": [
+   {
+    "id": "completion",
+    "label": "Task completion rate"
+   },
+   {
+    "id": "satisfaction",
+    "label": "User satisfaction"
+   },
+   {
+    "id": "cpi",
+    "label": "Cost per interaction"
+   },
+   {
+    "id": "productivity",
+    "label": "Productivity"
+   },
+   {
+    "id": "engagement",
+    "label": "User engagement"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Measures",
+    "cells": [
+     "Share of requests fully resolved",
+     "Ratings and survey scores from users",
+     "Total cost divided by the number of interactions",
+     "Time or effort saved per task",
+     "How often and how long people use it"
+    ],
+    "key": true
+   }
+  ],
+  "caption": "Pair quality metrics such as ROUGE with business metrics such as task completion and cost per interaction."
  }
 ]);
