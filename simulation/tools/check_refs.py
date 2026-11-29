@@ -1,0 +1,47 @@
+# /// script
+# requires-python = ">=3.12"
+# ///
+"""Check that every AWS docs link in the content exists (needs internet). Run: uv run tools/check_refs.py
+
+docs.aws.amazon.com answers 200 even for missing .html pages, so each link is checked through its .md twin.
+"""
+import json
+import re
+import urllib.error
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent / "data"
+
+
+def links():
+    found = set()
+    for path in ROOT.rglob("*.js"):
+        found.update(re.findall(r'"(https://(?:docs\.)?aws\.amazon\.com/[^"#?]+)', path.read_text(encoding="utf-8")))
+    return sorted(found)
+
+
+def status(url):
+    probe = url[:-5] + ".md" if url.startswith("https://docs.aws.amazon.com/") and url.endswith(".html") else url
+    req = urllib.request.Request(probe, method="GET", headers={"User-Agent": "mla-sim-linkcheck"})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            return url, resp.status
+    except urllib.error.HTTPError as e:
+        return url, e.code
+    except urllib.error.URLError as e:
+        return url, str(e.reason)
+
+
+def main():
+    urls = links()
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        results = list(pool.map(status, urls))
+    bad = [(u, s) for u, s in results if s != 200]
+    for u, s in bad:
+        print(f"BROKEN {s}: {u}")
+    print(json.dumps({"checked": len(urls), "broken": len(bad)}))
+
+
+main()
