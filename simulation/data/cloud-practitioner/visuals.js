@@ -1096,5 +1096,232 @@ addVisuals([
    }
   ],
   "caption": "Load balancers send traffic only to healthy targets in one or more Availability Zones."
+ },
+ {
+  "id": "db-hosting",
+  "kind": "compare",
+  "title": "Database on EC2 compared with a managed database",
+  "columns": [
+   {
+    "id": "ec2db",
+    "label": "Database on Amazon EC2"
+   },
+   {
+    "id": "managed",
+    "label": "Managed database (Amazon RDS)"
+   }
+  ],
+  "rows": [
+   {
+    "label": "You manage",
+    "cells": [
+     "OS, database software, patching, backups, scaling, high availability",
+     "Schema, queries, users and access, application optimization"
+    ],
+    "key": true
+   },
+   {
+    "label": "AWS manages",
+    "cells": [
+     "Hardware and host only",
+     "Backups, software patching, failure detection and recovery, scaling, high availability"
+    ]
+   },
+   {
+    "label": "Pick it when",
+    "cells": [
+     "You need full control or an engine or setting RDS does not offer",
+     "You want less admin work with a supported engine"
+    ]
+   }
+  ],
+  "caption": "Managed databases move routine database administration to AWS."
+ },
+ {
+  "id": "db-types",
+  "kind": "compare",
+  "title": "Database types on AWS",
+  "columns": [
+   {
+    "id": "rds",
+    "label": "Amazon RDS"
+   },
+   {
+    "id": "aurora",
+    "label": "Amazon Aurora"
+   },
+   {
+    "id": "dynamodb",
+    "label": "Amazon DynamoDB"
+   },
+   {
+    "id": "elasticache",
+    "label": "Amazon ElastiCache"
+   },
+   {
+    "id": "dms",
+    "label": "AWS DMS and AWS SCT"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Type",
+    "cells": [
+     "Relational (SQL)",
+     "Relational, MySQL- and PostgreSQL-compatible",
+     "NoSQL key-value and document, serverless",
+     "In-memory cache and data store",
+     "Migration tools"
+    ],
+    "key": true
+   },
+   {
+    "label": "Good for",
+    "cells": [
+     "Db2, MariaDB, SQL Server, MySQL, Oracle, PostgreSQL apps",
+     "High-performance relational apps; storage grows automatically",
+     "Single-digit millisecond performance at any scale",
+     "Microsecond-speed caching to take load off a database",
+     "DMS moves data (one-time or ongoing); SCT converts schemas between engines"
+    ]
+   }
+  ],
+  "caption": "Tables with relationships: relational. Huge scale with simple keys: DynamoDB. Repeated reads: cache."
+ },
+ {
+  "id": "vpc-parts",
+  "kind": "compare",
+  "title": "Parts of a VPC",
+  "columns": [
+   {
+    "id": "vpc",
+    "label": "VPC"
+   },
+   {
+    "id": "subnet",
+    "label": "Subnet"
+   },
+   {
+    "id": "igw",
+    "label": "Internet gateway"
+   },
+   {
+    "id": "nat",
+    "label": "NAT gateway"
+   },
+   {
+    "id": "rt",
+    "label": "Route table"
+   }
+  ],
+  "rows": [
+   {
+    "label": "What it is",
+    "cells": [
+     "A logically isolated virtual network you define",
+     "A range of IP addresses in one Availability Zone",
+     "Connects the VPC to the internet",
+     "Lets private instances reach out without being reachable from outside",
+     "Rules that decide where network traffic goes"
+    ],
+    "key": true
+   },
+   {
+    "label": "Example",
+    "cells": [
+     "A separate network for each workload",
+     "Public subnet for web servers, private subnet for the database",
+     "Users reach a public web server",
+     "A private server downloads software updates",
+     "Send internet traffic to the internet gateway"
+    ]
+   }
+  ],
+  "caption": "Public subnets route to an internet gateway; private subnets do not."
+ },
+ {
+  "id": "network-security",
+  "kind": "compare",
+  "title": "Security groups and network ACLs",
+  "columns": [
+   {
+    "id": "sg",
+    "label": "Security group"
+   },
+   {
+    "id": "nacl",
+    "label": "Network ACL"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Works at",
+    "cells": [
+     "Instance level",
+     "Subnet level"
+    ],
+    "key": true
+   },
+   {
+    "label": "Rules",
+    "cells": [
+     "Allow rules only",
+     "Allow and deny rules, checked in number order"
+    ]
+   },
+   {
+    "label": "Return traffic",
+    "cells": [
+     "Allowed automatically (stateful)",
+     "Must be allowed explicitly (stateless)"
+    ]
+   }
+  ],
+  "caption": "Security groups are the main control; network ACLs add coarse, stateless control for a subnet."
+ },
+ {
+  "id": "connectivity",
+  "kind": "compare",
+  "title": "DNS and connections to AWS",
+  "columns": [
+   {
+    "id": "route53",
+    "label": "Amazon Route 53"
+   },
+   {
+    "id": "s2svpn",
+    "label": "AWS Site-to-Site VPN"
+   },
+   {
+    "id": "clientvpn",
+    "label": "AWS Client VPN"
+   },
+   {
+    "id": "dx",
+    "label": "AWS Direct Connect"
+   }
+  ],
+  "rows": [
+   {
+    "label": "What it does",
+    "cells": [
+     "DNS: register domains, route users, check health",
+     "Encrypted IPsec tunnels between your network and a VPC over the internet",
+     "Lets individual users connect securely from anywhere",
+     "A private fiber connection from your network to AWS"
+    ],
+    "key": true
+   },
+   {
+    "label": "Pick it when",
+    "cells": [
+     "Point example.com at your app, fail over, route by latency or location",
+     "Quick, low-cost secure link to an office",
+     "Remote staff need access to private resources",
+     "Consistent performance that bypasses internet providers"
+    ]
+   }
+  ],
+  "caption": "VPN is fast to set up over the internet; Direct Connect is a dedicated private line."
  }
 ]);

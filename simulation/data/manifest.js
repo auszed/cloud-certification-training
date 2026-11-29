@@ -103,5 +103,6 @@ App.manifests['cloud-practitioner'] = [
   'cloud-practitioner/questions/d2-01.js',
   'cloud-practitioner/questions/d2-02.js',
   'cloud-practitioner/questions/d3-01.js',
+  'cloud-practitioner/questions/d3-02.js',
   'cloud-practitioner/planned.js',
 ];
