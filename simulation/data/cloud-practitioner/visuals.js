@@ -1950,5 +1950,188 @@ addVisuals([
    }
   ],
   "caption": "Plan with the calculator, control with Budgets, analyze with Cost Explorer, detail with CUR, group with tags."
+ },
+ {
+  "id": "aws-resources",
+  "kind": "compare",
+  "title": "Where to find AWS technical information",
+  "columns": [
+   {
+    "id": "docs",
+    "label": "AWS documentation"
+   },
+   {
+    "id": "wp",
+    "label": "AWS whitepapers"
+   },
+   {
+    "id": "blogs",
+    "label": "AWS blogs"
+   },
+   {
+    "id": "pg",
+    "label": "AWS Prescriptive Guidance"
+   },
+   {
+    "id": "kc",
+    "label": "AWS Knowledge Center"
+   },
+   {
+    "id": "repost",
+    "label": "AWS re:Post"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Gives",
+    "cells": [
+     "User guides and API references for each service",
+     "In-depth papers on architecture, security and pricing",
+     "Articles on new features and how-tos",
+     "Strategies, guides and patterns from AWS and AWS Partners to speed up adoption and modernization",
+     "Answers to the most common questions and problems",
+     "Community questions and answers, with AWS experts"
+    ],
+    "key": true
+   },
+   {
+    "label": "Where",
+    "cells": [
+     "docs.aws.amazon.com",
+     "aws.amazon.com/whitepapers",
+     "aws.amazon.com/blogs",
+     "aws.amazon.com/prescriptive-guidance",
+     "Knowledge Center articles on re:Post",
+     "repost.aws"
+    ]
+   }
+  ],
+  "caption": "All official resources live on AWS websites; re:Post is the community site run by AWS."
+ },
+ {
+  "id": "support-plans",
+  "kind": "compare",
+  "title": "AWS Support plans and health tools",
+  "columns": [
+   {
+    "id": "basic",
+    "label": "Basic"
+   },
+   {
+    "id": "bsplus",
+    "label": "Business Support+"
+   },
+   {
+    "id": "enterprise",
+    "label": "Enterprise Support"
+   },
+   {
+    "id": "unified",
+    "label": "Unified Operations"
+   },
+   {
+    "id": "ta",
+    "label": "Trusted Advisor"
+   },
+   {
+    "id": "health",
+    "label": "AWS Health Dashboard"
+   },
+   {
+    "id": "healthapi",
+    "label": "AWS Health API"
+   }
+  ],
+  "rows": [
+   {
+    "label": "What you get",
+    "cells": [
+     "Account and billing help, forums, service health checks, documentation",
+     "24x7 Cloud Support Engineers, 500+ Trusted Advisor checks, third-party software help",
+     "Everything in Business Support+, a designated TAM, business reviews",
+     "A designated TAM and Domain Specialist Engineer, critical workload reviews",
+     "Checks for cost, security, fault tolerance, performance and limits",
+     "Events about AWS services and your resources, for all customers, no setup",
+     "Programmatic access to AWS Health events"
+    ],
+    "key": true
+   },
+   {
+    "label": "Note",
+    "cells": [
+     "Included for every customer",
+     "Paid plan",
+     "Paid plan",
+     "Highest level",
+     "Basic gets limit checks and some security and fault tolerance checks",
+     "Ready to use in the console",
+     "Needs Business Support+, Enterprise or Unified Operations"
+    ]
+   }
+  ],
+  "caption": "Developer, Business and Enterprise On-Ramp support end on January 1, 2027."
+ },
+ {
+  "id": "partners",
+  "kind": "compare",
+  "title": "Partners, Marketplace and AWS help",
+  "columns": [
+   {
+    "id": "apn",
+    "label": "AWS Partner Network"
+   },
+   {
+    "id": "isv",
+    "label": "ISV"
+   },
+   {
+    "id": "si",
+    "label": "System integrator"
+   },
+   {
+    "id": "mp",
+    "label": "AWS Marketplace"
+   },
+   {
+    "id": "ps",
+    "label": "AWS Professional Services"
+   },
+   {
+    "id": "sa",
+    "label": "AWS solutions architects"
+   },
+   {
+    "id": "ts",
+    "label": "AWS Trust & Safety"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Role",
+    "cells": [
+     "Global community of partners that build, market and sell offerings; partners get training, events and benefits",
+     "Independent software vendor that builds and sells software",
+     "Partner that designs, builds and runs solutions for customers",
+     "Catalog to find, buy and deploy third-party software, data and services; private marketplace governs what users can buy",
+     "AWS experts who help customers reach business outcomes",
+     "Technical experts who guide architecture and design",
+     "Team that handles reports of abuse from AWS resources"
+    ],
+    "key": true
+   },
+   {
+    "label": "Example",
+    "cells": [
+     "A consulting firm joins to get AWS training and certification",
+     "A security vendor lists its firewall",
+     "A partner migrates a company's data center",
+     "Buy a SaaS tool on the AWS bill; licenses tracked as entitlements",
+     "A large migration program",
+     "Review a design for a new workload",
+     "Report a phishing site hosted on AWS"
+    ]
+   }
+  ],
+  "caption": "Abuse goes to Trust & Safety, not AWS Support."
  }
 ]);
