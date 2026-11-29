@@ -1,6 +1,7 @@
 /* Progress persistence in localStorage, one save per certification, with JSON export and import. */
 App.store = {
   CERT_KEY: 'examSim.cert',
+  ROLE_KEY: 'examSim.role',
   cert: null,
   data: null,
 
@@ -42,6 +43,11 @@ App.store = {
     if (id) localStorage.setItem(this.CERT_KEY, id);
     else localStorage.removeItem(this.CERT_KEY);
   },
+
+  /** The chosen job role id, shared by all credentials. */
+  role() { return localStorage.getItem(this.ROLE_KEY); },
+
+  chooseRole(id) { localStorage.setItem(this.ROLE_KEY, id); },
 
   save() {
     localStorage.setItem(this.key(), JSON.stringify(this.data));

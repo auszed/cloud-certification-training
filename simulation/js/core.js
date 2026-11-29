@@ -27,6 +27,7 @@ function addExplainerStubs(list) { App.explainerStubs.push(...list); }
 function addProjects(list) { App.projects.push(...list); }
 function addProjectStubs(list) { App.projectStubs.push(...list); }
 function addCertifications(list) { App.certifications = list; }
+function addRoles(list) { App.roles = list; }
 
 /** Create an element. Strings become text nodes; `on*` attributes become listeners. */
 App.h = function (tag, attrs, ...kids) {

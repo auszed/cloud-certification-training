@@ -58,21 +58,59 @@ App.chooseCert = function (id) {
   location.reload();
 };
 
-/** Home before a certification is chosen: one card per certification; choosing one opens its simulator. */
+/** Order of the level groups on the picker. */
+App.CERT_LEVELS = ['Business', 'Foundational', 'Associate', 'Professional', 'Specialty', 'Microcredential'];
+
+/** Own-drawn badge: a hexagon for certifications, a circle for microcredentials, coloured by level. */
+App.certBadge = function (c) {
+  const label = c.name.replace('AWS Certified ', '').split(' - ')[0];
+  return App.h('span', { class: `cert-badge ${c.type} lv-${c.level.toLowerCase()}` }, label);
+};
+
+/** Answers and finished projects in a credential's saved progress. */
+App.certProgress = function (id) {
+  const d = JSON.parse(localStorage.getItem(`examSim.${id}`) || '{}');
+  return { answers: (d.answers || []).length, projects: Object.values(d.projects || {}).filter(p => p.done).length };
+};
+
+/** Short progress text of a ready credential, or null when nothing is saved. */
+App.certProgressText = function (id) {
+  const { answers, projects } = App.certProgress(id);
+  return answers || projects ? `${answers} answers, ${projects} projects done` : null;
+};
+
+/** One picker card: selectable when the credential is ready, greyed out while it is planned. */
+App.certCard = function (c) {
+  const h = App.h, ready = c.status === 'ready', progress = ready ? App.certProgressText(c.id) : null;
+  return h('div', { class: `card stack cert-card ${ready ? 'accent' : 'planned'}` },
+    App.certBadge(c),
+    h('p', { style: 'margin:0' }, h('strong', null, c.name)),
+    h('p', { class: 'muted small', style: 'margin:0' }, c.summary),
+    ready
+      ? h('div', { class: 'row', style: 'align-items:center' },
+          h('button', { class: 'btn primary', onclick: () => App.chooseCert(c.id) }, `Select ${c.code}`),
+          h('span', { class: 'muted small' }, progress || 'Not started'))
+      : h('span', { class: 'badge' }, 'Planned'));
+};
+
+/** Home before a credential is chosen: the catalog grouped by level; choosing a ready one opens its simulator. */
 App.certPicker = function (el) {
-  const h = App.h;
+  const h = App.h, ready = App.certifications.filter(c => c.status === 'ready').length;
   App.append(el, h('section', { class: 'dialog stack' },
     h('span', { class: 'tab' }, 'Select player'),
     h('span', { class: 'kicker' }, 'Certification Simulation'),
     h('h1', { style: 'margin:0' }, 'Choose your certification'),
-    h('p', { class: 'muted', style: 'margin:0' }, 'Pick the exam you are preparing for. The simulator menu (exam, practice, lessons, projects and more) opens for that certification.')),
-    h('div', { class: 'grid cert-grid' }, App.certifications.map(c =>
-      h('div', { class: 'card accent stack cert-card' },
-        h('span', { class: 'kicker' }, `${c.level} level`),
-        h('h3', { style: 'margin:0' }, c.code),
-        h('p', { style: 'margin:0' }, c.name),
-        h('p', { class: 'muted small', style: 'margin:0' }, c.summary),
-        h('button', { class: 'btn primary', onclick: () => App.chooseCert(c.id) }, `Select ${c.code}`)))));
+    h('p', { class: 'muted', style: 'margin:0' }, `${ready} of ${App.certifications.length} credentials are ready. Pick one to open its simulator (today plan, projects, exam, practice).`),
+    h('div', { class: 'row' }, h('a', { class: 'btn', href: '#/roles' }, App.role() ? 'Change my role' : 'Find my path by role'))),
+    App.role() ? h('section', { class: 'stack cert-group' },
+      h('h2', { style: 'margin:0' }, `My path: ${App.role().name}`),
+      h('div', { class: 'grid cert-grid' }, App.rolePath(App.role()).map(id => App.certCard(App.certById(id))))) : null,
+    App.CERT_LEVELS.map(level => {
+      const list = App.certifications.filter(c => c.level === level);
+      return list.length ? h('section', { class: 'stack cert-group' },
+        h('h2', { style: 'margin:0' }, level === 'Microcredential' ? 'Microcredentials' : level),
+        h('div', { class: 'grid cert-grid' }, list.map(App.certCard))) : null;
+    }));
 };
 
 /** Bar inside the simulator home showing the chosen certification, with a way back to the picker. */

@@ -1,12 +1,15 @@
 /* Hash router: #/view/param -> App.views[view](el, params). */
 
 /** The menu item that stays active on pages that have no menu item of their own. */
-const NAV_PARENT = { plan: 'home', missed: 'practice', results: 'dashboard', lessons: 'reference', lesson: 'reference', explain: 'reference', library: 'reference', info: 'reference' };
+const NAV_PARENT = { plan: 'home', missed: 'practice', results: 'dashboard', lessons: 'reference', lesson: 'reference', explain: 'reference', library: 'reference', info: 'reference', roles: 'reference' };
+
+/** Pages that open without a selected certification. */
+App.OPEN_VIEWS = ['home', 'roles'];
 
 App.route = function () {
   const [name, ...params] = (location.hash.replace(/^#\/?/, '') || 'home').split('/');
   const cert = App.cert();
-  const view = App.views[name] && (cert || name === 'home') ? name : 'home';
+  const view = App.views[name] && (cert || App.OPEN_VIEWS.includes(name)) ? name : 'home';
   if (view !== name && location.hash) history.replaceState(null, '', '#/home');
   document.body.classList.toggle('no-cert', !cert);
   App.setBrand('Certification Simulation');

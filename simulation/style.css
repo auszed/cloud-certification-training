@@ -574,3 +574,24 @@ body.no-cert .nav a:not([href="#/home"]) { display: none; }
 .quest .body { flex-wrap: nowrap; align-items: flex-start; }
 .quest .body > div { min-width: 0; }
 select { max-width: 100%; }
+
+/* Credential catalog on the picker */
+.cert-group { margin-top: 22px; }
+.cert-card.planned { opacity: .62; }
+.cert-badge { --bc: var(--accent); display: grid; place-items: center; width: 92px; height: 100px; padding: 10px; background: var(--bc); color: #fff; font: 700 .68rem/1.15 var(--mono); text-align: center; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+.cert-badge.microcredential { --bc: #a3189e; height: 92px; clip-path: circle(50%); }
+.cert-badge.lv-business { --bc: #d81b60; }
+.cert-badge.lv-foundational { --bc: #3f4756; }
+.cert-badge.lv-associate { --bc: #2f3fd6; }
+.cert-badge.lv-professional { --bc: #0b7f96; }
+.cert-badge.lv-specialty { --bc: #5a3dbf; }
+
+/* Role paths */
+.role-row { display: grid; grid-template-columns: 130px 1fr; gap: 10px; align-items: start; }
+.role-row .row { flex-wrap: wrap; gap: 6px; }
+.path-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.path-item { align-items: flex-start; gap: 4px; padding: 8px 0; border-top: 1px dashed var(--border); }
+.path-item.planned { opacity: .62; }
+.path-item .cert-badge { width: 64px; height: 70px; font-size: .55rem; padding: 6px; }
+.path-item .cert-badge.microcredential { height: 64px; }
+@media (max-width: 560px) { .role-row { grid-template-columns: 1fr; } }

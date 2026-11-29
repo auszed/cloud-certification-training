@@ -15,6 +15,12 @@ The simulator code is the same for every exam. A certification is data: one entr
 5. **Questions and projects.** Same shapes as MLA-C02; see `docs/projects.md` and `docs/explainers.md`. Every question and project names skills from the guide.
 6. **Video (optional).** `tools/make_video.py` renders the MLA-C02 explainer; copy it and change the scenes.
 
+## Catalog and role paths
+
+- `data/certifications.js` lists all 23 credentials (13 certifications, 10 microcredentials). Each has `type` (`certification` or `microcredential`) and `status` (`ready` or `planned`); only `ready` ones can be opened and need a `code`.
+- `data/roles.js` holds 30 job roles, each with up to 5 steps of credential ids (business, foundational, associate, microcredential, professional, deepDive). The paths follow the role picker on the AWS Skill Builder certification page as read in November 2026; descriptions are our own words. The validator checks that every id exists in the catalog.
+- The chosen role is saved under `examSim.role` and shared by all credentials. Page: `#/roles` (`js/roles.js`).
+
 ## What is separate per certification
 
 - Loaded content: only the selected certification's files are loaded (`js/loader.js`).

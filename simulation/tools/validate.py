@@ -386,7 +386,7 @@ def near_duplicates(questions):
 
 def main():
     strict = "--strict" in sys.argv
-    files = ["certifications.js", *manifest_files()]
+    files = ["certifications.js", "roles.js", *manifest_files()]
     on_disk = {p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*.js")} - {"manifest.js"}
     for missing in sorted(on_disk - set(files)):
         err("manifest", f"{missing} is not listed")
@@ -463,9 +463,23 @@ def main():
     for e in [e for _, es in data["addExplainers"] for e in es] + stubs:
         check_links(e, explainer_ids)
     for c in [c for _, cs in data["addCertifications"] for c in cs]:
-        for field in ["id", "code", "name", "level", "summary"]:
+        ready = c.get("status") == "ready"
+        for field in ["id", "name", "level", "summary", "type", "status"] + (["code"] if ready else []):
             if field not in c:
                 err(f"certification {c.get('id')}", f"missing {field}")
+        if c.get("type") not in ("certification", "microcredential"):
+            err(f"certification {c.get('id')}", "type must be certification or microcredential")
+        if c.get("status") not in ("ready", "planned"):
+            err(f"certification {c.get('id')}", "status must be ready or planned")
+    cert_ids = {c["id"] for _, cs in data["addCertifications"] for c in cs}
+    for r in [r for _, rs in data["addRoles"] for r in rs]:
+        for field in ["id", "group", "name", "summary", "steps"]:
+            if field not in r:
+                err(f"role {r.get('id')}", f"missing {field}")
+        for s in r.get("steps", []):
+            for cid in s["items"]:
+                if cid not in cert_ids:
+                    err(f"role {r.get('id')}", f"unknown credential {cid}")
     projects = [p for _, ps in data["addProjects"] for p in ps]
     for p in projects:
         check_project(p, ctx, explainer_ids)
