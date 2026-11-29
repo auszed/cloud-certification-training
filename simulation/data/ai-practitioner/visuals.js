@@ -1651,5 +1651,238 @@ addVisuals([
    }
   ],
   "caption": "Pair quality metrics such as ROUGE with business metrics such as task completion and cost per interaction."
+ },
+ {
+  "id": "rai-dimensions",
+  "kind": "compare",
+  "title": "Dimensions of responsible AI",
+  "columns": [
+   {
+    "id": "fairness",
+    "label": "Fairness"
+   },
+   {
+    "id": "explain",
+    "label": "Explainability"
+   },
+   {
+    "id": "privacy",
+    "label": "Privacy and security"
+   },
+   {
+    "id": "safety",
+    "label": "Safety"
+   },
+   {
+    "id": "control",
+    "label": "Controllability"
+   },
+   {
+    "id": "veracity",
+    "label": "Veracity and robustness"
+   },
+   {
+    "id": "governance",
+    "label": "Governance"
+   },
+   {
+    "id": "transparency",
+    "label": "Transparency"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Means",
+    "cells": [
+     "Considering impacts on different groups of people",
+     "Understanding and evaluating why the system gives an output",
+     "Protecting data and models from misuse and exposure",
+     "Preventing harmful output and misuse",
+     "Mechanisms to monitor and steer the system's behavior",
+     "Correct outputs, even with unexpected or adversarial inputs",
+     "Practices to define, carry out and enforce responsible AI",
+     "Helping people make informed choices about using the system"
+    ],
+    "key": true
+   }
+  ],
+  "caption": "Inclusivity and diverse, balanced data support fairness; guardrails support safety and controllability."
+ },
+ {
+  "id": "genai-legal-risks",
+  "kind": "compare",
+  "title": "Legal and business risks of generative AI",
+  "columns": [
+   {
+    "id": "ip",
+    "label": "Intellectual property"
+   },
+   {
+    "id": "bias",
+    "label": "Biased outputs"
+   },
+   {
+    "id": "trust",
+    "label": "Loss of customer trust"
+   },
+   {
+    "id": "enduser",
+    "label": "End-user risk"
+   },
+   {
+    "id": "halluc",
+    "label": "Hallucinations"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Example",
+    "cells": [
+     "Generated image or code too close to protected work",
+     "Unfair hiring or lending suggestions",
+     "A harmful or offensive answer goes public",
+     "A user acts on unsafe advice",
+     "A made-up policy or citation"
+    ],
+    "key": true
+   },
+   {
+    "label": "Reduce it",
+    "cells": [
+     "Review model licenses and outputs; check sources",
+     "Test across groups; fair data",
+     "Guardrails, testing, human review",
+     "Warnings, human oversight for high-impact use",
+     "RAG grounding and output checks"
+    ]
+   }
+  ],
+  "caption": "Keep a human in the loop where outputs affect people's rights, money or safety."
+ },
+ {
+  "id": "bias-variance",
+  "kind": "compare",
+  "title": "Bias, variance and fit",
+  "columns": [
+   {
+    "id": "highbias",
+    "label": "High bias (underfitting)"
+   },
+   {
+    "id": "highvar",
+    "label": "High variance (overfitting)"
+   },
+   {
+    "id": "goodfit",
+    "label": "Good fit"
+   },
+   {
+    "id": "groupbias",
+    "label": "Bias against a group"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Signs",
+    "cells": [
+     "Poor on training and new data; model too simple",
+     "Very good on training data, poor on new data",
+     "Good on training and new data",
+     "Good on average but much worse for one demographic group"
+    ],
+    "key": true
+   },
+   {
+    "label": "Fix",
+    "cells": [
+     "More features or a more complex model",
+     "More and more diverse data, simpler model, regularization",
+     "Keep monitoring",
+     "Balanced, representative data; subgroup testing"
+    ]
+   }
+  ],
+  "caption": "Check accuracy per group, not only overall, to catch bias that averages hide."
+ },
+ {
+  "id": "dataset-traits",
+  "kind": "compare",
+  "title": "Characteristics of a responsible dataset",
+  "columns": [
+   {
+    "id": "inclusive",
+    "label": "Inclusive"
+   },
+   {
+    "id": "diverse",
+    "label": "Diverse"
+   },
+   {
+    "id": "curated",
+    "label": "Curated sources"
+   },
+   {
+    "id": "balanced",
+    "label": "Balanced"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Means",
+    "cells": [
+     "Includes all the groups the model will affect",
+     "Varied examples: languages, ages, regions, conditions",
+     "Data from reviewed, trusted sources",
+     "No group or class far outnumbers the others"
+    ],
+    "key": true
+   },
+   {
+    "label": "Risk if missing",
+    "cells": [
+     "Some users are served badly",
+     "The model fails on unusual cases",
+     "Errors, toxic or unlicensed content",
+     "The model ignores the rare class or group"
+    ]
+   }
+  ],
+  "caption": "Data problems become model problems."
+ },
+ {
+  "id": "bias-detection",
+  "kind": "compare",
+  "title": "Ways to detect and monitor bias",
+  "columns": [
+   {
+    "id": "labels",
+    "label": "Label quality analysis"
+   },
+   {
+    "id": "audit",
+    "label": "Human audits"
+   },
+   {
+    "id": "subgroup",
+    "label": "Subgroup analysis"
+   },
+   {
+    "id": "clarify",
+    "label": "SageMaker Clarify"
+   }
+  ],
+  "rows": [
+   {
+    "label": "How",
+    "cells": [
+     "Check labels for errors and disagreement between labelers",
+     "People review samples of outputs for unfair or untrue content",
+     "Compare metrics for each group, such as age or region",
+     "Computes bias metrics on data and models and explains predictions"
+    ],
+    "key": true
+   }
+  ],
+  "caption": "Combine automated metrics with human review."
  }
 ]);
