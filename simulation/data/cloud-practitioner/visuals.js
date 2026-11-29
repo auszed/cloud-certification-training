@@ -1482,5 +1482,263 @@ addVisuals([
    }
   ],
   "caption": "Lifecycle controls cost of S3 data; AWS Backup centralizes protection across services."
+ },
+ {
+  "id": "ai-services",
+  "kind": "compare",
+  "title": "AI and ML services",
+  "columns": [
+   {
+    "id": "sagemaker",
+    "label": "Amazon SageMaker AI"
+   },
+   {
+    "id": "lex",
+    "label": "Amazon Lex"
+   },
+   {
+    "id": "polly",
+    "label": "Amazon Polly"
+   },
+   {
+    "id": "transcribe",
+    "label": "Amazon Transcribe"
+   },
+   {
+    "id": "translate",
+    "label": "Amazon Translate"
+   },
+   {
+    "id": "comprehend",
+    "label": "Amazon Comprehend"
+   },
+   {
+    "id": "rekognition",
+    "label": "Amazon Rekognition"
+   },
+   {
+    "id": "textract",
+    "label": "Amazon Textract"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Does",
+    "cells": [
+     "Build, train and deploy your own ML models",
+     "Chatbots and voice or text conversations",
+     "Text to lifelike speech",
+     "Speech to text",
+     "Translate text between languages",
+     "Find entities, key phrases and sentiment in text",
+     "Analyze images and videos",
+     "Extract text and data from documents"
+    ],
+    "key": true
+   },
+   {
+    "label": "Example",
+    "cells": [
+     "Train a demand forecasting model",
+     "A booking bot on a website",
+     "Read articles aloud",
+     "Turn call recordings into transcripts",
+     "Show a product page in Spanish",
+     "Spot angry customer reviews",
+     "Detect objects in photos",
+     "Pull fields from scanned invoices"
+    ]
+   }
+  ],
+  "caption": "SageMaker AI is for building your own models; the others are ready-made AI services you call with an API."
+ },
+ {
+  "id": "analytics-services",
+  "kind": "compare",
+  "title": "Analytics services",
+  "columns": [
+   {
+    "id": "athena",
+    "label": "Amazon Athena"
+   },
+   {
+    "id": "kinesis",
+    "label": "Amazon Kinesis"
+   },
+   {
+    "id": "glue",
+    "label": "AWS Glue"
+   },
+   {
+    "id": "quick",
+    "label": "Amazon Quick (Quick Sight)"
+   },
+   {
+    "id": "redshift",
+    "label": "Amazon Redshift"
+   },
+   {
+    "id": "emr",
+    "label": "Amazon EMR"
+   },
+   {
+    "id": "opensearch",
+    "label": "Amazon OpenSearch Service"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Does",
+    "cells": [
+     "SQL queries directly on data in S3",
+     "Collects and processes data streams in real time",
+     "Serverless data integration: catalog and ETL",
+     "Dashboards and business intelligence",
+     "Petabyte-scale data warehouse",
+     "Managed big data frameworks such as Hadoop and Spark",
+     "Search and log analytics clusters"
+    ],
+    "key": true
+   },
+   {
+    "label": "Example",
+    "cells": [
+     "Query log files without loading them anywhere",
+     "Clickstream events from a website",
+     "Clean and move data into a data lake",
+     "A sales dashboard for managers",
+     "Reports across years of sales data",
+     "Process huge data sets with Spark",
+     "Search application logs"
+    ]
+   }
+  ],
+  "caption": "Query S3: Athena. Real-time streams: Kinesis. Prepare data: Glue. Visualize: Quick. Warehouse: Redshift."
+ },
+ {
+  "id": "messaging",
+  "kind": "compare",
+  "title": "Messages, notifications and workflows",
+  "columns": [
+   {
+    "id": "sns",
+    "label": "Amazon SNS"
+   },
+   {
+    "id": "sqs",
+    "label": "Amazon SQS"
+   },
+   {
+    "id": "eventbridge",
+    "label": "Amazon EventBridge"
+   },
+   {
+    "id": "stepfunctions",
+    "label": "AWS Step Functions"
+   },
+   {
+    "id": "ses",
+    "label": "Amazon SES"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Does",
+    "cells": [
+     "Publish once, deliver to many subscribers",
+     "A queue that decouples senders and workers",
+     "Routes events to targets with rules",
+     "Workflows (state machines) that coordinate steps",
+     "Send and receive email"
+    ],
+    "key": true
+   },
+   {
+    "label": "Example",
+    "cells": [
+     "Alert the operations team by email and SMS",
+     "Orders wait in a queue until a worker processes them",
+     "Run a function when an order event happens",
+     "Order: check stock, charge card, ship",
+     "Order confirmation emails to customers"
+    ]
+   }
+  ],
+  "caption": "Push to many: SNS. Hold work: SQS. React to events: EventBridge. Coordinate steps: Step Functions."
+ },
+ {
+  "id": "other-services",
+  "kind": "compare",
+  "title": "Business, developer, end user, frontend and IoT services",
+  "columns": [
+   {
+    "id": "connect",
+    "label": "Amazon Connect"
+   },
+   {
+    "id": "support",
+    "label": "AWS Support"
+   },
+   {
+    "id": "codebuild",
+    "label": "AWS CodeBuild"
+   },
+   {
+    "id": "codepipeline",
+    "label": "AWS CodePipeline"
+   },
+   {
+    "id": "xray",
+    "label": "AWS X-Ray"
+   },
+   {
+    "id": "workspaces",
+    "label": "Amazon WorkSpaces"
+   },
+   {
+    "id": "apps",
+    "label": "Amazon WorkSpaces Applications (AppStream 2.0)"
+   },
+   {
+    "id": "amplify",
+    "label": "AWS Amplify"
+   },
+   {
+    "id": "iot",
+    "label": "AWS IoT Core"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Does",
+    "cells": [
+     "Cloud contact center",
+     "Help from AWS: Basic for everyone, paid plans add engineers and a TAM",
+     "Compiles code and runs tests",
+     "Automates the release steps",
+     "Traces requests to find problems",
+     "Virtual cloud desktops",
+     "Streams desktop applications to users",
+     "Hosts full-stack web apps with Git-based deployment",
+     "Connects IoT devices to AWS"
+    ],
+    "key": true
+   },
+   {
+    "label": "Example",
+    "cells": [
+     "Customer service phone lines",
+     "24x7 engineers for a production problem",
+     "Build on every commit",
+     "Source, build, test, deploy",
+     "Find the slow service in a request",
+     "Windows desktop for remote staff",
+     "A design app in the browser",
+     "Deploy a React site from Git",
+     "Factory sensors sending readings"
+    ]
+   }
+  ],
+  "caption": "Match the need to the category: customers, help, build and release, desktops, web apps or devices."
  }
 ]);
