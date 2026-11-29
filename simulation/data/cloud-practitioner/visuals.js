@@ -826,5 +826,275 @@ addVisuals([
    }
   ],
   "caption": "Keep secrets out of code; rotate them; prefer temporary credentials."
+ },
+ {
+  "id": "deploy-methods",
+  "kind": "compare",
+  "title": "Ways to work with AWS",
+  "columns": [
+   {
+    "id": "console",
+    "label": "AWS Management Console"
+   },
+   {
+    "id": "cli",
+    "label": "AWS CLI"
+   },
+   {
+    "id": "sdk",
+    "label": "AWS SDKs and APIs"
+   },
+   {
+    "id": "iac",
+    "label": "Infrastructure as code"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Best for",
+    "cells": [
+     "Learning, exploring, one-time tasks",
+     "Scripts and quick commands from a shell",
+     "Calling AWS from application code",
+     "Repeatable environments from templates"
+    ],
+    "key": true
+   },
+   {
+    "label": "Example",
+    "cells": [
+     "Look at a bill or try a new service",
+     "A nightly script that copies files to S3",
+     "An app that writes orders to DynamoDB",
+     "The same VPC and servers in dev, test and prod (CloudFormation)"
+    ]
+   }
+  ],
+  "caption": "One-time task: console. Repeatable process: scripts, SDKs or infrastructure as code."
+ },
+ {
+  "id": "deployment-models",
+  "kind": "compare",
+  "title": "Cloud deployment models",
+  "columns": [
+   {
+    "id": "cloud",
+    "label": "Cloud"
+   },
+   {
+    "id": "hybrid",
+    "label": "Hybrid"
+   },
+   {
+    "id": "onprem",
+    "label": "On-premises (private cloud)"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Where it runs",
+    "cells": [
+     "All parts of the application run in the cloud",
+     "Cloud resources connected to existing resources outside the cloud",
+     "Your own data center with virtualization tools"
+    ],
+    "key": true
+   },
+   {
+    "label": "Example",
+    "cells": [
+     "A new app built only on AWS services",
+     "A web front end on AWS that reads an on-premises database",
+     "Servers kept in the company's own building"
+    ]
+   }
+  ],
+  "caption": "Hybrid most often connects AWS with an existing on-premises data center."
+ },
+ {
+  "id": "global-infra",
+  "kind": "compare",
+  "title": "Regions, Availability Zones and edge locations",
+  "columns": [
+   {
+    "id": "region",
+    "label": "Region"
+   },
+   {
+    "id": "az",
+    "label": "Availability Zone"
+   },
+   {
+    "id": "edge",
+    "label": "Edge location"
+   }
+  ],
+  "rows": [
+   {
+    "label": "What it is",
+    "cells": [
+     "A geographic area with at least three Availability Zones",
+     "One or more data centers with independent power, networking and connectivity",
+     "A site that caches and delivers content close to users"
+    ],
+    "key": true
+   },
+   {
+    "label": "Use it for",
+    "cells": [
+     "Being close to users, data residency, disaster recovery",
+     "High availability: run copies in two or more zones",
+     "Faster content delivery with Amazon CloudFront"
+    ]
+   }
+  ],
+  "caption": "Regions contain Availability Zones; edge locations are separate, many more, and closer to users."
+ },
+ {
+  "id": "instance-families",
+  "kind": "compare",
+  "title": "EC2 instance families",
+  "columns": [
+   {
+    "id": "gp",
+    "label": "General purpose"
+   },
+   {
+    "id": "co",
+    "label": "Compute optimized"
+   },
+   {
+    "id": "mo",
+    "label": "Memory optimized"
+   },
+   {
+    "id": "so",
+    "label": "Storage optimized"
+   },
+   {
+    "id": "ac",
+    "label": "Accelerated computing"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Strength",
+    "cells": [
+     "Balance of compute, memory and networking",
+     "High-performance processors",
+     "Large amounts of memory",
+     "Very fast local storage with high I/O",
+     "Hardware accelerators such as GPUs"
+    ],
+    "key": true
+   },
+   {
+    "label": "Good for",
+    "cells": [
+     "Web servers, code repositories",
+     "Batch processing, media transcoding, HPC, game servers",
+     "In-memory databases, large data sets processed in memory",
+     "Data warehouses, large databases on local disks",
+     "Machine learning, graphics"
+    ]
+   }
+  ],
+  "caption": "Match the family to the resource the workload needs most."
+ },
+ {
+  "id": "compute-options",
+  "kind": "compare",
+  "title": "Containers and serverless compute",
+  "columns": [
+   {
+    "id": "ecs",
+    "label": "Amazon ECS"
+   },
+   {
+    "id": "eks",
+    "label": "Amazon EKS"
+   },
+   {
+    "id": "fargate",
+    "label": "AWS Fargate"
+   },
+   {
+    "id": "lambda",
+    "label": "AWS Lambda"
+   },
+   {
+    "id": "ec2",
+    "label": "Amazon EC2"
+   }
+  ],
+  "rows": [
+   {
+    "label": "What it is",
+    "cells": [
+     "AWS's managed container orchestration",
+     "Managed Kubernetes",
+     "Runs containers without managing servers or clusters",
+     "Runs code in response to events without servers",
+     "Virtual servers you manage"
+    ],
+    "key": true
+   },
+   {
+    "label": "Pick it when",
+    "cells": [
+     "You want containers with AWS-native tools",
+     "You already use Kubernetes",
+     "You want containers and no servers to manage",
+     "Short, event-driven tasks",
+     "You need full control of the OS"
+    ]
+   }
+  ],
+  "caption": "Fargate works with ECS and EKS; Lambda runs functions, not containers you orchestrate."
+ },
+ {
+  "id": "elb-types",
+  "kind": "compare",
+  "title": "Load balancers and auto scaling",
+  "columns": [
+   {
+    "id": "alb",
+    "label": "Application Load Balancer"
+   },
+   {
+    "id": "nlb",
+    "label": "Network Load Balancer"
+   },
+   {
+    "id": "gwlb",
+    "label": "Gateway Load Balancer"
+   },
+   {
+    "id": "asg",
+    "label": "EC2 Auto Scaling"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Does",
+    "cells": [
+     "Routes HTTP and HTTPS requests, for example by path",
+     "Handles TCP and UDP traffic at very high scale",
+     "Sends traffic through third-party virtual appliances such as firewalls",
+     "Adds and removes instances between a minimum and maximum"
+    ],
+    "key": true
+   },
+   {
+    "label": "Why",
+    "cells": [
+     "Spread web traffic over healthy targets",
+     "Very high performance for network traffic",
+     "Inspect traffic with appliances",
+     "Elasticity: capacity follows demand"
+    ]
+   }
+  ],
+  "caption": "Load balancers send traffic only to healthy targets in one or more Availability Zones."
  }
 ]);
