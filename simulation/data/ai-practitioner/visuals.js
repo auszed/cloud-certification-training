@@ -1123,5 +1123,168 @@ addVisuals([
    }
   ],
   "caption": "Managed services shorten the path from idea to production while AWS handles the infrastructure."
+ },
+ {
+  "id": "inference-params",
+  "kind": "compare",
+  "title": "Inference parameters",
+  "columns": [
+   {
+    "id": "temperature",
+    "label": "Temperature"
+   },
+   {
+    "id": "topp",
+    "label": "Top P"
+   },
+   {
+    "id": "topk",
+    "label": "Top K"
+   },
+   {
+    "id": "maxlen",
+    "label": "Maximum length"
+   },
+   {
+    "id": "stop",
+    "label": "Stop sequences"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Controls",
+    "cells": [
+     "How random the next-token choice is",
+     "Picks only from the most likely tokens that add up to P percent of probability",
+     "Picks only from the K most likely next tokens",
+     "The most tokens the response can have",
+     "Text that makes the model stop generating"
+    ],
+    "key": true
+   },
+   {
+    "label": "Low or set value",
+    "cells": [
+     "More focused, consistent, factual answers",
+     "Fewer, safer word choices",
+     "Fewer candidate words",
+     "Shorter, cheaper responses",
+     "Ends output at a known marker"
+    ]
+   },
+   {
+    "label": "High value",
+    "cells": [
+     "More varied, creative answers",
+     "More diverse word choices",
+     "More candidate words",
+     "Longer responses that cost more",
+     "Not applicable"
+    ]
+   }
+  ],
+  "caption": "Lower temperature for facts and consistency; higher for creative writing; cap length to control cost."
+ },
+ {
+  "id": "aws-vector-dbs",
+  "kind": "compare",
+  "title": "AWS services that store embeddings for vector search",
+  "columns": [
+   {
+    "id": "opensearch",
+    "label": "Amazon OpenSearch Service"
+   },
+   {
+    "id": "aurora",
+    "label": "Amazon Aurora PostgreSQL"
+   },
+   {
+    "id": "rdspg",
+    "label": "Amazon RDS for PostgreSQL"
+   },
+   {
+    "id": "neptune",
+    "label": "Amazon Neptune"
+   },
+   {
+    "id": "s3vectors",
+    "label": "Amazon S3 Vectors"
+   }
+  ],
+  "rows": [
+   {
+    "label": "How",
+    "cells": [
+     "k-NN vector search, also with keyword search",
+     "pgvector extension",
+     "pgvector extension",
+     "Vector index in Neptune Analytics graphs",
+     "Vector buckets and indexes"
+    ],
+    "key": true
+   },
+   {
+    "label": "Pick it when",
+    "cells": [
+     "You need search features and fast vector queries at scale",
+     "Vectors should live next to relational data in Aurora",
+     "Vectors should live next to relational data in RDS",
+     "Relationships between items matter (graphs, GraphRAG)",
+     "Large vector sets with infrequent queries at low cost"
+    ]
+   }
+  ],
+  "caption": "All can back a Bedrock knowledge base; choose by the data you already have and the queries you run."
+ },
+ {
+  "id": "agent-uses",
+  "kind": "compare",
+  "title": "Business applications of AI agents",
+  "columns": [
+   {
+    "id": "support",
+    "label": "Customer service"
+   },
+   {
+    "id": "itops",
+    "label": "IT operations"
+   },
+   {
+    "id": "travel",
+    "label": "Travel and booking"
+   },
+   {
+    "id": "claims",
+    "label": "Claims and back office"
+   },
+   {
+    "id": "sales",
+    "label": "Sales assistant"
+   }
+  ],
+  "rows": [
+   {
+    "label": "The agent",
+    "cells": [
+     "Looks up orders, processes returns, escalates hard cases",
+     "Reads tickets, checks systems, resets access",
+     "Searches options, books and confirms",
+     "Reads documents, checks rules, routes for approval",
+     "Pulls account data, drafts follow-ups, updates the CRM"
+    ],
+    "key": true
+   },
+   {
+    "label": "Tools it calls",
+    "cells": [
+     "Order database, returns API",
+     "Monitoring and identity systems",
+     "Flight and hotel APIs, email",
+     "Document extraction, policy rules",
+     "CRM, email"
+    ]
+   }
+  ],
+  "caption": "Agents fit multi-step tasks that need tools and decisions; keep people in the loop for high-impact actions."
  }
 ]);
