@@ -17,7 +17,7 @@ App.views.dashboard = function (el) {
           ? [h('div', { class: 'hero-figure muted' }, 'Locked'),
             h('p', { class: 'small muted' }, `Answer ${pass.need} more questions in exam mode to unlock (${exam.length}/${st.PASS_UNLOCK}).`)]
           : [h('div', { class: 'hero-figure' }, `${Math.round(pass.prob * 100)}%`),
-            h('p', { class: 'small muted' }, `Chance of scoring at least 36 of 50 scored questions (72%), based on an expected accuracy of ${Math.round(pass.p * 100)}% from your recent exam answers, weighted by domain. An estimate, not a guarantee.`)]),
+            h('p', { class: 'small muted' }, `Chance of scoring at least ${App.passNeed().need} of ${App.passNeed().scored} scored questions (${App.pct(App.passNeed().need, App.passNeed().scored)}%), based on an expected accuracy of ${Math.round(pass.p * 100)}% from your recent exam answers, weighted by domain. An estimate, not a guarantee.`)]),
       h('div', { class: 'card' },
         h('div', { class: 'muted small' }, 'Level'),
         h('div', { class: 'row between' }, h('strong', { style: 'font-size:1.3rem' }, `${lvl.idx + 1}. ${lvl.name}`), h('span', { class: 'muted' }, `${xp} XP`)),

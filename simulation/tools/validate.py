@@ -1,7 +1,7 @@
 # /// script
 # requires-python = ">=3.12"
 # ///
-"""Validate all simulator content: questions, visuals, library, lessons, explainers. Run: uv run tools/validate.py [--strict]"""
+"""Validate simulator content per certification, plus the catalog and roles. Run: uv run tools/validate.py [--cert <id>] [--strict]"""
 import difflib
 import json
 import re
@@ -10,20 +10,23 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent / "data"
-TARGETS = {1: 120, 2: 104, 3: 104, 4: 104}
+# Question bank target per domain, by certification; certifications without targets only get the per-skill check.
+TARGETS = {"mla-c02": {1: 120, 2: 104, 3: 104, 4: 104}}
+GUIDE_FIELDS = ["exam", "code", "domains", "formats", "scale", "outOfScope"]
 MIN_PER_SKILL = 4
 REMOVED_KEYWORDS = ["SageMaker Neo", "bring your own container", "BYOC"]
 EXERCISE_TYPES = {"sort", "blanks", "trace", "build", "flaw", "order", "complete", "pick"}
 
 errors, warnings = [], []
+CERT = ""
 
 
 def err(where, msg):
-    errors.append(f"ERROR {where}: {msg}")
+    errors.append(f"ERROR {CERT}{where}: {msg}")
 
 
 def warn(where, msg):
-    warnings.append(f"WARN  {where}: {msg}")
+    warnings.append(f"WARN  {CERT}{where}: {msg}")
 
 
 def load(path):
@@ -32,12 +35,22 @@ def load(path):
     m = re.match(r"^\s*(\w+)\((.*)\);\s*$", text, re.S)
     if not m:
         raise ValueError(f"{path.name}: expected fn(<json>);")
-    return m.group(1), json.loads(m.group(2))
+    return m.group(1), json.loads(m.group(2), object_pairs_hook=lambda pairs: no_duplicate_keys(path, pairs))
 
 
-def manifest_files():
+def no_duplicate_keys(path, pairs):
+    """Build a dict, reporting keys that appear twice (in JSON the last one silently wins)."""
+    for key, count in Counter(k for k, _ in pairs).items():
+        if count > 1:
+            err(path.name, f"key {key} appears {count} times in one object")
+    return dict(pairs)
+
+
+def manifests():
+    """Return {certification id: [content files]} from data/manifest.js."""
     text = (ROOT / "manifest.js").read_text(encoding="utf-8")
-    return re.findall(r"'([^']+\.js)'", text)
+    blocks = re.findall(r"App\.manifests\['([^']+)'\]\s*=\s*\[(.*?)\];", text, re.S)
+    return {cid: re.findall(r"'([^']+\.js)'", body) for cid, body in blocks}
 
 
 def visual_ids(v):
@@ -343,16 +356,16 @@ def check_project(p, ctx, explainers):
             err(where, f"ref is not an AWS docs link: {u}")
 
 
-def report(questions, ctx, strict):
+def report(questions, ctx, strict, targets):
     by_domain = Counter(ctx["skills"][q["skill"]]["domain"] for q in questions)
     by_skill = Counter(q["skill"] for q in questions)
     print(f"\nQuestions: {len(questions)}  (multi-response {sum(q['type'] == 'multi' for q in questions)})")
-    for d, target in TARGETS.items():
-        print(f"  Domain {d}: {by_domain[d]:4d} / {target}")
+    for d in sorted({sk["domain"] for sk in ctx["skills"].values()}):
+        print(f"  Domain {d}: {by_domain[d]:4d}" + (f" / {targets[d]}" if d in targets else ""))
     low = [s for s in ctx["skills"] if by_skill[s] < MIN_PER_SKILL]
     print(f"  Skills covered: {sum(1 for s in ctx['skills'] if by_skill[s])}/{len(ctx['skills'])}, below {MIN_PER_SKILL}: {len(low)}")
     if strict:
-        for d, target in TARGETS.items():
+        for d, target in targets.items():
             if by_domain[d] < target:
                 err(f"domain {d}", f"{by_domain[d]} questions, target {target}")
         for s in low:
@@ -384,21 +397,74 @@ def near_duplicates(questions):
                     warn(a["id"], f"very similar to {b['id']}")
 
 
-def main():
-    strict = "--strict" in sys.argv
-    files = ["certifications.js", "roles.js", *manifest_files()]
-    on_disk = {p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*.js")} - {"manifest.js"}
-    for missing in sorted(on_disk - set(files)):
-        err("manifest", f"{missing} is not listed")
-    for listed in files:
-        if listed not in on_disk:
-            err("manifest", f"{listed} does not exist")
+def load_all(files):
+    """Return {function name: [(file, payload)]} for the given data files."""
     data = defaultdict(list)
     for f in files:
-        if f in on_disk:
+        if (ROOT / f).exists():
             fn, payload = load(ROOT / f)
             data[fn].append((f, payload))
+    return data
+
+
+def check_catalog(data, lists):
+    """Catalog entries, role paths, and a content list for every ready credential."""
+    for c in [c for _, cs in data["addCertifications"] for c in cs]:
+        ready = c.get("status") == "ready"
+        for field in ["id", "name", "level", "summary", "type", "status"] + (["code"] if ready else []):
+            if field not in c:
+                err(f"certification {c.get('id')}", f"missing {field}")
+        if c.get("type") not in ("certification", "microcredential"):
+            err(f"certification {c.get('id')}", "type must be certification or microcredential")
+        if c.get("status") not in ("ready", "planned"):
+            err(f"certification {c.get('id')}", "status must be ready or planned")
+        if ready and c.get("id") not in lists:
+            err(f"certification {c.get('id')}", "ready but has no App.manifests entry")
+    cert_ids = {c["id"] for _, cs in data["addCertifications"] for c in cs}
+    for cid in lists:
+        if cid not in cert_ids:
+            err("manifest", f"{cid} is not in certifications.js")
+    for r in [r for _, rs in data["addRoles"] for r in rs]:
+        for field in ["id", "group", "name", "summary", "steps"]:
+            if field not in r:
+                err(f"role {r.get('id')}", f"missing {field}")
+        for st in r.get("steps", []):
+            for cid in st["items"]:
+                if cid not in cert_ids:
+                    err(f"role {r.get('id')}", f"unknown credential {cid}")
+
+
+def main():
+    global CERT
+    strict = "--strict" in sys.argv
+    only = sys.argv[sys.argv.index("--cert") + 1] if "--cert" in sys.argv else None
+    lists = manifests()
+    listed = {f for fs in lists.values() for f in fs} | {"certifications.js", "roles.js"}
+    on_disk = {p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*.js")} - {"manifest.js"}
+    for missing in sorted(on_disk - listed):
+        err("manifest", f"{missing} is not listed")
+    for f in sorted(listed - on_disk):
+        err("manifest", f"{f} does not exist")
+    check_catalog(load_all(["certifications.js", "roles.js"]), lists)
+    for cid, files in lists.items():
+        if only and cid != only:
+            continue
+        CERT = f"[{cid}] "
+        print(f"\n== {cid} ==")
+        validate_cert(cid, load_all(files), strict)
+        CERT = ""
+    for line in warnings + errors:
+        print(line)
+    print(f"\n{len(errors)} errors, {len(warnings)} warnings")
+    sys.exit(1 if errors else 0)
+
+
+def validate_cert(cid, data, strict):
+    """All content checks for one certification's files."""
     guide = data["setGuide"][0][1]
+    for field in GUIDE_FIELDS:
+        if field not in guide:
+            err("guide", f"missing {field}")
     skills = {s["id"]: {**s, "domain": d["id"]} for d in guide["domains"] for t in d["tasks"] for s in t["skills"]}
     visuals = {v["id"]: v for _, vs in data["addVisuals"] for v in vs}
     library = {e["id"]: e for _, es in data["addLibrary"] for e in es}
@@ -462,24 +528,6 @@ def main():
             err(eid, f"explainer id used {c} times (a written explainer must replace its placeholder)")
     for e in [e for _, es in data["addExplainers"] for e in es] + stubs:
         check_links(e, explainer_ids)
-    for c in [c for _, cs in data["addCertifications"] for c in cs]:
-        ready = c.get("status") == "ready"
-        for field in ["id", "name", "level", "summary", "type", "status"] + (["code"] if ready else []):
-            if field not in c:
-                err(f"certification {c.get('id')}", f"missing {field}")
-        if c.get("type") not in ("certification", "microcredential"):
-            err(f"certification {c.get('id')}", "type must be certification or microcredential")
-        if c.get("status") not in ("ready", "planned"):
-            err(f"certification {c.get('id')}", "status must be ready or planned")
-    cert_ids = {c["id"] for _, cs in data["addCertifications"] for c in cs}
-    for r in [r for _, rs in data["addRoles"] for r in rs]:
-        for field in ["id", "group", "name", "summary", "steps"]:
-            if field not in r:
-                err(f"role {r.get('id')}", f"missing {field}")
-        for s in r.get("steps", []):
-            for cid in s["items"]:
-                if cid not in cert_ids:
-                    err(f"role {r.get('id')}", f"unknown credential {cid}")
     projects = [p for _, ps in data["addProjects"] for p in ps]
     for p in projects:
         check_project(p, ctx, explainer_ids)
@@ -494,17 +542,13 @@ def main():
     planned = built | {sk for s in project_stubs for sk in s.get("skills", [])}
     missing = sorted(set(skills) - planned, key=lambda s: [int(x) for x in s.split(".")])
 
-    report(questions, ctx, strict)
+    report(questions, ctx, strict, TARGETS.get(cid, {}))
     print(f"Visuals: {len(visuals)}  Library: {len(library)}  Lessons: {len(lesson_ids)} "
           f"(exercises {sum(len(l['exercises']) for _, ls in data['addLessons'] for l in ls)})  "
           f"Explainers: {len(explainer_ids) - len(stubs)} + {len(stubs)} planned (steps {sum(len(s['steps']) for _, es in data['addExplainers'] for e in es for s in e['sections'])})  "
           f"Projects: {len(projects)} + {len(project_stubs)} planned")
     print(f"Project skills: built {len(built)}/{len(skills)}, with planned {len(planned)}/{len(skills)}"
           + (f", not covered: {' '.join(missing)}" if missing else ""))
-    for line in warnings + errors:
-        print(line)
-    print(f"\n{len(errors)} errors, {len(warnings)} warnings")
-    sys.exit(1 if errors else 0)
 
 
 main()

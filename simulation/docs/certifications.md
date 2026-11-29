@@ -4,12 +4,14 @@ The simulator code is the same for every exam. A certification is data: one entr
 
 ## Steps
 
-1. **Picker entry.** Add an object to `data/certifications.js`: `id` (lowercase, for example `saa-c03`), `code`, `name`, `level`, `summary`, and optionally `video` and `poster`.
+1. **Picker entry.** The credential is already in `data/certifications.js` as `planned`. Add its `code` (from the official exam guide) and set `status` to `ready` when its content is complete. Optional: `video`, `poster`.
 2. **Content folder.** Put the files in `data/<id>/`. (MLA-C02 was the first exam and its files sit directly in `data/`.)
-3. **Content list.** In `data/manifest.js` add `App.manifests['<id>'] = [...]` with the files in load order: the guide first, then visuals, library, questions, lessons, explainers, projects.
+3. **Content list.** In `data/manifest.js` add `App.manifests['<id>'] = [...]` with the files in load order: the guide first, then visuals, library, questions, lessons, explainers, projects. Paths are relative to `data/`, for example `'<id>/guide.js'`.
+   - **Shared files:** `visuals.js` and `library.js` (diagrams and service pages) can be listed by every certification, so a new exam reuses them and adds only its own extra file (`'<id>/visuals.js'`). Ids must stay unique across the files a certification loads.
 4. **Guide.** `<id>/guide.js` calls `setGuide({...})`. The code reads these fields from it:
    - `exam`, `code`, `previousCode`, `description`, `dates`, `gaDate` (optional)
-   - `formats.standard` and optionally `formats.beta`: `label`, `questions`, `minutes`, `simNote`
+   - `formats.standard` and optionally `formats.beta`: `label`, `questions`, `scored`, `unscored`, `minutes`, `simNote`
+   - `scale`: `{"min": 100, "max": 1000, "pass": 720}`, the score scale and pass mark from the exam guide (results, pass estimate and readiness use it)
    - `domains`: `id`, `name`, `weight`, and `tasks` with `skills` (`id`, `short`, `text`, `new`)
    - `tracks`: the project tracks, for example `{"ML": "Machine learning"}`
 5. **Questions and projects.** Same shapes as MLA-C02; see `docs/projects.md` and `docs/explainers.md`. Every question and project names skills from the guide.
@@ -29,13 +31,15 @@ The simulator code is the same for every exam. A certification is data: one entr
 
 ## Limits today
 
-- `tools/validate.py` reads the first guide it finds, so it validates one certification's content. Extend it when the second one is added.
 - Explainer widgets (`js/widgets/`) are loaded for every certification from `index.html`.
-- The pass estimate assumes a 720 pass mark and 50 scored questions (`js/stats.js`, `js/review.js`).
-
+- Question types are single and multi-response. Ordering, matching or case-study types are added only when an exam guide uses them.
+- Microcredentials are hands-on lab exams; their offline form (build projects and task checks) is decided when the first one is built.
 ## Checks
 
 ```
-uv run tools/validate.py
-uv run tools/check_refs.py
+uv run tools/validate.py              # catalog, roles, then every certification in the manifest
+uv run tools/validate.py --cert <id>  # one certification
+uv run tools/check_refs.py            # AWS docs links in all data files
 ```
+
+The validator also reports a key that appears twice in one JSON object (the last one would silently win).

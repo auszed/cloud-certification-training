@@ -34,6 +34,7 @@ setGuide({
   }
  ],
  "gaRegistration": "TBD on the AWS certification page",
+ "scale": {"min": 100, "max": 1000, "pass": 720},
  "formats": {
   "beta": {
    "label": "Beta (ME1-C02)",

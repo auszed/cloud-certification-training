@@ -4,7 +4,7 @@ App.views.results = function (el, params) {
   const s = App.store.data.sessions.find(x => x.id === params[0]);
   if (!s) return App.go('#/dashboard');
   const scaled = App.scaledScore(s.correct / s.total);
-  const pass = scaled >= 720;
+  const pass = scaled >= App.guide.scale.pass;
   const answered = s.items.filter(r => r.sel.length).length;
   const kpi = (value, label) => h('div', { class: 'kpi' }, h('div', { class: 'value' }, value), h('div', { class: 'label' }, label));
   const list = h('div', { class: 'stack' });
@@ -21,7 +21,7 @@ App.views.results = function (el, params) {
     h('p', { class: 'muted' }, new Date(s.date).toLocaleString()),
     h('div', { class: `alert ${pass ? 'ok' : 'bad'}` },
       h('strong', null, pass ? 'PASS (estimated). ' : 'FAIL (estimated). '),
-      `Estimated scaled score ${scaled} of 1,000. The pass mark is 720.`),
+      `Estimated scaled score ${scaled} of ${App.guide.scale.max.toLocaleString('en-US')}. The pass mark is ${App.guide.scale.pass}.`),
     h('div', { class: 'kpis' },
       kpi(`${App.pct(s.correct, s.total)}%`, `${s.correct} of ${s.total} correct`),
       kpi(scaled, 'Estimated scaled score'),
@@ -38,9 +38,16 @@ App.views.results = function (el, params) {
   show(s.items.some(r => !r.ok) ? 'wrong' : 'all');
 };
 
-/** Map raw accuracy to an estimated 100-1,000 scale with 72% at the 720 pass mark. */
+/** Map raw accuracy to the guide's scale (for example 100-1,000), with pass/max accuracy at the pass mark. */
 App.scaledScore = function (p) {
-  return Math.round(p <= 0.72 ? 100 + (p / 0.72) * 620 : 720 + ((p - 0.72) / 0.28) * 280);
+  const { min, max, pass } = App.guide.scale, r = pass / max;
+  return Math.round(p <= r ? min + (p / r) * (pass - min) : pass + ((p - r) / (1 - r)) * (max - pass));
+};
+
+/** Scored questions needed to pass: the same share as pass/max. */
+App.passNeed = function () {
+  const scored = App.guide.formats.standard.scored;
+  return { scored, need: Math.ceil(scored * App.guide.scale.pass / App.guide.scale.max) };
 };
 
 /** Domain table with the score-report style classification. */

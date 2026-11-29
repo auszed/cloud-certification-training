@@ -26,7 +26,7 @@ App.stats = {
     return out;
   },
 
-  /** Estimated chance to pass: P(at least 36 of 50 scored questions) from recent exam answers. */
+  /** Estimated chance to pass: P(enough scored questions right, see App.passNeed) from recent exam answers. */
   passProbability() {
     const exam = this.answers('exam');
     if (exam.length < this.PASS_UNLOCK) return { locked: true, need: this.PASS_UNLOCK - exam.length };
@@ -35,7 +35,7 @@ App.stats = {
       const g = byDomain[d.id] || { c: 0, n: 0 };
       return s + (d.weight / 100) * ((g.c + 1) / (g.n + 2));
     }, 0);
-    return { locked: false, p, prob: this.binomTail(50, 36, p) };
+    return { locked: false, p, prob: this.binomTail(App.passNeed().scored, App.passNeed().need, p) };
   },
 
   /** P(X >= k) for X ~ Binomial(n, p). */
@@ -104,7 +104,7 @@ App.stats = {
     if (missed > 30) tips.push(`You have ${missed} missed questions waiting. Clear some of them before you take new ones.`);
     const pass = this.passProbability();
     const recent = sessions.slice(-2);
-    if (!pass.locked && pass.prob >= 0.8 && recent.length === 2 && recent.every(s => App.scaledScore(s.correct / s.total) >= 720)) {
+    if (!pass.locked && pass.prob >= 0.8 && recent.length === 2 && recent.every(s => App.scaledScore(s.correct / s.total) >= App.guide.scale.pass)) {
       tips.push('You look ready. Before you book, take the AWS Certification Official Practice Exam on Skill Builder to confirm.');
     }
     return tips;

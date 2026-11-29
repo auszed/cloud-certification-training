@@ -46,7 +46,7 @@ App.formatCards = function () {
     h('div', { class: 'card' }, h('h3', null, f.standard.label),
       h('ul', { class: 'clean' },
         h('li', null, `${f.standard.questions} questions: ${f.standard.scored} scored + ${f.standard.unscored} unscored (not identified)`),
-        h('li', null, `${f.standard.minutes} minutes`), h('li', null, 'Scaled score 100-1,000, pass at 720')),
+        h('li', null, `${f.standard.minutes} minutes`), h('li', null, `Scaled score ${App.guide.scale.min}-${App.guide.scale.max.toLocaleString('en-US')}, pass at ${App.guide.scale.pass}`)),
       h('p', { class: 'muted small' }, f.standard.minutesNote)));
 };
 
