@@ -93,3 +93,10 @@ App.manifests['mla-c02'] = [
   'projects/secure-bedrock-access.js',
   'projects/planned.js',
 ];
+
+App.manifests['cloud-practitioner'] = [
+  'cloud-practitioner/guide.js',
+  'visuals.js',
+  'library.js',
+  'cloud-practitioner/planned.js',
+];

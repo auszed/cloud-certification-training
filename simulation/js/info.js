@@ -9,16 +9,16 @@ App.views.info = function (el) {
     h('p', null, g.description),
     h('div', { class: 'stack' },
       section('What the exam validates', list(g.validates)),
-      section('Key dates', App.datesTable(), h('p', { class: 'muted small' }, `GA registration: ${g.gaRegistration}.`)),
+      section('Key dates', App.datesTable(), g.gaRegistration ? h('p', { class: 'muted small' }, `GA registration: ${g.gaRegistration}.`) : null),
       section('Exam formats', App.formatCards()),
       section('Question types and scoring',
         h('div', { class: 'grid wide' }, g.questionTypes.map(t => h('div', null, h('strong', null, t.type), h('p', { class: 'small' }, t.text)))),
         list(g.scoring)),
       section('Domains and weightings', App.domainWeights()),
       section(`Content outline (${g.domains.flatMap(d => d.tasks).length} tasks, ${Object.keys(App.skills).length} skills)`, App.outline()),
-      section(`What's new in ${g.code}`, list(g.whatsNew)),
-      section(`Removed from ${g.code} (not tested anymore)`,
-        list(g.removedTopics.map(r => `Task ${r.task}: ${r.text}`))),
+      g.whatsNew?.length ? section(`What's new in ${g.code}`, list(g.whatsNew)) : null,
+      g.removedTopics?.length ? section(`Removed from ${g.code} (not tested anymore)`,
+        list(g.removedTopics.map(r => `Task ${r.task}: ${r.text}`))) : null,
       section('Target candidate',
         h('h3', null, 'Recommended experience'), list(g.targetCandidate),
         h('h3', null, 'Target roles'), list(g.targetRoles),
@@ -37,7 +37,7 @@ App.views.info = function (el) {
 App.formatCards = function () {
   const h = App.h, f = App.guide.formats;
   return h('div', { class: 'grid wide' },
-    h('div', { class: 'card' }, h('h3', null, f.beta.label),
+    f.beta && h('div', { class: 'card' }, h('h3', null, f.beta.label),
       h('ul', { class: 'clean' },
         h('li', null, `${f.beta.questions} questions, ${f.beta.minutes} minutes`),
         h('li', null, `Price: ${f.beta.price}`), h('li', null, f.beta.language),
@@ -47,18 +47,18 @@ App.formatCards = function () {
       h('ul', { class: 'clean' },
         h('li', null, `${f.standard.questions} questions: ${f.standard.scored} scored + ${f.standard.unscored} unscored (not identified)`),
         h('li', null, `${f.standard.minutes} minutes`), h('li', null, `Scaled score ${App.guide.scale.min}-${App.guide.scale.max.toLocaleString('en-US')}, pass at ${App.guide.scale.pass}`)),
-      h('p', { class: 'muted small' }, f.standard.minutesNote)));
+      f.standard.minutesNote && h('p', { class: 'muted small' }, f.standard.minutesNote)));
 };
 
 App.domainWeights = function () {
-  const h = App.h;
+  const h = App.h, prev = App.guide.domains.every(d => d.previousWeight != null);
   return h('table', { class: 'table' },
-    h('tr', null, h('th', null, 'Domain'), h('th', null, App.guide.code), h('th', { style: 'width:35%' }, ''), h('th', null, App.guide.previousCode)),
+    h('tr', null, h('th', null, 'Domain'), h('th', null, App.guide.code), h('th', { style: 'width:35%' }, ''), prev && h('th', null, App.guide.previousCode)),
     App.guide.domains.map(d => h('tr', null,
       h('td', null, h('span', { class: `badge d${d.id}` }, `D${d.id}`), ' ', d.name),
       h('td', null, h('strong', null, `${d.weight}%`)),
       h('td', null, h('div', { class: 'bar' }, h('span', { style: `width:${d.weight * 3}%` }))),
-      h('td', { class: 'muted' }, `${d.c01Weight}%`))));
+      prev && h('td', { class: 'muted' }, `${d.previousWeight}%`))));
 };
 
 /** Official outline with question count (links to skill practice) and your accuracy per skill. */

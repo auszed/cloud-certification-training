@@ -279,8 +279,8 @@ def aws_icons():
 
 def check_project_meta(p, ctx, where):
     """Track, exam skills and a domain that one of the skills belongs to (projects and stubs)."""
-    if p.get("track") not in {"ML", "GENAI"} or not p.get("tag", "").startswith(f"{p.get('track')} "):
-        err(where, f"track {p.get('track')} must be ML or GENAI and match the tag {p.get('tag')}")
+    if p.get("track") not in ctx["tracks"] or not p.get("tag", "").startswith(f"{p.get('track')} "):
+        err(where, f"track {p.get('track')} must be one of {sorted(ctx['tracks'])} and match the tag {p.get('tag')}")
     for sk in p.get("skills", []):
         if sk not in ctx["skills"]:
             err(where, f"unknown skill {sk}")
@@ -468,7 +468,7 @@ def validate_cert(cid, data, strict):
     skills = {s["id"]: {**s, "domain": d["id"]} for d in guide["domains"] for t in d["tasks"] for s in t["skills"]}
     visuals = {v["id"]: v for _, vs in data["addVisuals"] for v in vs}
     library = {e["id"]: e for _, es in data["addLibrary"] for e in es}
-    ctx = {"skills": skills, "visuals": visuals, "library": library, "oos": out_of_scope_patterns(guide), "icons": aws_icons()}
+    ctx = {"skills": skills, "visuals": visuals, "library": library, "oos": out_of_scope_patterns(guide), "icons": aws_icons(), "tracks": guide.get("tracks", {})}
     for e in library.values():
         if e.get("icon") and e["icon"] not in ctx["icons"]:
             err(f"library {e['id']}", f"unknown icon {e['icon']}")

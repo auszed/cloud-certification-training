@@ -13,7 +13,8 @@ addCertifications([
     "status": "planned",
     "name": "AWS Certified Cloud Practitioner",
     "level": "Foundational",
-    "summary": "Core AWS Cloud concepts, services, security, billing and pricing."
+    "summary": "Core AWS Cloud concepts, services, security, billing and pricing.",
+    "code": "CLF-C02"
   },
   {
     "id": "ai-practitioner",

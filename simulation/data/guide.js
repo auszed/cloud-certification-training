@@ -261,7 +261,7 @@ setGuide({
    "id": 1,
    "name": "Data Preparation for ML and AI",
    "weight": 28,
-   "c01Weight": 28,
+   "previousWeight": 28,
    "tasks": [
     {
      "id": "1.1",
@@ -437,7 +437,7 @@ setGuide({
    "id": 2,
    "name": "ML Model and Foundation Model (FM) Development",
    "weight": 24,
-   "c01Weight": 26,
+   "previousWeight": 26,
    "tasks": [
     {
      "id": "2.1",
@@ -625,7 +625,7 @@ setGuide({
    "id": 3,
    "name": "Deployment and Orchestration of ML and AI Workflows",
    "weight": 24,
-   "c01Weight": 22,
+   "previousWeight": 22,
    "tasks": [
     {
      "id": "3.1",
@@ -831,7 +831,7 @@ setGuide({
    "id": 4,
    "name": "Operating, Monitoring, and Securing ML and AI Solutions",
    "weight": 24,
-   "c01Weight": 24,
+   "previousWeight": 24,
    "tasks": [
     {
      "id": "4.1",
