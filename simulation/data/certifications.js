@@ -20,6 +20,7 @@ addCertifications([
     "id": "ai-practitioner",
     "type": "certification",
     "status": "planned",
+    "code": "AIF-C01",
     "name": "AWS Certified AI Practitioner",
     "level": "Foundational",
     "summary": "Core AI, ML and generative AI concepts and their AWS services."
