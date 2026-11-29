@@ -1740,5 +1740,215 @@ addVisuals([
    }
   ],
   "caption": "Match the need to the category: customers, help, build and release, desktops, web apps or devices."
+ },
+ {
+  "id": "purchase-options",
+  "kind": "compare",
+  "title": "EC2 purchasing options",
+  "columns": [
+   {
+    "id": "ondemand",
+    "label": "On-Demand"
+   },
+   {
+    "id": "sp",
+    "label": "Savings Plans"
+   },
+   {
+    "id": "ri",
+    "label": "Reserved Instances"
+   },
+   {
+    "id": "spot",
+    "label": "Spot Instances"
+   },
+   {
+    "id": "dedhost",
+    "label": "Dedicated Hosts"
+   },
+   {
+    "id": "dedinst",
+    "label": "Dedicated Instances"
+   },
+   {
+    "id": "cr",
+    "label": "Capacity Reservations"
+   }
+  ],
+  "rows": [
+   {
+    "label": "What you get",
+    "cells": [
+     "Pay by the second, no commitment",
+     "Lower prices for a USD-per-hour commitment for 1 or 3 years",
+     "Lower prices for a set instance configuration for 1 or 3 years",
+     "Spare capacity at steep discounts; can be interrupted with a 2-minute warning",
+     "A whole physical server for you; bring per-socket or per-core licenses",
+     "Instances on single-tenant hardware",
+     "Capacity held in one Availability Zone"
+    ],
+    "key": true
+   },
+   {
+    "label": "Good for",
+    "cells": [
+     "Short, unpredictable or new workloads",
+     "Steady use that may change family, size or Region (Compute Savings Plans)",
+     "Steady use of the same instance type",
+     "Batch jobs, data analysis, flexible or interruptible work",
+     "License or compliance needs tied to physical servers",
+     "Hardware isolation from other customers",
+     "Making sure capacity is there for an event"
+    ]
+   }
+  ],
+  "caption": "Commit for steady use, Spot for interruptible work, On-Demand for everything unpredictable."
+ },
+ {
+  "id": "ri-options",
+  "kind": "compare",
+  "title": "Reserved Instance flexibility",
+  "columns": [
+   {
+    "id": "standard",
+    "label": "Standard RI"
+   },
+   {
+    "id": "convertible",
+    "label": "Convertible RI"
+   },
+   {
+    "id": "regional",
+    "label": "Regional RI"
+   },
+   {
+    "id": "zonal",
+    "label": "Zonal RI"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Key point",
+    "cells": [
+     "Bigger discount; can be modified but not exchanged; can be sold in the RI Marketplace",
+     "Smaller discount; can be exchanged for a different family, OS or tenancy",
+     "Discount applies in any AZ of the Region and across sizes in the family",
+     "Reserves capacity in one AZ; must match the instance exactly"
+    ],
+    "key": true
+   },
+   {
+    "label": "In AWS Organizations",
+    "cells": [
+     "Discounts can be shared across accounts",
+     "Discounts can be shared across accounts",
+     "The management account controls sharing",
+     "Commitments apply first to the account that owns them"
+    ]
+   }
+  ],
+  "caption": "RIs are a billing discount on matching running instances, not separate machines."
+ },
+ {
+  "id": "data-transfer",
+  "kind": "compare",
+  "title": "Data transfer charges",
+  "columns": [
+   {
+    "id": "in",
+    "label": "Into AWS from the internet"
+   },
+   {
+    "id": "out",
+    "label": "Out to the internet"
+   },
+   {
+    "id": "region",
+    "label": "Between Regions"
+   },
+   {
+    "id": "az",
+    "label": "Between AZs in a Region"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Charged?",
+    "cells": [
+     "No charge",
+     "Charged per GB out",
+     "Charged on the data sent out of the source Region; no charge for data coming in",
+     "Charged in both directions for each resource"
+    ],
+    "key": true
+   },
+   {
+    "label": "Tip",
+    "cells": [
+     "Uploading data costs nothing in transfer fees",
+     "Use caching (CloudFront) to reduce repeated transfers",
+     "Keep chatty components in the same Region",
+     "Keep chatty components in the same AZ when availability allows"
+    ]
+   }
+  ],
+  "caption": "Inbound is free; outbound and cross-location traffic is where transfer costs come from."
+ },
+ {
+  "id": "cost-tools",
+  "kind": "compare",
+  "title": "Billing and cost management tools",
+  "columns": [
+   {
+    "id": "budgets",
+    "label": "AWS Budgets"
+   },
+   {
+    "id": "ce",
+    "label": "AWS Cost Explorer"
+   },
+   {
+    "id": "calc",
+    "label": "AWS Pricing Calculator"
+   },
+   {
+    "id": "cur",
+    "label": "AWS Cost and Usage Reports"
+   },
+   {
+    "id": "tags",
+    "label": "Cost allocation tags"
+   },
+   {
+    "id": "cb",
+    "label": "Consolidated billing"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Use it to",
+    "cells": [
+     "Set cost or usage budgets and get alerts or actions when actual or forecast spend crosses them",
+     "View and analyze past costs and usage, see forecasts and Savings Plans recommendations",
+     "Estimate the cost of a solution before building it",
+     "Get the most detailed line-item data, delivered to an S3 bucket",
+     "Label resources (AWS-generated or user-defined) and group costs by project or team",
+     "One bill for many accounts in AWS Organizations, with combined volume discounts"
+    ],
+    "key": true
+   },
+   {
+    "label": "Example",
+    "cells": [
+     "Email me when the forecast passes 1,000 USD",
+     "Which service grew most last quarter?",
+     "What would this new web app cost per month?",
+     "Hourly costs per resource for a finance tool",
+     "Costs per cost center",
+     "The management account pays for all member accounts"
+    ]
+   }
+  ],
+  "caption": "Plan with the calculator, control with Budgets, analyze with Cost Explorer, detail with CUR, group with tags."
  }
 ]);
