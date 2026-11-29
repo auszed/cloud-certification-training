@@ -1,6 +1,8 @@
 /* Global namespace, content registration and small DOM helpers. */
 window.App = {
   guide: null,
+  certifications: [],
+  roles: [],
   questions: [],
   visuals: {},
   library: {},

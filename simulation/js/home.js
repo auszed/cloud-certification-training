@@ -43,7 +43,7 @@ App.views.home = function (el) {
   App.append(el,
     h('h2', null, 'Your progress'),
     h('div', { class: 'card' },
-      h('p', { class: 'muted small' }, 'Progress is saved in this browser (localStorage). Export a backup file to keep it safe or move it to another browser.'),
+      h('p', { class: 'muted small' }, 'Progress is saved in the local database (data/progress.db) and in this browser. Export a backup file to move it to another computer.'),
       h('div', { class: 'row' },
         h('button', { class: 'btn', onclick: () => App.store.exportFile() }, 'Export backup'),
         h('button', { class: 'btn', onclick: () => file.click() }, 'Import backup'), file,

@@ -5,11 +5,16 @@
 import difflib
 import json
 import re
+import sqlite3
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent / "data"
+DB = ROOT / "content.db"
+# items.kind in content.db -> the content function the front end calls with that list
+KINDS = {"visual": "addVisuals", "library": "addLibrary", "lesson": "addLessons", "explainer": "addExplainers",
+         "explainer_stub": "addExplainerStubs", "project": "addProjects", "project_stub": "addProjectStubs"}
 # Question bank target per domain, by certification; certifications without targets only get the per-skill check.
 TARGETS = {"mla-c02": {1: 120, 2: 104, 3: 104, 4: 104}}
 GUIDE_FIELDS = ["exam", "code", "domains", "formats", "scale", "outOfScope"]
@@ -29,28 +34,35 @@ def warn(where, msg):
     warnings.append(f"WARN  {CERT}{where}: {msg}")
 
 
-def load(path):
-    """Return (function name, JSON payload) of a data file shaped like fn([...]);"""
-    text = path.read_text(encoding="utf-8")
-    m = re.match(r"^\s*(\w+)\((.*)\);\s*$", text, re.S)
-    if not m:
-        raise ValueError(f"{path.name}: expected fn(<json>);")
-    return m.group(1), json.loads(m.group(2), object_pairs_hook=lambda pairs: no_duplicate_keys(path, pairs))
+def connect():
+    """Open content.db read-only."""
+    return sqlite3.connect(f"file:{DB.as_posix()}?mode=ro", uri=True)
 
 
-def no_duplicate_keys(path, pairs):
-    """Build a dict, reporting keys that appear twice (in JSON the last one silently wins)."""
-    for key, count in Counter(k for k, _ in pairs).items():
-        if count > 1:
-            err(path.name, f"key {key} appears {count} times in one object")
-    return dict(pairs)
+def rows(con, sql, *args):
+    return [json.loads(r[0]) for r in con.execute(sql, args)]
 
 
-def manifests():
-    """Return {certification id: [content files]} from data/manifest.js."""
-    text = (ROOT / "manifest.js").read_text(encoding="utf-8")
-    blocks = re.findall(r"App\.manifests\['([^']+)'\]\s*=\s*\[(.*?)\];", text, re.S)
-    return {cid: re.findall(r"'([^']+\.js)'", body) for cid, body in blocks}
+def cert_ids(con):
+    """Credentials that have content (a guide) in content.db."""
+    return [r[0] for r in con.execute("SELECT cert FROM guides ORDER BY cert")]
+
+
+def load_catalog(con):
+    """Return {function name: [(source, payload)]} for the catalog and roles."""
+    return {"addCertifications": [("certifications", rows(con, "SELECT json FROM certifications ORDER BY pos"))],
+            "addRoles": [("roles", rows(con, "SELECT json FROM roles ORDER BY pos"))]}
+
+
+def load_cert(con, cid):
+    """Return {function name: [(source, payload)]} for one credential, shared items included, in load order."""
+    data = defaultdict(list)
+    data["setGuide"].append(("guide", rows(con, "SELECT json FROM guides WHERE cert = ?", cid)[0]))
+    data["addQuestions"].append(("questions", rows(con, "SELECT json FROM questions WHERE cert = ? ORDER BY pos", cid)))
+    for kind, fn in KINDS.items():
+        sql = "SELECT json FROM items WHERE kind = ? AND cert IN ('', ?) ORDER BY cert <> '', pos"
+        data[fn].append((kind, rows(con, sql, kind, cid)))
+    return data
 
 
 def visual_ids(v):
@@ -397,16 +409,6 @@ def near_duplicates(questions):
                     warn(a["id"], f"very similar to {b['id']}")
 
 
-def load_all(files):
-    """Return {function name: [(file, payload)]} for the given data files."""
-    data = defaultdict(list)
-    for f in files:
-        if (ROOT / f).exists():
-            fn, payload = load(ROOT / f)
-            data[fn].append((f, payload))
-    return data
-
-
 def check_catalog(data, lists):
     """Catalog entries, role paths, and a content list for every ready credential."""
     for c in [c for _, cs in data["addCertifications"] for c in cs]:
@@ -419,11 +421,11 @@ def check_catalog(data, lists):
         if c.get("status") not in ("ready", "planned"):
             err(f"certification {c.get('id')}", "status must be ready or planned")
         if ready and c.get("id") not in lists:
-            err(f"certification {c.get('id')}", "ready but has no App.manifests entry")
+            err(f"certification {c.get('id')}", "ready but has no content in content.db")
     cert_ids = {c["id"] for _, cs in data["addCertifications"] for c in cs}
     for cid in lists:
         if cid not in cert_ids:
-            err("manifest", f"{cid} is not in certifications.js")
+            err("content.db", f"{cid} is not in the certifications table")
     for r in [r for _, rs in data["addRoles"] for r in rs]:
         for field in ["id", "group", "name", "summary", "steps"]:
             if field not in r:
@@ -438,20 +440,15 @@ def main():
     global CERT
     strict = "--strict" in sys.argv
     only = sys.argv[sys.argv.index("--cert") + 1] if "--cert" in sys.argv else None
-    lists = manifests()
-    listed = {f for fs in lists.values() for f in fs} | {"certifications.js", "roles.js"}
-    on_disk = {p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*.js")} - {"manifest.js"}
-    for missing in sorted(on_disk - listed):
-        err("manifest", f"{missing} is not listed")
-    for f in sorted(listed - on_disk):
-        err("manifest", f"{f} does not exist")
-    check_catalog(load_all(["certifications.js", "roles.js"]), lists)
-    for cid, files in lists.items():
+    con = connect()
+    lists = cert_ids(con)
+    check_catalog(load_catalog(con), lists)
+    for cid in lists:
         if only and cid != only:
             continue
         CERT = f"[{cid}] "
         print(f"\n== {cid} ==")
-        validate_cert(cid, load_all(files), strict)
+        validate_cert(cid, load_cert(con, cid), strict)
         CERT = ""
     for line in warnings + errors:
         print(line)
@@ -460,7 +457,7 @@ def main():
 
 
 def validate_cert(cid, data, strict):
-    """All content checks for one certification's files."""
+    """All content checks for one certification's content."""
     guide = data["setGuide"][0][1]
     for field in GUIDE_FIELDS:
         if field not in guide:

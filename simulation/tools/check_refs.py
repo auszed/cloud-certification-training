@@ -7,6 +7,7 @@ docs.aws.amazon.com answers 200 even for missing .html pages, so each link is ch
 """
 import json
 import re
+import sqlite3
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -16,9 +17,12 @@ ROOT = Path(__file__).resolve().parent.parent / "data"
 
 
 def links():
+    """AWS links in every JSON column of content.db."""
+    con = sqlite3.connect(f"file:{(ROOT / 'content.db').as_posix()}?mode=ro", uri=True)
+    sql = " UNION ALL ".join(f"SELECT json FROM {t}" for t in ["certifications", "roles", "guides", "questions", "items"])
     found = set()
-    for path in ROOT.rglob("*.js"):
-        found.update(re.findall(r'"(https://(?:docs\.)?aws\.amazon\.com/[^"#?]+)', path.read_text(encoding="utf-8")))
+    for (text,) in con.execute(sql):
+        found.update(re.findall(r'"(https://(?:docs\.)?aws\.amazon\.com/[^"#?]+)', text))
     return sorted(found)
 
 

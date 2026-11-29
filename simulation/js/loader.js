@@ -1,15 +1,30 @@
-/* Load the selected certification's content files (data/manifest.js) in order, then start the app. */
-(function () {
-  App.store.load();
-  const files = App.manifests[App.store.cert] || [];
-  let i = 0;
-  function next() {
-    if (i >= files.length) return App.start();
-    const s = document.createElement('script');
-    s.src = 'data/' + files[i++];
-    s.onload = next;
-    s.onerror = () => { App.loadErrors.push(s.getAttribute('src')); next(); };
-    document.body.append(s);
+/* Load saved progress, the catalog and the selected certification's content from the local server (SQLite), then start the app. */
+(async function () {
+  async function get(path) {
+    const res = await fetch(path);
+    if (!res.ok) throw new Error(`${path} (${res.status})`);
+    return res.json();
   }
-  next();
+  try {
+    App.store.pull(await get('/api/progress'));
+    App.store.load();
+    const cat = await get('/api/catalog');
+    addCertifications(cat.certifications);
+    addRoles(cat.roles);
+    if (App.store.cert) {
+      const c = await get(`/api/content/${encodeURIComponent(App.store.cert)}`);
+      setGuide(c.guide);
+      addQuestions(c.questions);
+      addVisuals(c.visuals);
+      addLibrary(c.library);
+      addLessons(c.lessons);
+      addExplainers(c.explainers);
+      addExplainerStubs(c.explainerStubs);
+      addProjects(c.projects);
+      addProjectStubs(c.projectStubs);
+    }
+  } catch (e) {
+    App.loadErrors.push(e.message);
+  }
+  App.start();
 })();

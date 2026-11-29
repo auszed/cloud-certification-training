@@ -38,19 +38,42 @@ App.store = {
     if (JSON.parse(old).cert) localStorage.setItem(this.CERT_KEY, 'mla-c02');
   },
 
+  /** Fill keys this browser lacks from progress.db, then send the browser's keys that the database lacks or holds differently. */
+  pull(saved) {
+    for (const [k, v] of Object.entries(saved)) if (localStorage.getItem(k) == null) localStorage.setItem(k, v);
+    for (const k of Object.keys(localStorage)) {
+      if (k.startsWith('examSim.') && saved[k] !== localStorage.getItem(k)) this.send(k, localStorage.getItem(k));
+    }
+  },
+
+  /** Write one key to progress.db (null deletes it). Writes run in order and survive a page reload. */
+  send(key, value) {
+    const opts = value == null ? { method: 'DELETE' } : { method: 'PUT', body: value };
+    opts.keepalive = (value || '').length < 60000;
+    this.queue = (this.queue || Promise.resolve())
+      .then(() => fetch(`/api/progress/${encodeURIComponent(key)}`, opts))
+      .catch(e => console.error('Progress not saved to the database:', e));
+  },
+
   /** Select a certification, or none with null. */
   choose(id) {
     if (id) localStorage.setItem(this.CERT_KEY, id);
     else localStorage.removeItem(this.CERT_KEY);
+    this.send(this.CERT_KEY, id || null);
   },
 
   /** The chosen job role id, shared by all credentials. */
   role() { return localStorage.getItem(this.ROLE_KEY); },
 
-  chooseRole(id) { localStorage.setItem(this.ROLE_KEY, id); },
+  chooseRole(id) {
+    localStorage.setItem(this.ROLE_KEY, id);
+    this.send(this.ROLE_KEY, id);
+  },
 
   save() {
-    localStorage.setItem(this.key(), JSON.stringify(this.data));
+    const value = JSON.stringify(this.data);
+    localStorage.setItem(this.key(), value);
+    this.send(this.key(), value);
   },
 
   /** Record one answered question and update the missed queue. */
