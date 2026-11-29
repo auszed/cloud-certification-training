@@ -404,5 +404,220 @@ addVisuals([
    }
   ],
   "caption": "Decide from data: measure first, then size, schedule, scale and commit."
+ },
+ {
+  "id": "shared-responsibility",
+  "kind": "compare",
+  "title": "Shared responsibility model",
+  "columns": [
+   {
+    "id": "aws",
+    "label": "AWS: security OF the cloud"
+   },
+   {
+    "id": "customer",
+    "label": "Customer: security IN the cloud"
+   },
+   {
+    "id": "shared",
+    "label": "Shared controls"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Covers",
+    "cells": [
+     "Hardware, software, networking and facilities that run AWS services; physical security",
+     "Data, identities and access, guest OS and apps on EC2, security group and encryption settings",
+     "Patch management, configuration management, awareness and training"
+    ],
+    "key": true
+   },
+   {
+    "label": "Example",
+    "cells": [
+     "Guards and power in the data centers",
+     "Who can read the S3 bucket",
+     "AWS patches the host; you patch the guest OS"
+    ]
+   }
+  ],
+  "caption": "The customer's share depends on the service: most for EC2, less for RDS, least for Lambda, S3 and DynamoDB."
+ },
+ {
+  "id": "responsibility-by-service",
+  "kind": "compare",
+  "title": "Who does what: EC2, RDS, Lambda",
+  "columns": [
+   {
+    "id": "ec2",
+    "label": "Amazon EC2"
+   },
+   {
+    "id": "rds",
+    "label": "Amazon RDS"
+   },
+   {
+    "id": "lambda",
+    "label": "AWS Lambda"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Operating system patches",
+    "cells": [
+     "Customer patches the guest OS",
+     "AWS patches; customer picks the maintenance window",
+     "AWS (managed runtimes are updated automatically)"
+    ],
+    "key": true
+   },
+   {
+    "label": "Customer still owns",
+    "cells": [
+     "Apps, security groups, data, IAM",
+     "Database users, security groups, encryption settings, data",
+     "Function code, IAM permissions, data"
+    ]
+   },
+   {
+    "label": "Service type",
+    "cells": [
+     "Infrastructure (IaaS)",
+     "Managed service",
+     "Serverless"
+    ]
+   }
+  ],
+  "caption": "The more AWS manages, the less the customer configures; data and access always stay with the customer."
+ },
+ {
+  "id": "security-services",
+  "kind": "compare",
+  "title": "Security services that find and block problems",
+  "columns": [
+   {
+    "id": "inspector",
+    "label": "Amazon Inspector"
+   },
+   {
+    "id": "guardduty",
+    "label": "Amazon GuardDuty"
+   },
+   {
+    "id": "securityhub",
+    "label": "AWS Security Hub"
+   },
+   {
+    "id": "shield",
+    "label": "AWS Shield"
+   },
+   {
+    "id": "waf",
+    "label": "AWS WAF"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Does",
+    "cells": [
+     "Scans workloads for software vulnerabilities and network exposure",
+     "Detects threats from logs, such as stolen credentials or cryptomining",
+     "One view of security findings, checked against standards",
+     "Protects against DDoS attacks",
+     "Filters web requests with rules"
+    ],
+    "key": true
+   },
+   {
+    "label": "Example",
+    "cells": [
+     "An EC2 instance runs a library with a known CVE",
+     "Calls from a known malicious IP address",
+     "A score against AWS Foundational Security Best Practices",
+     "A flood of traffic to a public site",
+     "Block SQL injection attempts"
+    ]
+   }
+  ],
+  "caption": "Inspector finds weaknesses, GuardDuty finds threats, Security Hub collects findings, Shield and WAF protect the front door."
+ },
+ {
+  "id": "governance-tools",
+  "kind": "compare",
+  "title": "Monitor, audit, record and report",
+  "columns": [
+   {
+    "id": "cloudwatch",
+    "label": "Amazon CloudWatch"
+   },
+   {
+    "id": "cloudtrail",
+    "label": "AWS CloudTrail"
+   },
+   {
+    "id": "config",
+    "label": "AWS Config"
+   },
+   {
+    "id": "artifact",
+    "label": "AWS Artifact"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Answers",
+    "cells": [
+     "How is the resource performing? (metrics, logs, alarms)",
+     "Who did what, and when? (API activity)",
+     "How is the resource configured, and how did it change?",
+     "Where are the AWS compliance reports?"
+    ],
+    "key": true
+   },
+   {
+    "label": "Example",
+    "cells": [
+     "CPU above 80% raises an alarm",
+     "Which user deleted the bucket",
+     "A security group was opened to the internet last week",
+     "Download the SOC 2 or PCI report for an auditor"
+    ]
+   }
+  ],
+  "caption": "Monitoring is CloudWatch, auditing is CloudTrail and Config, AWS's own reports are in Artifact."
+ },
+ {
+  "id": "encryption-options",
+  "kind": "compare",
+  "title": "Encryption at rest and in transit",
+  "columns": [
+   {
+    "id": "rest",
+    "label": "At rest"
+   },
+   {
+    "id": "transit",
+    "label": "In transit"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Protects",
+    "cells": [
+     "Stored data: disks, databases, objects, backups",
+     "Data moving over a network"
+    ],
+    "key": true
+   },
+   {
+    "label": "On AWS",
+    "cells": [
+     "AWS KMS keys; S3 encrypts new objects by default (SSE-S3); RDS and EBS encryption",
+     "TLS connections; certificates from AWS Certificate Manager (ACM)"
+    ]
+   }
+  ],
+  "caption": "Both are customer choices to configure; AWS provides the tools."
  }
 ]);
