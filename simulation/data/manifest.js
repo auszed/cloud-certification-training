@@ -119,4 +119,5 @@ App.manifests['ai-practitioner'] = [
   'ai-practitioner/visuals.js',
   'ai-practitioner/questions/d1-01.js',
   'ai-practitioner/questions/d1-02.js',
+  'ai-practitioner/questions/d2-01.js',
 ];

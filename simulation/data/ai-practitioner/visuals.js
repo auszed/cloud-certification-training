@@ -571,5 +571,273 @@ addVisuals([
    }
   ],
   "caption": "Accuracy misleads when one class is rare; pair model metrics with business metrics."
+ },
+ {
+  "id": "genai-concepts",
+  "kind": "compare",
+  "title": "Core generative AI terms",
+  "columns": [
+   {
+    "id": "token",
+    "label": "Token"
+   },
+   {
+    "id": "chunk",
+    "label": "Chunking"
+   },
+   {
+    "id": "embedding",
+    "label": "Embedding"
+   },
+   {
+    "id": "vector",
+    "label": "Vector"
+   },
+   {
+    "id": "transformer",
+    "label": "Transformer LLM"
+   },
+   {
+    "id": "multimodal",
+    "label": "Multimodal model"
+   },
+   {
+    "id": "diffusion",
+    "label": "Diffusion model"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Means",
+    "cells": [
+     "A unit of text the model reads or writes: a word, part of a word or a symbol",
+     "Splitting long documents into smaller pieces",
+     "Turning text or images into numbers that capture meaning",
+     "The list of numbers an embedding produces; close vectors mean similar meaning",
+     "A large language model built on the transformer architecture, which uses attention over the whole input",
+     "A model that takes or produces more than one type of data, such as text and images",
+     "A model that creates images by starting from noise and removing it step by step"
+    ],
+    "key": true
+   },
+   {
+    "label": "Why it matters",
+    "cells": [
+     "Pricing and limits are counted in tokens",
+     "Chunks fit the context window and improve search",
+     "Enables semantic search and RAG",
+     "Stored in vector databases for similarity search",
+     "Powers chat, summarization and code generation",
+     "Describe a photo or answer questions about a chart",
+     "Text-to-image generation"
+    ]
+   }
+  ],
+  "caption": "Tokens are what you pay for; embeddings and vectors are how meaning is searched."
+ },
+ {
+  "id": "fm-lifecycle",
+  "kind": "compare",
+  "title": "Foundation model lifecycle",
+  "columns": [
+   {
+    "id": "data",
+    "label": "Data selection"
+   },
+   {
+    "id": "select",
+    "label": "Model selection"
+   },
+   {
+    "id": "pretrain",
+    "label": "Pre-training"
+   },
+   {
+    "id": "finetune",
+    "label": "Fine-tuning"
+   },
+   {
+    "id": "eval",
+    "label": "Evaluation"
+   },
+   {
+    "id": "deploy",
+    "label": "Deployment"
+   },
+   {
+    "id": "feedback",
+    "label": "Feedback"
+   }
+  ],
+  "rows": [
+   {
+    "label": "What happens",
+    "cells": [
+     "Gather large, diverse, high-quality data",
+     "Choose an architecture or an existing model that fits the need",
+     "Train on huge unlabeled data to learn general patterns",
+     "Adapt the model to a task or domain with smaller labeled data",
+     "Test quality, safety and fit with benchmarks and human review",
+     "Make the model available to apps",
+     "Use user feedback and monitoring to improve the next version"
+    ],
+    "key": true
+   }
+  ],
+  "caption": "Most companies start from a pre-trained FM and only fine-tune, evaluate, deploy and collect feedback."
+ },
+ {
+  "id": "token-pricing",
+  "kind": "compare",
+  "title": "How token-based pricing affects cost and speed",
+  "columns": [
+   {
+    "id": "input",
+    "label": "Input tokens"
+   },
+   {
+    "id": "output",
+    "label": "Output tokens"
+   },
+   {
+    "id": "ondemand",
+    "label": "On-demand"
+   },
+   {
+    "id": "batch",
+    "label": "Batch and Flex"
+   },
+   {
+    "id": "pt",
+    "label": "Provisioned Throughput"
+   }
+  ],
+  "rows": [
+   {
+    "label": "What it is",
+    "cells": [
+     "Tokens in the prompt, including added documents and history",
+     "Tokens the model generates in its response",
+     "Pay per token with no commitment",
+     "Lower price per token for work that can wait",
+     "Buy a fixed level of throughput for a model"
+    ],
+    "key": true
+   },
+   {
+    "label": "Effect",
+    "cells": [
+     "Longer prompts cost more and take longer to process",
+     "Longer answers cost more and take longer to generate",
+     "Good for variable or new workloads",
+     "Cheaper, but results are not immediate",
+     "Steady high volume or custom models; you pay for the reserved capacity"
+    ]
+   }
+  ],
+  "caption": "Shorter prompts, a lower maximum output length and batch processing all reduce token spend."
+ },
+ {
+  "id": "context-window",
+  "kind": "compare",
+  "title": "What goes into the context window",
+  "columns": [
+   {
+    "id": "system",
+    "label": "System prompt"
+   },
+   {
+    "id": "query",
+    "label": "User query"
+   },
+   {
+    "id": "profile",
+    "label": "User profile"
+   },
+   {
+    "id": "memory",
+    "label": "Memory"
+   },
+   {
+    "id": "tools",
+    "label": "Tools and MCP servers"
+   },
+   {
+    "id": "kb",
+    "label": "Knowledge bases"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Purpose",
+    "cells": [
+     "Sets the model's role and core task",
+     "The actual request or input",
+     "Facts about the user, such as plan or history",
+     "Earlier conversation so the model can follow along",
+     "Lets the model look up or act on outside systems",
+     "Retrieved documents (RAG) to ground the answer"
+    ],
+    "key": true
+   }
+  ],
+  "caption": "Prompt engineering decides what to ask; context engineering decides what to show the model."
+ },
+ {
+  "id": "agentic-concepts",
+  "kind": "compare",
+  "title": "Agentic AI building blocks",
+  "columns": [
+   {
+    "id": "tools",
+    "label": "Tool use"
+   },
+   {
+    "id": "mcp",
+    "label": "Model Context Protocol"
+   },
+   {
+    "id": "memory",
+    "label": "Memory"
+   },
+   {
+    "id": "orchestration",
+    "label": "Workflow orchestration"
+   },
+   {
+    "id": "workflow",
+    "label": "Workflow agents"
+   },
+   {
+    "id": "collab",
+    "label": "Multi-agent collaboration"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Means",
+    "cells": [
+     "The agent calls APIs, functions or code to get data or take actions",
+     "An open standard that connects agents to external tools and data sources",
+     "Short-term memory for the current conversation; long-term memory across sessions",
+     "Running the steps of a task in order, with retries and checks",
+     "A central coordinator agent delegates tasks to specialized agents in a set flow",
+     "Peer agents with different roles share information and adapt together"
+    ],
+    "key": true
+   },
+   {
+    "label": "Example",
+    "cells": [
+     "Look up an order in a database",
+     "Expose a ticketing system as tools any agent can use",
+     "Remember a user's preferred language",
+     "Book, confirm and notify in sequence",
+     "A supervisor sends tasks to a research agent and a writer agent",
+     "Agents negotiate a plan for a complex problem"
+    ]
+   }
+  ],
+  "caption": "Agents reason with an FM, act with tools, remember with memory and coordinate with other agents."
  }
 ]);
