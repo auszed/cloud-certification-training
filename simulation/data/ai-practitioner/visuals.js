@@ -839,5 +839,289 @@ addVisuals([
    }
   ],
   "caption": "Agents reason with an FM, act with tools, remember with memory and coordinate with other agents."
+ },
+ {
+  "id": "genai-tradeoffs",
+  "kind": "compare",
+  "title": "Generative AI: strengths and weaknesses",
+  "columns": [
+   {
+    "id": "adapt",
+    "label": "Adaptability"
+   },
+   {
+    "id": "respond",
+    "label": "Responsiveness"
+   },
+   {
+    "id": "converse",
+    "label": "Conversation"
+   },
+   {
+    "id": "generate",
+    "label": "Content generation"
+   },
+   {
+    "id": "halluc",
+    "label": "Hallucination"
+   },
+   {
+    "id": "interp",
+    "label": "Interpretability"
+   },
+   {
+    "id": "nondet",
+    "label": "Nondeterminism"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Means",
+    "cells": [
+     "One model handles many tasks, guided by prompts, without retraining",
+     "Answers in seconds, at any hour",
+     "Natural back-and-forth dialogue in plain language",
+     "Creates new text, images, code or audio",
+     "Confident output that is false or made up",
+     "Hard to explain why the model gave an answer",
+     "The same prompt can give different answers"
+    ],
+    "key": true
+   },
+   {
+    "label": "Type",
+    "cells": [
+     "Strength",
+     "Strength",
+     "Strength",
+     "Strength",
+     "Weakness",
+     "Weakness",
+     "Weakness"
+    ]
+   }
+  ],
+  "caption": "Ground answers, keep humans in the loop for important decisions, and test outputs to manage the weaknesses."
+ },
+ {
+  "id": "model-selection",
+  "kind": "compare",
+  "title": "Factors for choosing a GenAI model",
+  "columns": [
+   {
+    "id": "modality",
+    "label": "Model type and modality"
+   },
+   {
+    "id": "perf",
+    "label": "Performance and capabilities"
+   },
+   {
+    "id": "constraints",
+    "label": "Constraints"
+   },
+   {
+    "id": "compliance",
+    "label": "Compliance"
+   },
+   {
+    "id": "cost",
+    "label": "Cost"
+   },
+   {
+    "id": "latency",
+    "label": "Latency"
+   },
+   {
+    "id": "complexity",
+    "label": "Model size and complexity"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Ask",
+    "cells": [
+     "Text, images, audio, video, embeddings? One type or several?",
+     "How well does it do my task, languages and reasoning?",
+     "Is the context window and output length enough?",
+     "Is it available in my Region and allowed by my rules and licenses?",
+     "What is the price per token or per hour at my volume?",
+     "How fast must the answer arrive?",
+     "Do I need a large model, or will a smaller, faster one do?"
+    ],
+    "key": true
+   }
+  ],
+  "caption": "Pick the smallest model that meets quality, latency, compliance and cost needs."
+ },
+ {
+  "id": "genai-business-metrics",
+  "kind": "compare",
+  "title": "Business metrics for GenAI applications",
+  "columns": [
+   {
+    "id": "conversion",
+    "label": "Conversion rate"
+   },
+   {
+    "id": "arpu",
+    "label": "Average revenue per user"
+   },
+   {
+    "id": "clv",
+    "label": "Customer lifetime value"
+   },
+   {
+    "id": "roi",
+    "label": "Return on investment"
+   },
+   {
+    "id": "efficiency",
+    "label": "Efficiency"
+   },
+   {
+    "id": "accuracy",
+    "label": "Accuracy"
+   },
+   {
+    "id": "crossdomain",
+    "label": "Cross-domain performance"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Measures",
+    "cells": [
+     "Share of visitors who complete a goal, such as a purchase",
+     "Revenue divided by the number of users",
+     "Total value a customer brings over time",
+     "Gain compared with the cost of the solution",
+     "Work done per hour or per person",
+     "Share of answers that are correct",
+     "How well one model works across different tasks or business areas"
+    ],
+    "key": true
+   }
+  ],
+  "caption": "Tie each GenAI project to one or two business metrics measured before and after launch."
+ },
+ {
+  "id": "genai-services",
+  "kind": "compare",
+  "title": "AWS services to build GenAI applications",
+  "columns": [
+   {
+    "id": "bedrock",
+    "label": "Amazon Bedrock"
+   },
+   {
+    "id": "agentcore",
+    "label": "Amazon Bedrock AgentCore"
+   },
+   {
+    "id": "strands",
+    "label": "Strands Agents"
+   },
+   {
+    "id": "sagemaker",
+    "label": "Amazon SageMaker AI"
+   },
+   {
+    "id": "jumpstart",
+    "label": "SageMaker JumpStart"
+   },
+   {
+    "id": "quick",
+    "label": "Amazon Quick"
+   },
+   {
+    "id": "kiro",
+    "label": "Kiro"
+   }
+  ],
+  "rows": [
+   {
+    "label": "What it is",
+    "cells": [
+     "Fully managed access to FMs from Amazon and other providers through one API",
+     "Services to deploy and run agents securely at scale with any framework and model",
+     "Open source SDK to build agents with a model-driven approach",
+     "Build, train, fine-tune and host your own models",
+     "Hub of pre-trained and open source models to deploy and customize",
+     "AI agents for business users: research, analytics, automation",
+     "Agentic coding from specs to code and tests"
+    ],
+    "key": true
+   },
+   {
+    "label": "Pick it when",
+    "cells": [
+     "You want FMs with no servers to manage",
+     "Your agents need runtime, memory, identity, gateway or observability",
+     "You are writing agent code in Python or TypeScript",
+     "You need full control over training and hosting",
+     "You want to start from an open model",
+     "Business users need answers without code",
+     "Developers want AI help building software"
+    ]
+   }
+  ],
+  "caption": "Bedrock for FMs, AgentCore to run agents, Strands to write them, SageMaker AI for full control."
+ },
+ {
+  "id": "aws-genai-benefits",
+  "kind": "compare",
+  "title": "Why build GenAI on AWS",
+  "columns": [
+   {
+    "id": "access",
+    "label": "Accessibility"
+   },
+   {
+    "id": "barrier",
+    "label": "Lower barrier to entry"
+   },
+   {
+    "id": "speed",
+    "label": "Speed to market"
+   },
+   {
+    "id": "costeff",
+    "label": "Cost-effectiveness"
+   },
+   {
+    "id": "security",
+    "label": "Security and privacy"
+   },
+   {
+    "id": "compliance",
+    "label": "Compliance"
+   },
+   {
+    "id": "shared",
+    "label": "Shared responsibility"
+   },
+   {
+    "id": "safety",
+    "label": "Safety"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Means",
+    "cells": [
+     "Many models through one API; no ML expertise needed to start",
+     "No infrastructure or model training needed to build an app",
+     "Prototype and launch in weeks with managed services",
+     "Pay per use instead of buying hardware",
+     "Encryption, IAM, private connectivity; Bedrock does not use your content to improve base models or share it with model providers",
+     "Services in scope for programs such as SOC and ISO",
+     "AWS secures the infrastructure; you secure your data, access and app",
+     "Tools such as Amazon Bedrock Guardrails filter harmful content"
+    ],
+    "key": true
+   }
+  ],
+  "caption": "Managed services shorten the path from idea to production while AWS handles the infrastructure."
  }
 ]);
