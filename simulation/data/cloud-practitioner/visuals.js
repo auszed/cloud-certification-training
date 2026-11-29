@@ -1323,5 +1323,164 @@ addVisuals([
    }
   ],
   "caption": "VPN is fast to set up over the internet; Direct Connect is a dedicated private line."
+ },
+ {
+  "id": "storage-types",
+  "kind": "compare",
+  "title": "Object, block, file and hybrid storage",
+  "columns": [
+   {
+    "id": "s3",
+    "label": "Amazon S3 (object)"
+   },
+   {
+    "id": "ebs",
+    "label": "Amazon EBS (block)"
+   },
+   {
+    "id": "instancestore",
+    "label": "Instance store (block)"
+   },
+   {
+    "id": "efs",
+    "label": "Amazon EFS (file)"
+   },
+   {
+    "id": "fsx",
+    "label": "Amazon FSx (file)"
+   },
+   {
+    "id": "sgw",
+    "label": "AWS Storage Gateway (hybrid)"
+   }
+  ],
+  "rows": [
+   {
+    "label": "What it is",
+    "cells": [
+     "Objects in buckets, any amount of data",
+     "Volumes attached to one EC2 instance, like a hard drive; snapshots for backup",
+     "Temporary disks physically on the host",
+     "Serverless, elastic shared file system (NFS)",
+     "Managed file systems such as Windows File Server (SMB)",
+     "Connects on-premises apps to AWS storage with a local cache"
+    ],
+    "key": true
+   },
+   {
+    "label": "Use it for",
+    "cells": [
+     "Data lakes, websites, backups, archives, media",
+     "Boot and data volumes, databases on EC2",
+     "Buffers, caches, scratch data (lost when the instance stops)",
+     "Many Linux instances sharing the same files",
+     "Windows apps, file shares and home directories",
+     "Low-latency local access to cloud-backed files, volumes or tapes"
+    ]
+   }
+  ],
+  "caption": "Objects: S3. One instance's disk: EBS. Shared files: EFS or FSx. On-premises access to cloud storage: Storage Gateway."
+ },
+ {
+  "id": "s3-classes",
+  "kind": "compare",
+  "title": "Amazon S3 storage classes",
+  "columns": [
+   {
+    "id": "standard",
+    "label": "S3 Standard"
+   },
+   {
+    "id": "it",
+    "label": "S3 Intelligent-Tiering"
+   },
+   {
+    "id": "ia",
+    "label": "S3 Standard-IA"
+   },
+   {
+    "id": "onezone",
+    "label": "S3 One Zone-IA"
+   },
+   {
+    "id": "glacierir",
+    "label": "S3 Glacier Instant Retrieval"
+   },
+   {
+    "id": "glacierfr",
+    "label": "S3 Glacier Flexible Retrieval"
+   },
+   {
+    "id": "deep",
+    "label": "S3 Glacier Deep Archive"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Best for",
+    "cells": [
+     "Frequently accessed data (the default)",
+     "Changing or unknown access patterns; moves objects automatically",
+     "Long-lived, infrequently accessed data that cannot be re-created",
+     "Infrequent data you can re-create; stored in one Availability Zone",
+     "Rarely accessed data that needs millisecond retrieval",
+     "Archives where some data may be needed in minutes",
+     "Archives that are very rarely accessed"
+    ],
+    "key": true
+   },
+   {
+    "label": "Access",
+    "cells": [
+     "Milliseconds",
+     "Milliseconds (optional archive tiers need a restore)",
+     "Milliseconds",
+     "Milliseconds",
+     "Milliseconds",
+     "Archived, not real-time",
+     "Archived, not real-time"
+    ]
+   }
+  ],
+  "caption": "Cooler classes cost less to store but can have minimum durations and retrieval fees."
+ },
+ {
+  "id": "data-protection",
+  "kind": "compare",
+  "title": "Lifecycle policies and AWS Backup",
+  "columns": [
+   {
+    "id": "lifecycle",
+    "label": "S3 Lifecycle"
+   },
+   {
+    "id": "backup",
+    "label": "AWS Backup"
+   },
+   {
+    "id": "snapshot",
+    "label": "EBS snapshots"
+   }
+  ],
+  "rows": [
+   {
+    "label": "What it does",
+    "cells": [
+     "Moves objects to cheaper classes over time, or deletes expired ones",
+     "Central, automated backup policies across AWS services and on premises",
+     "Point-in-time backup of one EBS volume"
+    ],
+    "key": true
+   },
+   {
+    "label": "Example",
+    "cells": [
+     "Move logs to Standard-IA after 30 days and delete them after a year",
+     "One backup plan for RDS, EBS, EFS and DynamoDB with retention rules",
+     "Back up a volume before an upgrade and restore a new volume from it"
+    ]
+   }
+  ],
+  "caption": "Lifecycle controls cost of S3 data; AWS Backup centralizes protection across services."
  }
 ]);
