@@ -619,5 +619,212 @@ addVisuals([
    }
   ],
   "caption": "Both are customer choices to configure; AWS provides the tools."
+ },
+ {
+  "id": "iam-identities",
+  "kind": "compare",
+  "title": "IAM building blocks",
+  "columns": [
+   {
+    "id": "user",
+    "label": "IAM user"
+   },
+   {
+    "id": "group",
+    "label": "User group"
+   },
+   {
+    "id": "role",
+    "label": "IAM role"
+   },
+   {
+    "id": "policy",
+    "label": "Policy"
+   }
+  ],
+  "rows": [
+   {
+    "label": "What it is",
+    "cells": [
+     "One person or app with long-term credentials",
+     "A set of users that share permissions",
+     "An identity anyone trusted can assume, with temporary credentials",
+     "A JSON document that allows or denies actions"
+    ],
+    "key": true
+   },
+   {
+    "label": "Use it for",
+    "cells": [
+     "Specific cases only; prefer federation for people",
+     "Give the same permissions to a team (groups cannot be nested)",
+     "Apps on AWS, cross-account access, federated users",
+     "AWS managed, customer managed or inline permissions"
+    ]
+   }
+  ],
+  "caption": "Least privilege: grant only the permissions needed for the task."
+ },
+ {
+  "id": "access-methods",
+  "kind": "compare",
+  "title": "Ways to sign in and get access",
+  "columns": [
+   {
+    "id": "mfa",
+    "label": "MFA"
+   },
+   {
+    "id": "identitycenter",
+    "label": "IAM Identity Center"
+   },
+   {
+    "id": "federation",
+    "label": "Federation"
+   },
+   {
+    "id": "crossaccount",
+    "label": "Cross-account role"
+   }
+  ],
+  "rows": [
+   {
+    "label": "What it does",
+    "cells": [
+     "Asks for a second factor after the password",
+     "One place to give workforce users access to many accounts and apps",
+     "Users sign in with an external identity provider (SAML 2.0, OIDC)",
+     "A user in one account assumes a role in another"
+    ],
+    "key": true
+   },
+   {
+    "label": "Example",
+    "cells": [
+     "A security key or authenticator app code",
+     "Staff pick an account from one portal",
+     "Employees use the company directory login",
+     "Auditors read logs in the production account"
+    ]
+   }
+  ],
+  "caption": "Prefer temporary credentials (roles, federation) over long-term access keys."
+ },
+ {
+  "id": "root-user",
+  "kind": "compare",
+  "title": "The account root user",
+  "columns": [
+   {
+    "id": "only",
+    "label": "Only the root user can"
+   },
+   {
+    "id": "protect",
+    "label": "Protect it by"
+   },
+   {
+    "id": "avoid",
+    "label": "Do not"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Examples",
+    "cells": [
+     "Change settings and close a standalone account, activate IAM access to billing, configure S3 MFA delete, register as a Reserved Instance Marketplace seller",
+     "A strong password, MFA, a group email address, restricted recovery options, monitoring its use",
+     "Use it for daily tasks or create access keys for it"
+    ],
+    "key": true
+   }
+  ],
+  "caption": "Create an administrative user or Identity Center user for daily work; keep the root user for the few tasks that need it."
+ },
+ {
+  "id": "security-info",
+  "kind": "compare",
+  "title": "Where to find security help",
+  "columns": [
+   {
+    "id": "marketplace",
+    "label": "AWS Marketplace"
+   },
+   {
+    "id": "kc",
+    "label": "AWS Knowledge Center"
+   },
+   {
+    "id": "center",
+    "label": "AWS Security Center"
+   },
+   {
+    "id": "blog",
+    "label": "AWS Security Blog"
+   },
+   {
+    "id": "ta",
+    "label": "AWS Trusted Advisor"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Gives",
+    "cells": [
+     "Third-party security software to buy and deploy",
+     "Answers to common questions and problems",
+     "AWS security resources, compliance and bulletins",
+     "Articles on new features and best practices",
+     "Checks of your account, including security checks"
+    ],
+    "key": true
+   }
+  ],
+  "caption": "Trusted Advisor looks at your own account; the others are information or products."
+ },
+ {
+  "id": "credentials",
+  "kind": "compare",
+  "title": "Storing and controlling credentials",
+  "columns": [
+   {
+    "id": "secrets",
+    "label": "AWS Secrets Manager"
+   },
+   {
+    "id": "params",
+    "label": "Systems Manager Parameter Store"
+   },
+   {
+    "id": "pwpolicy",
+    "label": "IAM password policy"
+   },
+   {
+    "id": "keys",
+    "label": "Access keys"
+   }
+  ],
+  "rows": [
+   {
+    "label": "What it is",
+    "cells": [
+     "Stores, retrieves and rotates secrets such as database passwords and API keys",
+     "Central store of named configuration values, such as AMI IDs or license keys",
+     "Account rule for IAM user password length, complexity and rotation",
+     "Long-term ID and secret for programmatic calls"
+    ],
+    "key": true
+   },
+   {
+    "label": "Remember",
+    "cells": [
+     "Automatic rotation; no hard-coded credentials",
+     "No hard-coded configuration values",
+     "The default AWS policy applies if none is set",
+     "Prefer temporary credentials (roles); never for the root user"
+    ]
+   }
+  ],
+  "caption": "Keep secrets out of code; rotate them; prefer temporary credentials."
  }
 ]);

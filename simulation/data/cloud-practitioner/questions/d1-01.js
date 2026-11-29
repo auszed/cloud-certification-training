@@ -21,6 +21,10 @@ addQuestions([
    "Wrong: true advantage, but it is about how you pay.",
    "Wrong: true advantage, but it is about capacity, not location."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
+   "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html"
+  ],
   "visual": {
    "use": "cloud-advantages",
    "map": [
@@ -29,11 +33,7 @@ addQuestions([
     "fixed2var",
     "capacity"
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
-   "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html"
-  ]
+  }
  },
  {
   "id": "clf-q-1.1.1-02",
@@ -57,6 +57,9 @@ addQuestions([
    "Wrong: no advance request is needed for ordinary capacity.",
    "Wrong: no contract is needed to launch resources on demand."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+  ],
   "visual": {
    "use": "cloud-advantages",
    "map": [
@@ -65,10 +68,7 @@ addQuestions([
     null,
     null
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
-  ]
+  }
  },
  {
   "id": "clf-q-1.1.1-03",
@@ -92,6 +92,10 @@ addQuestions([
    "Correct: Regions close to users reduce latency.",
    "Wrong: an on-premises database is far from viewers on other continents."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html",
+   "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+  ],
   "visual": {
    "use": "cloud-advantages",
    "map": [
@@ -100,11 +104,7 @@ addQuestions([
     "global",
     null
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html",
-   "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
-  ]
+  }
  },
  {
   "id": "clf-q-1.1.1-04",
@@ -131,6 +131,10 @@ addQuestions([
    "Wrong: you still need backups to recover from deletion or corruption.",
    "Wrong: edge locations offer a limited set of services, not all of them."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html",
+   "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+  ],
   "visual": {
    "use": "cloud-advantages",
    "map": [
@@ -140,11 +144,7 @@ addQuestions([
     null,
     null
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html",
-   "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
-  ]
+  }
  },
  {
   "id": "clf-q-1.1.2-01",
@@ -168,6 +168,9 @@ addQuestions([
    "Wrong: agility is about how fast teams can try and change things.",
    "Wrong: durability is about not losing stored data."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+  ],
   "visual": {
    "use": "cloud-traits",
    "map": [
@@ -176,10 +179,7 @@ addQuestions([
     "agile",
     null
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
-  ]
+  }
  },
  {
   "id": "clf-q-1.1.2-02",
@@ -203,6 +203,9 @@ addQuestions([
    "Correct: copies in separate Availability Zones survive the loss of one.",
    "Wrong: a bigger instance is still a single point of failure."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html"
+  ],
   "visual": {
    "use": "cloud-traits",
    "map": [
@@ -211,10 +214,7 @@ addQuestions([
     "ha",
     null
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html"
-  ]
+  }
  },
  {
   "id": "clf-q-1.1.2-03",
@@ -238,6 +238,9 @@ addQuestions([
    "Wrong: that is elasticity.",
    "Wrong: that is durability."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+  ],
   "visual": {
    "use": "cloud-traits",
    "map": [
@@ -246,10 +249,7 @@ addQuestions([
     "elastic",
     null
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
-  ]
+  }
  },
  {
   "id": "clf-q-1.1.2-04",
@@ -276,6 +276,9 @@ addQuestions([
    "Wrong: patching the guest operating system on EC2 stays the customer's job.",
    "Wrong: auto scaling does not configure encryption."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+  ],
   "visual": {
    "use": "cloud-traits",
    "map": [
@@ -285,10 +288,7 @@ addQuestions([
     null,
     null
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
-  ]
+  }
  },
  {
   "id": "clf-q-1.2.1-01",
@@ -312,6 +312,9 @@ addQuestions([
    "Wrong: this pillar is about running workloads and improving processes.",
    "Wrong: this pillar is about reducing energy and resource use."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html"
+  ],
   "visual": {
    "use": "wa-pillars",
    "map": [
@@ -320,10 +323,7 @@ addQuestions([
     "opex",
     "sustain"
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html"
-  ]
+  }
  },
  {
   "id": "clf-q-1.2.1-02",
@@ -347,6 +347,9 @@ addQuestions([
    "Wrong: cost may fall too, but energy impact is the sustainability pillar.",
    "Wrong: security protects data, systems and assets."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html"
+  ],
   "visual": {
    "use": "wa-pillars",
    "map": [
@@ -355,10 +358,7 @@ addQuestions([
     "cost",
     "security"
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html"
-  ]
+  }
  },
  {
   "id": "clf-q-1.2.1-03",
@@ -388,6 +388,9 @@ addQuestions([
    "Wrong: a quality, not a pillar name.",
    "Wrong: part of reliability, not a pillar name."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html"
+  ],
   "visual": {
    "use": "wa-pillars",
    "map": [
@@ -398,10 +401,7 @@ addQuestions([
     null,
     null
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html"
-  ]
+  }
  },
  {
   "id": "clf-q-1.2.1-04",
@@ -425,6 +425,9 @@ addQuestions([
    "Correct: reliability is about consistent, correct function and recovery.",
    "Wrong: security is about protecting data and systems."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html"
+  ],
   "visual": {
    "use": "wa-pillars",
    "map": [
@@ -433,10 +436,7 @@ addQuestions([
     "reliability",
     "security"
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html"
-  ]
+  }
  },
  {
   "id": "clf-q-1.2.2-01",
@@ -460,6 +460,9 @@ addQuestions([
    "Wrong: reliability is about correct function and recovery.",
    "Wrong: sustainability is about energy and resource use."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html"
+  ],
   "visual": {
    "use": "wa-pillars",
    "map": [
@@ -468,10 +471,7 @@ addQuestions([
     "reliability",
     "sustain"
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html"
-  ]
+  }
  },
  {
   "id": "clf-q-1.2.2-02",
@@ -495,6 +495,9 @@ addQuestions([
    "Wrong: encryption is security.",
    "Wrong: threat detection is security."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html"
+  ],
   "visual": {
    "use": "wa-pillars",
    "map": [
@@ -503,10 +506,7 @@ addQuestions([
     "security",
     "security"
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html"
-  ]
+  }
  },
  {
   "id": "clf-q-1.2.2-03",
@@ -530,6 +530,9 @@ addQuestions([
    "Wrong: it is about the design's ability to survive failure, not operating processes.",
    "Wrong: it is not about energy use."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html"
+  ],
   "visual": {
    "use": "wa-pillars",
    "map": [
@@ -538,10 +541,7 @@ addQuestions([
     "opex",
     "sustain"
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html"
-  ]
+  }
  },
  {
   "id": "clf-q-1.2.2-04",
@@ -565,6 +565,9 @@ addQuestions([
    "Wrong: the cheapest design can fail reliability or security needs.",
    "Wrong: sustainability is a pillar weighed like the others."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html"
+  ],
   "visual": {
    "use": "wa-pillars",
    "map": [
@@ -573,10 +576,7 @@ addQuestions([
     "cost",
     "sustain"
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html"
-  ]
+  }
  },
  {
   "id": "clf-q-1.3.1-01",
@@ -600,6 +600,9 @@ addQuestions([
    "Correct: the Business perspective links cloud spending to outcomes.",
    "Wrong: People is about culture, skills and organization."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/foundational-capabilities.html"
+  ],
   "visual": {
    "use": "caf-perspectives",
    "map": [
@@ -608,10 +611,7 @@ addQuestions([
     "business",
     "people"
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/foundational-capabilities.html"
-  ]
+  }
  },
  {
   "id": "clf-q-1.3.1-02",
@@ -635,6 +635,9 @@ addQuestions([
    "Wrong: Security covers confidentiality, integrity and availability.",
    "Wrong: Platform covers the technical platform."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/foundational-capabilities.html"
+  ],
   "visual": {
    "use": "caf-perspectives",
    "map": [
@@ -643,10 +646,7 @@ addQuestions([
     "security",
     "platform"
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/foundational-capabilities.html"
-  ]
+  }
  },
  {
   "id": "clf-q-1.3.1-03",
@@ -673,6 +673,9 @@ addQuestions([
    "Wrong: not an outcome named by AWS CAF.",
    "Wrong: more manual work is the opposite of operational efficiency."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/whitepapers/latest/aws-caf-governance-perspective/benefits-management.html"
+  ],
   "visual": {
    "use": "caf-perspectives",
    "map": [
@@ -682,10 +685,7 @@ addQuestions([
     null,
     null
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/whitepapers/latest/aws-caf-governance-perspective/benefits-management.html"
-  ]
+  }
  },
  {
   "id": "clf-q-1.3.1-04",
@@ -709,6 +709,9 @@ addQuestions([
    "Correct: sustainability and transparency are the ESG outcome.",
    "Wrong: efficiency is about lower operating cost and effort."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/whitepapers/latest/aws-caf-governance-perspective/benefits-management.html"
+  ],
   "visual": {
    "use": "caf-perspectives",
    "map": [
@@ -717,10 +720,7 @@ addQuestions([
     "business",
     null
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/whitepapers/latest/aws-caf-governance-perspective/benefits-management.html"
-  ]
+  }
  },
  {
   "id": "clf-q-1.3.2-01",
@@ -744,6 +744,9 @@ addQuestions([
    "Wrong: repurchase replaces it with another product.",
    "Wrong: retire shuts it down."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html"
+  ],
   "visual": {
    "use": "migration-7rs",
    "map": [
@@ -752,10 +755,7 @@ addQuestions([
     "repurchase",
     "retire"
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html"
-  ]
+  }
  },
  {
   "id": "clf-q-1.3.2-02",
@@ -779,6 +779,9 @@ addQuestions([
    "Correct: moving to a managed service with small changes is replatform.",
    "Wrong: rehost would move the server unchanged to EC2."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html"
+  ],
   "visual": {
    "use": "migration-7rs",
    "map": [
@@ -787,10 +790,7 @@ addQuestions([
     "replatform",
     "rehost"
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html"
-  ]
+  }
  },
  {
   "id": "clf-q-1.3.2-03",
@@ -814,6 +814,9 @@ addQuestions([
    "Wrong: a cold archive restore takes long and misses recent changes.",
    "Wrong: stopping the source for weeks means long downtime."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html"
+  ],
   "visual": {
    "use": "migration-7rs",
    "map": [
@@ -822,10 +825,7 @@ addQuestions([
     null,
     null
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html"
-  ]
+  }
  },
  {
   "id": "clf-q-1.3.2-04",
@@ -849,6 +849,9 @@ addQuestions([
    "Wrong: buying a replacement for an unused application wastes money.",
    "Correct: an unused application can be decommissioned."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html"
+  ],
   "visual": {
    "use": "migration-7rs",
    "map": [
@@ -857,10 +860,7 @@ addQuestions([
     "repurchase",
     "retire"
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html"
-  ]
+  }
  },
  {
   "id": "clf-q-1.4.1-01",
@@ -884,6 +884,9 @@ addQuestions([
    "Correct: pay-as-you-go is variable expense.",
    "Wrong: a flat fee is fixed, whatever you use."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+  ],
   "visual": {
    "use": "cost-models",
    "map": [
@@ -892,10 +895,7 @@ addQuestions([
     "cloud",
     null
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
-  ]
+  }
  },
  {
   "id": "clf-q-1.4.1-02",
@@ -919,6 +919,9 @@ addQuestions([
    "Wrong: this is also the reverse.",
    "Wrong: usage-based bills are variable."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+  ],
   "visual": {
    "use": "cost-models",
    "map": [
@@ -927,10 +930,7 @@ addQuestions([
     "onprem",
     null
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
-  ]
+  }
  },
  {
   "id": "clf-q-1.4.1-03",
@@ -954,6 +954,9 @@ addQuestions([
    "Correct: pay-per-use compute is variable.",
    "Wrong: equipment bought for the peak is fixed."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+  ],
   "visual": {
    "use": "cost-models",
    "map": [
@@ -962,10 +965,7 @@ addQuestions([
     "cloud",
     "onprem"
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
-  ]
+  }
  },
  {
   "id": "clf-q-1.4.1-04",
@@ -992,6 +992,9 @@ addQuestions([
    "Wrong: you pay for what you run, used or not.",
    "Wrong: prices are not fixed for ten years."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+  ],
   "visual": {
    "use": "cost-models",
    "map": [
@@ -1001,10 +1004,7 @@ addQuestions([
     null,
     null
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
-  ]
+  }
  },
  {
   "id": "clf-q-1.4.2-01",
@@ -1034,6 +1034,9 @@ addQuestions([
    "Wrong: application design stays with the company.",
    "Wrong: code stays with the company."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+  ],
   "visual": {
    "use": "cost-models",
    "map": [
@@ -1044,10 +1047,7 @@ addQuestions([
     null,
     null
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
-  ]
+  }
  },
  {
   "id": "clf-q-1.4.2-02",
@@ -1071,6 +1071,9 @@ addQuestions([
    "Wrong: vendors do not charge for idle hours.",
    "Wrong: busy servers use more power, not less."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+  ],
   "visual": {
    "use": "cost-models",
    "map": [
@@ -1079,10 +1082,7 @@ addQuestions([
     null,
     null
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
-  ]
+  }
  },
  {
   "id": "clf-q-1.4.2-03",
@@ -1106,6 +1106,9 @@ addQuestions([
    "Wrong: this is an AWS cost.",
    "Wrong: this is an AWS cost."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+  ],
   "visual": {
    "use": "cost-models",
    "map": [
@@ -1114,10 +1117,7 @@ addQuestions([
     "cloud",
     "cloud"
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
-  ]
+  }
  },
  {
   "id": "clf-q-1.4.2-04",
@@ -1141,6 +1141,9 @@ addQuestions([
    "Wrong: this is about deploying worldwide.",
    "Wrong: this is about lower prices."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+  ],
   "visual": {
    "use": "cloud-advantages",
    "map": [
@@ -1149,10 +1152,7 @@ addQuestions([
     "global",
     "scale"
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
-  ]
+  }
  },
  {
   "id": "clf-q-1.4.3-01",
@@ -1176,6 +1176,9 @@ addQuestions([
    "Wrong: there is no such licensing model.",
    "Wrong: the Free Tier is not about third-party licenses."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/license-manager/latest/userguide/license-manager.html"
+  ],
   "visual": {
    "use": "license-models",
    "map": [
@@ -1184,10 +1187,7 @@ addQuestions([
     null,
     null
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/license-manager/latest/userguide/license-manager.html"
-  ]
+  }
  },
  {
   "id": "clf-q-1.4.3-02",
@@ -1211,6 +1211,9 @@ addQuestions([
    "Correct: license included puts the license in the instance price.",
    "Wrong: a volume agreement is a purchase from the vendor."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/license-manager/latest/userguide/license-manager.html"
+  ],
   "visual": {
    "use": "license-models",
    "map": [
@@ -1219,10 +1222,7 @@ addQuestions([
     "included",
     null
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/license-manager/latest/userguide/license-manager.html"
-  ]
+  }
  },
  {
   "id": "clf-q-1.4.3-03",
@@ -1246,6 +1246,9 @@ addQuestions([
    "Wrong: AWS Config records resource configurations.",
    "Wrong: AWS Budgets tracks spending against a budget."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/license-manager/latest/userguide/license-manager.html"
+  ],
   "visual": {
    "use": "license-models",
    "map": [
@@ -1254,10 +1257,7 @@ addQuestions([
     null,
     null
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/license-manager/latest/userguide/license-manager.html"
-  ]
+  }
  },
  {
   "id": "clf-q-1.4.3-04",
@@ -1281,6 +1281,9 @@ addQuestions([
    "Wrong: tracking its own inventory is the BYOL case.",
    "Wrong: a cheaper vendor agreement points to BYOL."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/license-manager/latest/userguide/license-manager.html"
+  ],
   "visual": {
    "use": "license-models",
    "map": [
@@ -1289,10 +1292,7 @@ addQuestions([
     "byol",
     "byol"
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/license-manager/latest/userguide/license-manager.html"
-  ]
+  }
  },
  {
   "id": "clf-q-1.4.4-01",
@@ -1316,6 +1316,9 @@ addQuestions([
    "Correct: this is the definition of rightsizing.",
    "Wrong: Region choice is not sizing."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/select-the-correct-resource-type-size-and-number.html"
+  ],
   "visual": {
    "use": "cost-levers",
    "map": [
@@ -1324,10 +1327,7 @@ addQuestions([
     "rightsize",
     null
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/select-the-correct-resource-type-size-and-number.html"
-  ]
+  }
  },
  {
   "id": "clf-q-1.4.4-02",
@@ -1351,6 +1351,9 @@ addQuestions([
    "Correct: Compute Optimizer gives rightsizing recommendations.",
    "Wrong: Config records configuration changes."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html"
+  ],
   "visual": {
    "use": "cost-levers",
    "map": [
@@ -1359,10 +1362,7 @@ addQuestions([
     "rightsize",
     null
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html"
-  ]
+  }
  },
  {
   "id": "clf-q-1.4.4-03",
@@ -1386,6 +1386,10 @@ addQuestions([
    "Wrong: another instance doubles the waste.",
    "Wrong: moving Regions does not fix oversizing."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html",
+   "https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/select-the-correct-resource-type-size-and-number.html"
+  ],
   "visual": {
    "use": "cost-levers",
    "map": [
@@ -1394,11 +1398,7 @@ addQuestions([
     "scale",
     null
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html",
-   "https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/select-the-correct-resource-type-size-and-number.html"
-  ]
+  }
  },
  {
   "id": "clf-q-1.4.4-04",
@@ -1422,6 +1422,10 @@ addQuestions([
    "Wrong: the largest size usually wastes money.",
    "Wrong: preference is not data."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/select-the-correct-resource-type-size-and-number.html",
+   "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html"
+  ],
   "visual": {
    "use": "cost-levers",
    "map": [
@@ -1430,11 +1434,7 @@ addQuestions([
     null,
     null
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/select-the-correct-resource-type-size-and-number.html",
-   "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html"
-  ]
+  }
  },
  {
   "id": "clf-q-1.4.5-01",
@@ -1458,6 +1458,9 @@ addQuestions([
    "Wrong: templates do not change performance.",
    "Wrong: templates do not provide encryption by themselves."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html"
+  ],
   "visual": {
    "use": "cost-levers",
    "map": [
@@ -1466,10 +1469,7 @@ addQuestions([
     null,
     null
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html"
-  ]
+  }
  },
  {
   "id": "clf-q-1.4.5-02",
@@ -1493,6 +1493,9 @@ addQuestions([
    "Correct: a template gives identical, repeatable builds.",
    "Wrong: AWS Support does not build customer environments."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html"
+  ],
   "visual": {
    "use": "cost-levers",
    "map": [
@@ -1501,10 +1504,7 @@ addQuestions([
     null,
     null
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html"
-  ]
+  }
  },
  {
   "id": "clf-q-1.4.5-03",
@@ -1531,6 +1531,9 @@ addQuestions([
    "Wrong: prices do not change.",
    "Wrong: quotas are not changed by automation."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html"
+  ],
   "visual": {
    "use": "cost-levers",
    "map": [
@@ -1540,10 +1543,7 @@ addQuestions([
     null,
     null
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html"
-  ]
+  }
  },
  {
   "id": "clf-q-1.4.5-04",
@@ -1567,6 +1567,9 @@ addQuestions([
    "Wrong: economies of scale explain AWS prices.",
    "Wrong: high availability adds copies, not savings."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+  ],
   "visual": {
    "use": "cost-levers",
    "map": [
@@ -1575,10 +1578,7 @@ addQuestions([
     null,
     null
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
-  ]
+  }
  },
  {
   "id": "clf-q-1.4.6-01",
@@ -1602,6 +1602,9 @@ addQuestions([
    "Wrong: AWS pays for its power.",
    "Wrong: instances are not shared that way."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+  ],
   "visual": {
    "use": "cloud-advantages",
    "map": [
@@ -1610,10 +1613,7 @@ addQuestions([
     null,
     null
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
-  ]
+  }
  },
  {
   "id": "clf-q-1.4.6-02",
@@ -1637,6 +1637,9 @@ addQuestions([
    "Correct: this is the economies of scale advantage.",
    "Wrong: this is about how you pay, not how much."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+  ],
   "visual": {
    "use": "cloud-advantages",
    "map": [
@@ -1645,10 +1648,7 @@ addQuestions([
     "scale",
     "fixed2var"
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
-  ]
+  }
  },
  {
   "id": "clf-q-1.4.6-03",
@@ -1672,6 +1672,9 @@ addQuestions([
    "Wrong: agility is about speed.",
    "Wrong: high availability is about surviving failures."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+  ],
   "visual": {
    "use": "cloud-advantages",
    "map": [
@@ -1680,10 +1683,7 @@ addQuestions([
     "agility",
     null
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
-  ]
+  }
  },
  {
   "id": "clf-q-1.4.6-04",
@@ -1710,6 +1710,9 @@ addQuestions([
    "Wrong: prices are not fixed.",
    "Wrong: every customer benefits."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+  ],
   "visual": {
    "use": "cloud-advantages",
    "map": [
@@ -1719,9 +1722,6 @@ addQuestions([
     null,
     null
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
-  ]
+  }
  }
 ]);

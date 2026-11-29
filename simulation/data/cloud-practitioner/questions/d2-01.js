@@ -21,6 +21,10 @@ addQuestions([
    "Wrong: customer code and data stay the customer's responsibility.",
    "Wrong: AWS also runs the servers and networks, not only buildings."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html",
+   "https://aws.amazon.com/compliance/shared-responsibility-model/"
+  ],
   "visual": {
    "use": "shared-responsibility",
    "map": [
@@ -29,11 +33,7 @@ addQuestions([
     null,
     null
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html",
-   "https://aws.amazon.com/compliance/shared-responsibility-model/"
-  ]
+  }
  },
  {
   "id": "clf-q-2.1.1-02",
@@ -57,6 +57,9 @@ addQuestions([
    "Wrong: the global network is AWS's job.",
    "Wrong: hardware is AWS's job."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html"
+  ],
   "visual": {
    "use": "shared-responsibility",
    "map": [
@@ -65,10 +68,7 @@ addQuestions([
     "aws",
     "aws"
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html"
-  ]
+  }
  },
  {
   "id": "clf-q-2.1.1-03",
@@ -92,6 +92,9 @@ addQuestions([
    "Wrong: configuration is a shared control.",
    "Wrong: training is a shared control."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html"
+  ],
   "visual": {
    "use": "shared-responsibility",
    "map": [
@@ -100,10 +103,7 @@ addQuestions([
     "shared",
     "shared"
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html"
-  ]
+  }
  },
  {
   "id": "clf-q-2.1.1-04",
@@ -133,6 +133,9 @@ addQuestions([
    "Wrong: customer specific.",
    "Wrong: AWS's responsibility."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html"
+  ],
   "visual": {
    "use": "shared-responsibility",
    "map": [
@@ -143,10 +146,7 @@ addQuestions([
     "customer",
     "aws"
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html"
-  ]
+  }
  },
  {
   "id": "clf-q-2.1.2-01",
@@ -173,6 +173,9 @@ addQuestions([
    "Wrong: the hypervisor is AWS's.",
    "Wrong: facilities are AWS's."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html"
+  ],
   "visual": {
    "use": "responsibility-by-service",
    "map": [
@@ -182,10 +185,7 @@ addQuestions([
     null,
     null
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html"
-  ]
+  }
  },
  {
   "id": "clf-q-2.1.2-02",
@@ -209,6 +209,10 @@ addQuestions([
    "Wrong: auditors review controls; they do not configure them.",
    "Wrong: S3 supports encryption with AWS KMS keys (SSE-KMS)."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html",
+   "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryption.html"
+  ],
   "visual": {
    "use": "shared-responsibility",
    "map": [
@@ -217,11 +221,7 @@ addQuestions([
     null,
     null
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html",
-   "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryption.html"
-  ]
+  }
  },
  {
   "id": "clf-q-2.1.2-03",
@@ -245,6 +245,10 @@ addQuestions([
    "Wrong: physical infrastructure is AWS's.",
    "Wrong: Lambda updates managed runtimes automatically by default."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html",
+   "https://docs.aws.amazon.com/lambda/latest/dg/lambda-security.html"
+  ],
   "visual": {
    "use": "shared-responsibility",
    "map": [
@@ -253,11 +257,7 @@ addQuestions([
     "aws",
     "aws"
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html",
-   "https://docs.aws.amazon.com/lambda/latest/dg/lambda-security.html"
-  ]
+  }
  },
  {
   "id": "clf-q-2.1.2-04",
@@ -281,6 +281,9 @@ addQuestions([
    "Wrong: AWS manages DynamoDB storage.",
    "Wrong: physical security is AWS's."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html"
+  ],
   "visual": {
    "use": "shared-responsibility",
    "map": [
@@ -289,10 +292,7 @@ addQuestions([
     "aws",
     "aws"
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html"
-  ]
+  }
  },
  {
   "id": "clf-q-2.1.3-01",
@@ -316,6 +316,9 @@ addQuestions([
    "Correct: AWS secures its facilities.",
    "Wrong: the customer classifies its data."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html"
+  ],
   "visual": {
    "use": "shared-responsibility",
    "map": [
@@ -324,10 +327,7 @@ addQuestions([
     "aws",
     "customer"
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html"
-  ]
+  }
  },
  {
   "id": "clf-q-2.1.3-02",
@@ -351,6 +351,9 @@ addQuestions([
    "Wrong: an ISP has no access to AWS hosts.",
    "Wrong: partners do not patch AWS hosts."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html"
+  ],
   "visual": {
    "use": "shared-responsibility",
    "map": [
@@ -359,10 +362,7 @@ addQuestions([
     null,
     null
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html"
-  ]
+  }
  },
  {
   "id": "clf-q-2.1.3-03",
@@ -386,6 +386,9 @@ addQuestions([
    "Wrong: AWS runs these services.",
    "Correct: AWS runs everything below the endpoint."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html"
+  ],
   "visual": {
    "use": "shared-responsibility",
    "map": [
@@ -394,10 +397,7 @@ addQuestions([
     null,
     "aws"
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html"
-  ]
+  }
  },
  {
   "id": "clf-q-2.1.3-04",
@@ -421,6 +421,10 @@ addQuestions([
    "Wrong: customers have no access to the hypervisor.",
    "Wrong: customer settings are the customer's responsibility."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html",
+   "https://docs.aws.amazon.com/lambda/latest/dg/lambda-security.html"
+  ],
   "visual": {
    "use": "governance-tools",
    "map": [
@@ -429,11 +433,7 @@ addQuestions([
     null,
     null
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html",
-   "https://docs.aws.amazon.com/lambda/latest/dg/lambda-security.html"
-  ]
+  }
  },
  {
   "id": "clf-q-2.1.4-01",
@@ -457,6 +457,9 @@ addQuestions([
    "Wrong: customers cannot reach the hypervisor or host.",
    "Wrong: instances need regular patches."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html"
+  ],
   "visual": {
    "use": "shared-responsibility",
    "map": [
@@ -465,10 +468,7 @@ addQuestions([
     "customer",
     null
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html"
-  ]
+  }
  },
  {
   "id": "clf-q-2.1.4-02",
@@ -492,6 +492,9 @@ addQuestions([
    "Wrong: AWS configures its servers.",
    "Wrong: AWS manages its storage firmware."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html"
+  ],
   "visual": {
    "use": "shared-responsibility",
    "map": [
@@ -500,10 +503,7 @@ addQuestions([
     "aws",
     "aws"
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html"
-  ]
+  }
  },
  {
   "id": "clf-q-2.1.4-03",
@@ -527,6 +527,9 @@ addQuestions([
    "Correct: each side trains its own people.",
    "Wrong: training is still needed."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html"
+  ],
   "visual": {
    "use": "shared-responsibility",
    "map": [
@@ -535,10 +538,7 @@ addQuestions([
     "shared",
     null
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html"
-  ]
+  }
  },
  {
   "id": "clf-q-2.1.4-04",
@@ -562,6 +562,10 @@ addQuestions([
    "Wrong: the customer chooses a maintenance window.",
    "Wrong: RDS receives patches."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html",
+   "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.html"
+  ],
   "visual": {
    "use": "responsibility-by-service",
    "map": [
@@ -570,11 +574,7 @@ addQuestions([
     null,
     null
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html",
-   "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.html"
-  ]
+  }
  },
  {
   "id": "clf-q-2.1.5-01",
@@ -598,6 +598,9 @@ addQuestions([
    "Wrong: DynamoDB is abstracted.",
    "Correct: EC2 leaves the most to the customer."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html"
+  ],
   "visual": {
    "use": "responsibility-by-service",
    "map": [
@@ -606,10 +609,7 @@ addQuestions([
     null,
     "ec2"
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html"
-  ]
+  }
  },
  {
   "id": "clf-q-2.1.5-02",
@@ -633,6 +633,10 @@ addQuestions([
    "Wrong: encryption choices stay with the customer.",
    "Correct: AWS takes over host OS patching."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.html",
+   "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html"
+  ],
   "visual": {
    "use": "responsibility-by-service",
    "map": [
@@ -641,11 +645,7 @@ addQuestions([
     null,
     "rds"
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.html",
-   "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html"
-  ]
+  }
  },
  {
   "id": "clf-q-2.1.5-03",
@@ -669,6 +669,9 @@ addQuestions([
    "Wrong: Lambda updates runtimes regularly.",
    "Correct: Lambda applies them automatically."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/lambda/latest/dg/runtimes-update.html"
+  ],
   "visual": {
    "use": "responsibility-by-service",
    "map": [
@@ -677,10 +680,7 @@ addQuestions([
     null,
     "lambda"
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/lambda/latest/dg/runtimes-update.html"
-  ]
+  }
  },
  {
   "id": "clf-q-2.1.5-04",
@@ -707,6 +707,10 @@ addQuestions([
    "Wrong: AWS manages it for both.",
    "Wrong: AWS runs Lambda's servers."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html",
+   "https://docs.aws.amazon.com/lambda/latest/dg/lambda-security.html"
+  ],
   "visual": {
    "use": "responsibility-by-service",
    "map": [
@@ -716,11 +720,7 @@ addQuestions([
     null,
     null
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html",
-   "https://docs.aws.amazon.com/lambda/latest/dg/lambda-security.html"
-  ]
+  }
  },
  {
   "id": "clf-q-2.2.1-01",
@@ -744,6 +744,9 @@ addQuestions([
    "Correct: Artifact holds AWS compliance reports.",
    "Wrong: Trusted Advisor gives best-practice checks."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
+  ],
   "visual": {
    "use": "governance-tools",
    "map": [
@@ -752,10 +755,7 @@ addQuestions([
     "artifact",
     null
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
-  ]
+  }
  },
  {
   "id": "clf-q-2.2.1-02",
@@ -779,6 +779,9 @@ addQuestions([
    "Wrong: that is CloudTrail.",
    "Correct: this describes Artifact."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
+  ],
   "visual": {
    "use": "governance-tools",
    "map": [
@@ -787,10 +790,7 @@ addQuestions([
     "cloudtrail",
     "artifact"
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
-  ]
+  }
  },
  {
   "id": "clf-q-2.2.1-03",
@@ -814,6 +814,9 @@ addQuestions([
    "Wrong: Support Center is for support cases.",
    "Wrong: Marketplace is for third-party software."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
+  ],
   "visual": {
    "use": "governance-tools",
    "map": [
@@ -822,10 +825,7 @@ addQuestions([
     null,
     null
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
-  ]
+  }
  },
  {
   "id": "clf-q-2.2.1-04",
@@ -849,6 +849,10 @@ addQuestions([
    "Correct: the customer must show its own compliance.",
    "Wrong: the report cannot be reused as the customer's certificate."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html",
+   "https://aws.amazon.com/compliance/shared-responsibility-model/"
+  ],
   "visual": {
    "use": "shared-responsibility",
    "map": [
@@ -857,11 +861,7 @@ addQuestions([
     "customer",
     null
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html",
-   "https://aws.amazon.com/compliance/shared-responsibility-model/"
-  ]
+  }
  },
  {
   "id": "clf-q-2.2.2-01",
@@ -885,6 +885,10 @@ addQuestions([
    "Wrong: the Health Dashboard shows service events.",
    "Wrong: Service Quotas shows limits."
   ],
+  "refs": [
+   "https://aws.amazon.com/compliance/services-in-scope/",
+   "https://docs.aws.amazon.com/lambda/latest/dg/security-compliance.html"
+  ],
   "visual": {
    "use": "governance-tools",
    "map": [
@@ -893,11 +897,7 @@ addQuestions([
     null,
     null
    ]
-  },
-  "refs": [
-   "https://aws.amazon.com/compliance/services-in-scope/",
-   "https://docs.aws.amazon.com/lambda/latest/dg/security-compliance.html"
-  ]
+  }
  },
  {
   "id": "clf-q-2.2.2-02",
@@ -921,6 +921,9 @@ addQuestions([
    "Wrong: edge locations cache content; they are not the main store.",
    "Wrong: customers choose Regions themselves."
   ],
+  "refs": [
+   "https://aws.amazon.com/compliance/data-privacy-faq/"
+  ],
   "visual": {
    "use": "governance-tools",
    "map": [
@@ -929,10 +932,7 @@ addQuestions([
     null,
     null
    ]
-  },
-  "refs": [
-   "https://aws.amazon.com/compliance/data-privacy-faq/"
-  ]
+  }
  },
  {
   "id": "clf-q-2.2.2-03",
@@ -959,6 +959,10 @@ addQuestions([
    "Wrong: an adoption framework.",
    "Wrong: migration strategies."
   ],
+  "refs": [
+   "https://aws.amazon.com/compliance/programs/",
+   "https://docs.aws.amazon.com/lambda/latest/dg/security-compliance.html"
+  ],
   "visual": {
    "use": "governance-tools",
    "map": [
@@ -968,11 +972,7 @@ addQuestions([
     null,
     null
    ]
-  },
-  "refs": [
-   "https://aws.amazon.com/compliance/programs/",
-   "https://docs.aws.amazon.com/lambda/latest/dg/security-compliance.html"
-  ]
+  }
  },
  {
   "id": "clf-q-2.2.2-04",
@@ -996,6 +996,9 @@ addQuestions([
    "Wrong: HIPAA covers US health information.",
    "Wrong: ISO 9001 is about quality management."
   ],
+  "refs": [
+   "https://aws.amazon.com/compliance/programs/"
+  ],
   "visual": {
    "use": "governance-tools",
    "map": [
@@ -1004,10 +1007,7 @@ addQuestions([
     null,
     null
    ]
-  },
-  "refs": [
-   "https://aws.amazon.com/compliance/programs/"
-  ]
+  }
  },
  {
   "id": "clf-q-2.2.3-01",
@@ -1031,6 +1031,9 @@ addQuestions([
    "Correct: Inspector scans for vulnerabilities.",
    "Wrong: Security Hub collects findings."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html"
+  ],
   "visual": {
    "use": "security-services",
    "map": [
@@ -1039,10 +1042,7 @@ addQuestions([
     "inspector",
     "securityhub"
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html"
-  ]
+  }
  },
  {
   "id": "clf-q-2.2.3-02",
@@ -1066,6 +1066,9 @@ addQuestions([
    "Wrong: WAF filters web requests.",
    "Wrong: Security Hub aggregates findings."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html"
+  ],
   "visual": {
    "use": "security-services",
    "map": [
@@ -1074,10 +1077,7 @@ addQuestions([
     "waf",
     "securityhub"
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html"
-  ]
+  }
  },
  {
   "id": "clf-q-2.2.3-03",
@@ -1101,6 +1101,9 @@ addQuestions([
    "Wrong: WAF filters web requests.",
    "Wrong: Inspector is one source of findings."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html"
+  ],
   "visual": {
    "use": "security-services",
    "map": [
@@ -1109,10 +1112,7 @@ addQuestions([
     "waf",
     "inspector"
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html"
-  ]
+  }
  },
  {
   "id": "clf-q-2.2.3-04",
@@ -1136,6 +1136,9 @@ addQuestions([
    "Wrong: Config records configurations.",
    "Correct: Shield protects against DDoS."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/waf/latest/developerguide/shield-chapter.html"
+  ],
   "visual": {
    "use": "security-services",
    "map": [
@@ -1144,10 +1147,7 @@ addQuestions([
     null,
     "shield"
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/waf/latest/developerguide/shield-chapter.html"
-  ]
+  }
  },
  {
   "id": "clf-q-2.2.4-01",
@@ -1171,6 +1171,9 @@ addQuestions([
    "Wrong: that protects stored objects.",
    "Wrong: that protects stored data on volumes."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html"
+  ],
   "visual": {
    "use": "encryption-options",
    "map": [
@@ -1179,10 +1182,7 @@ addQuestions([
     "rest",
     "rest"
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html"
-  ]
+  }
  },
  {
   "id": "clf-q-2.2.4-02",
@@ -1206,6 +1206,9 @@ addQuestions([
    "Correct: KMS creates and controls encryption keys.",
    "Wrong: Macie finds sensitive data."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html"
+  ],
   "visual": {
    "use": "encryption-options",
    "map": [
@@ -1214,10 +1217,7 @@ addQuestions([
     "rest",
     null
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html"
-  ]
+  }
  },
  {
   "id": "clf-q-2.2.4-03",
@@ -1241,6 +1241,9 @@ addQuestions([
    "Wrong: IAM manages access.",
    "Correct: ACM manages certificates."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html"
+  ],
   "visual": {
    "use": "encryption-options",
    "map": [
@@ -1249,10 +1252,7 @@ addQuestions([
     null,
     "transit"
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html"
-  ]
+  }
  },
  {
   "id": "clf-q-2.2.4-04",
@@ -1276,6 +1276,9 @@ addQuestions([
    "Wrong: size does not matter.",
    "Wrong: default encryption has no extra cost."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryption.html"
+  ],
   "visual": {
    "use": "encryption-options",
    "map": [
@@ -1284,10 +1287,7 @@ addQuestions([
     null,
     null
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryption.html"
-  ]
+  }
  },
  {
   "id": "clf-q-2.2.5-01",
@@ -1311,6 +1311,9 @@ addQuestions([
    "Correct: CloudTrail records API activity.",
    "Wrong: Artifact provides AWS compliance reports."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+  ],
   "visual": {
    "use": "governance-tools",
    "map": [
@@ -1319,10 +1322,7 @@ addQuestions([
     "cloudtrail",
     "artifact"
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
-  ]
+  }
  },
  {
   "id": "clf-q-2.2.5-02",
@@ -1346,6 +1346,9 @@ addQuestions([
    "Wrong: Artifact provides AWS reports.",
    "Wrong: Inspector scans for vulnerabilities."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"
+  ],
   "visual": {
    "use": "governance-tools",
    "map": [
@@ -1354,10 +1357,7 @@ addQuestions([
     "artifact",
     null
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"
-  ]
+  }
  },
  {
   "id": "clf-q-2.2.5-03",
@@ -1381,6 +1381,9 @@ addQuestions([
    "Wrong: Artifact provides compliance reports.",
    "Correct: CloudWatch monitors metrics and alarms."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html"
+  ],
   "visual": {
    "use": "governance-tools",
    "map": [
@@ -1389,10 +1392,7 @@ addQuestions([
     "artifact",
     "cloudwatch"
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html"
-  ]
+  }
  },
  {
   "id": "clf-q-2.2.5-04",
@@ -1419,6 +1419,10 @@ addQuestions([
    "Wrong: estimates cost.",
    "Wrong: software vulnerabilities, not access."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html",
+   "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_last-accessed.html"
+  ],
   "visual": {
    "use": "governance-tools",
    "map": [
@@ -1428,11 +1432,7 @@ addQuestions([
     null,
     null
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html",
-   "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_last-accessed.html"
-  ]
+  }
  },
  {
   "id": "clf-q-2.2.6-01",
@@ -1456,6 +1456,9 @@ addQuestions([
    "Correct: the scope list shows which services each program covers.",
    "Wrong: instance size is not a compliance factor."
   ],
+  "refs": [
+   "https://aws.amazon.com/compliance/services-in-scope/"
+  ],
   "visual": {
    "use": "governance-tools",
    "map": [
@@ -1464,10 +1467,7 @@ addQuestions([
     null,
     null
    ]
-  },
-  "refs": [
-   "https://aws.amazon.com/compliance/services-in-scope/"
-  ]
+  }
  },
  {
   "id": "clf-q-2.2.6-02",
@@ -1491,6 +1491,9 @@ addQuestions([
    "Wrong: Service Quotas shows limits.",
    "Wrong: the Health Dashboard shows service events."
   ],
+  "refs": [
+   "https://docs.aws.amazon.com/lambda/latest/dg/security-compliance.html"
+  ],
   "visual": {
    "use": "governance-tools",
    "map": [
@@ -1499,10 +1502,7 @@ addQuestions([
     null,
     null
    ]
-  },
-  "refs": [
-   "https://docs.aws.amazon.com/lambda/latest/dg/security-compliance.html"
-  ]
+  }
  },
  {
   "id": "clf-q-2.2.6-03",
@@ -1526,6 +1526,9 @@ addQuestions([
    "Correct: check the scope list first.",
    "Wrong: card issuers do not approve AWS services."
   ],
+  "refs": [
+   "https://aws.amazon.com/compliance/services-in-scope/"
+  ],
   "visual": {
    "use": "governance-tools",
    "map": [
@@ -1534,10 +1537,7 @@ addQuestions([
     null,
     null
    ]
-  },
-  "refs": [
-   "https://aws.amazon.com/compliance/services-in-scope/"
-  ]
+  }
  },
  {
   "id": "clf-q-2.2.6-04",
@@ -1561,6 +1561,10 @@ addQuestions([
    "Wrong: compliance is shared.",
    "Wrong: programs cover Regions worldwide."
   ],
+  "refs": [
+   "https://aws.amazon.com/compliance/shared-responsibility-model/",
+   "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
+  ],
   "visual": {
    "use": "shared-responsibility",
    "map": [
@@ -1569,10 +1573,6 @@ addQuestions([
     "aws",
     null
    ]
-  },
-  "refs": [
-   "https://aws.amazon.com/compliance/shared-responsibility-model/",
-   "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
-  ]
+  }
  }
 ]);
