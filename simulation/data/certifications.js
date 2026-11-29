@@ -10,7 +10,7 @@ addCertifications([
   {
     "id": "cloud-practitioner",
     "type": "certification",
-    "status": "planned",
+    "status": "ready",
     "name": "AWS Certified Cloud Practitioner",
     "level": "Foundational",
     "summary": "Core AWS Cloud concepts, services, security, billing and pricing.",
@@ -19,7 +19,7 @@ addCertifications([
   {
     "id": "ai-practitioner",
     "type": "certification",
-    "status": "planned",
+    "status": "ready",
     "code": "AIF-C01",
     "name": "AWS Certified AI Practitioner",
     "level": "Foundational",
