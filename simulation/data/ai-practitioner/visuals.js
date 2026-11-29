@@ -1971,5 +1971,394 @@ addVisuals([
    }
   ],
   "caption": "People should understand, question and correct AI decisions that affect them."
+ },
+ {
+  "id": "ai-security-tools",
+  "kind": "compare",
+  "title": "AWS features to secure AI systems",
+  "columns": [
+   {
+    "id": "iam",
+    "label": "IAM roles and policies"
+   },
+   {
+    "id": "kms",
+    "label": "Encryption (AWS KMS)"
+   },
+   {
+    "id": "macie",
+    "label": "Amazon Macie"
+   },
+   {
+    "id": "privatelink",
+    "label": "AWS PrivateLink"
+   },
+   {
+    "id": "identity",
+    "label": "AgentCore Identity"
+   },
+   {
+    "id": "policy",
+    "label": "Policy in AgentCore"
+   },
+   {
+    "id": "guardrails",
+    "label": "Bedrock Guardrails"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Protects",
+    "cells": [
+     "Who and what can call models and read data (least privilege)",
+     "Data at rest and in transit with managed keys",
+     "Finds sensitive data such as PII in Amazon S3",
+     "Private connection from a VPC to Bedrock, off the internet",
+     "Agent identity and access to tools, with existing identity providers",
+     "Deterministic rules on what agents may do with tools",
+     "Filters harmful content, PII and prompt attacks"
+    ],
+    "key": true
+   }
+  ],
+  "caption": "Shared responsibility: AWS secures the infrastructure; you secure data, access, prompts and outputs."
+ },
+ {
+  "id": "data-lineage",
+  "kind": "compare",
+  "title": "Knowing where data and answers come from",
+  "columns": [
+   {
+    "id": "lineage",
+    "label": "Data lineage"
+   },
+   {
+    "id": "catalog",
+    "label": "Data catalog"
+   },
+   {
+    "id": "cards",
+    "label": "Model Cards"
+   },
+   {
+    "id": "citation",
+    "label": "Source citation"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Means",
+    "cells": [
+     "Record of where data came from and how it changed",
+     "Searchable inventory of datasets and schemas, such as the AWS Glue Data Catalog",
+     "Document the model's training data, intended use and evaluation",
+     "Show which documents an answer used"
+    ],
+    "key": true
+   }
+  ],
+  "caption": "Lineage and citations make AI outputs auditable."
+ },
+ {
+  "id": "secure-data-eng",
+  "kind": "compare",
+  "title": "Secure data engineering for AI",
+  "columns": [
+   {
+    "id": "quality",
+    "label": "Data quality"
+   },
+   {
+    "id": "privacy",
+    "label": "Privacy-enhancing technologies"
+   },
+   {
+    "id": "access",
+    "label": "Access control"
+   },
+   {
+    "id": "integrity",
+    "label": "Data integrity"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Practice",
+    "cells": [
+     "Check for missing, wrong or duplicate values before training",
+     "Mask, anonymize or remove personal data",
+     "Least-privilege permissions on buckets and tables (IAM, AWS Lake Formation)",
+     "Versioning and checksums; limit who can write"
+    ],
+    "key": true
+   }
+  ],
+  "caption": "Bad, exposed or tampered data leads to bad, leaky or unsafe models."
+ },
+ {
+  "id": "ai-threats",
+  "kind": "compare",
+  "title": "Security and privacy risks for AI applications",
+  "columns": [
+   {
+    "id": "injection",
+    "label": "Prompt injection"
+   },
+   {
+    "id": "leakage",
+    "label": "Data leakage"
+   },
+   {
+    "id": "toxicity",
+    "label": "Toxic output"
+   },
+   {
+    "id": "vuln",
+    "label": "Software vulnerabilities"
+   },
+   {
+    "id": "threat",
+    "label": "Threat detection"
+   },
+   {
+    "id": "audit",
+    "label": "Audit trail"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Control",
+    "cells": [
+     "Guardrails prompt attack filter; validate inputs",
+     "Retrieve only data the user may see; filter outputs",
+     "Guardrails content filters; output review",
+     "Amazon Inspector scans for vulnerabilities",
+     "Monitor logs and alerts for unusual activity",
+     "CloudTrail for API calls; Bedrock model invocation logging for prompts and responses"
+    ],
+    "key": true
+   }
+  ],
+  "caption": "Secure the app, the infrastructure, the data and the model's inputs and outputs."
+ },
+ {
+  "id": "grounding",
+  "kind": "compare",
+  "title": "Detecting hallucinations and grounding answers",
+  "columns": [
+   {
+    "id": "rag",
+    "label": "RAG grounding"
+   },
+   {
+    "id": "validate",
+    "label": "Output validation"
+   },
+   {
+    "id": "confidence",
+    "label": "Confidence scoring"
+   },
+   {
+    "id": "check",
+    "label": "Contextual grounding check"
+   },
+   {
+    "id": "reasoning",
+    "label": "Automated Reasoning checks"
+   }
+  ],
+  "rows": [
+   {
+    "label": "How",
+    "cells": [
+     "Give the model retrieved facts to answer from",
+     "Check the answer against rules or data before showing it",
+     "Flag low-confidence answers for review",
+     "Guardrails flags answers not supported by the source",
+     "Guardrails checks answers against formal policy rules"
+    ],
+    "key": true
+   }
+  ],
+  "caption": "Ground first, then verify; send uncertain answers to a person."
+ },
+ {
+  "id": "governance-services",
+  "kind": "compare",
+  "title": "AWS services for AI governance and compliance",
+  "columns": [
+   {
+    "id": "config",
+    "label": "AWS Config"
+   },
+   {
+    "id": "inspector",
+    "label": "Amazon Inspector"
+   },
+   {
+    "id": "artifact",
+    "label": "AWS Artifact"
+   },
+   {
+    "id": "cloudtrail",
+    "label": "AWS CloudTrail"
+   },
+   {
+    "id": "ta",
+    "label": "AWS Trusted Advisor"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Use it to",
+    "cells": [
+     "Record resource settings and check them against rules",
+     "Find software vulnerabilities and network exposure",
+     "Download AWS compliance reports such as SOC and ISO",
+     "Log who called which API, when and from where",
+     "Get best-practice checks for security, cost and limits"
+    ],
+    "key": true
+   }
+  ],
+  "caption": "Config: settings. Inspector: vulnerabilities. Artifact: reports. CloudTrail: API activity. Trusted Advisor: best practices."
+ },
+ {
+  "id": "data-governance",
+  "kind": "compare",
+  "title": "Data governance strategies",
+  "columns": [
+   {
+    "id": "lifecycle",
+    "label": "Data lifecycle"
+   },
+   {
+    "id": "logging",
+    "label": "Logging"
+   },
+   {
+    "id": "residency",
+    "label": "Residency"
+   },
+   {
+    "id": "monitoring",
+    "label": "Monitoring and observation"
+   },
+   {
+    "id": "retention",
+    "label": "Retention"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Means",
+    "cells": [
+     "Rules from creation to deletion, such as S3 Lifecycle",
+     "Record access and changes to data and models",
+     "Keep data in approved Regions or countries",
+     "Watch usage, quality and access over time",
+     "Keep data only as long as policy or law requires"
+    ],
+    "key": true
+   }
+  ],
+  "caption": "Know what data you have, where it is, who uses it and when it is deleted."
+ },
+ {
+  "id": "scoping-matrix",
+  "kind": "compare",
+  "title": "Generative AI Security Scoping Matrix",
+  "columns": [
+   {
+    "id": "s1",
+    "label": "Scope 1: Consumer app"
+   },
+   {
+    "id": "s2",
+    "label": "Scope 2: Enterprise app"
+   },
+   {
+    "id": "s3",
+    "label": "Scope 3: Pre-trained models"
+   },
+   {
+    "id": "s4",
+    "label": "Scope 4: Fine-tuned models"
+   },
+   {
+    "id": "s5",
+    "label": "Scope 5: Self-trained models"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Example",
+    "cells": [
+     "Employees use a public GenAI chat app",
+     "A business app with GenAI features under a vendor agreement",
+     "Your app calls an existing FM, such as through Bedrock",
+     "You fine-tune an FM with your own data",
+     "You train a model from scratch on your data"
+    ],
+    "key": true
+   },
+   {
+    "label": "You control",
+    "cells": [
+     "Least",
+     "A little more",
+     "Your app and data",
+     "Your app, data and the tuned model",
+     "Most: data, training and the whole model"
+    ]
+   }
+  ],
+  "caption": "Higher scopes mean more ownership and more security and governance work."
+ },
+ {
+  "id": "governance-process",
+  "kind": "compare",
+  "title": "Processes to follow governance protocols",
+  "columns": [
+   {
+    "id": "policies",
+    "label": "Policies"
+   },
+   {
+    "id": "cadence",
+    "label": "Review cadence"
+   },
+   {
+    "id": "strategy",
+    "label": "Review strategy"
+   },
+   {
+    "id": "framework",
+    "label": "Governance framework"
+   },
+   {
+    "id": "transparency",
+    "label": "Transparency standards"
+   },
+   {
+    "id": "training",
+    "label": "Team training"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Means",
+    "cells": [
+     "Written rules for how AI may be built and used",
+     "Regular, scheduled reviews such as every quarter",
+     "Who reviews, what they check and how decisions are made",
+     "A shared structure such as the Generative AI Security Scoping Matrix",
+     "Document and disclose how AI is used",
+     "Teach staff the policies and risks"
+    ],
+    "key": true
+   }
+  ],
+  "caption": "Governance is ongoing: set rules, review on a schedule and train people."
  }
 ]);
