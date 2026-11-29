@@ -1286,5 +1286,193 @@ addVisuals([
    }
   ],
   "caption": "Agents fit multi-step tasks that need tools and decisions; keep people in the loop for high-impact actions."
+ },
+ {
+  "id": "prompt-parts",
+  "kind": "compare",
+  "title": "Parts of a prompt",
+  "columns": [
+   {
+    "id": "instruction",
+    "label": "Instruction"
+   },
+   {
+    "id": "context",
+    "label": "Context"
+   },
+   {
+    "id": "input",
+    "label": "Input data"
+   },
+   {
+    "id": "format",
+    "label": "Output format"
+   },
+   {
+    "id": "negative",
+    "label": "Negative prompt"
+   }
+  ],
+  "rows": [
+   {
+    "label": "Purpose",
+    "cells": [
+     "The task the model must do",
+     "Background: role, audience, situation",
+     "The text or data to work on",
+     "How the answer should look",
+     "What the model must avoid or leave out"
+    ],
+    "key": true
+   },
+   {
+    "label": "Example",
+    "cells": [
+     "Summarize this email in three bullet points",
+     "You write for new employees at a bank",
+     "The customer email below",
+     "Answer as a table with two columns",
+     "Do not mention prices; no text in the image"
+    ]
+   }
+  ],
+  "caption": "Clear instructions plus the right context give better answers than a long, vague prompt."
+ },
+ {
+  "id": "prompt-techniques",
+  "kind": "compare",
+  "title": "Prompt engineering techniques",
+  "columns": [
+   {
+    "id": "zero",
+    "label": "Zero-shot"
+   },
+   {
+    "id": "single",
+    "label": "Single-shot"
+   },
+   {
+    "id": "few",
+    "label": "Few-shot"
+   },
+   {
+    "id": "cot",
+    "label": "Chain-of-thought"
+   },
+   {
+    "id": "template",
+    "label": "Prompt template"
+   }
+  ],
+  "rows": [
+   {
+    "label": "How",
+    "cells": [
+     "Only the task, no examples",
+     "One example of input and output",
+     "Several examples before the new case",
+     "Ask the model to reason step by step",
+     "A reusable prompt with placeholders for variables"
+    ],
+    "key": true
+   },
+   {
+    "label": "Good for",
+    "cells": [
+     "Simple, common tasks",
+     "Showing the format once",
+     "Matching a pattern or label set",
+     "Math, logic and multi-step questions",
+     "Consistent prompts across an app"
+    ]
+   }
+  ],
+  "caption": "None of these change the model's weights; they only change what the model sees."
+ },
+ {
+  "id": "prompt-risks",
+  "kind": "compare",
+  "title": "Risks of prompts",
+  "columns": [
+   {
+    "id": "exposure",
+    "label": "Exposure"
+   },
+   {
+    "id": "poisoning",
+    "label": "Poisoning"
+   },
+   {
+    "id": "hijacking",
+    "label": "Hijacking (prompt injection)"
+   },
+   {
+    "id": "jailbreak",
+    "label": "Jailbreaking"
+   }
+  ],
+  "rows": [
+   {
+    "label": "What happens",
+    "cells": [
+     "The model reveals its instructions, history or sensitive data",
+     "Bad data is planted in training or retrieved content so outputs go wrong",
+     "Input overrides the instructions so the model does something else",
+     "Tricks such as role-play make the model ignore its safety rules"
+    ],
+    "key": true
+   },
+   {
+    "label": "Defense",
+    "cells": [
+     "Keep secrets out of prompts; filter outputs",
+     "Curate and control data sources",
+     "Guardrails prompt attack filters; validate inputs",
+     "Guardrails; test with attacks; human review"
+    ]
+   }
+  ],
+  "caption": "Treat every user input and retrieved document as untrusted."
+ },
+ {
+  "id": "prompt-mgmt",
+  "kind": "compare",
+  "title": "Amazon Bedrock Prompt Management",
+  "columns": [
+   {
+    "id": "create",
+    "label": "Create"
+   },
+   {
+    "id": "variables",
+    "label": "Variables"
+   },
+   {
+    "id": "variants",
+    "label": "Variants"
+   },
+   {
+    "id": "versions",
+    "label": "Versions"
+   },
+   {
+    "id": "integrate",
+    "label": "Integrate"
+   }
+  ],
+  "rows": [
+   {
+    "label": "What you do",
+    "cells": [
+     "Save a reusable prompt with a model and inference settings",
+     "Placeholders filled with values at run time",
+     "Compare outputs of different prompt variants and keep the best",
+     "Save a fixed snapshot of the prompt as you iterate",
+     "Use the prompt in model inference or in a flow"
+    ],
+    "key": true
+   }
+  ],
+  "caption": "Point production at a saved version so later edits do not change live behavior until tested."
  }
 ]);
