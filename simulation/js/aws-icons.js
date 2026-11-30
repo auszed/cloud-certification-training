@@ -88,7 +88,7 @@ App.awsIcons = {
   'storage-gateway': { name: 'AWS Storage Gateway', category: 'Storage', color: '#7AA116' },
   'backup': { name: 'AWS Backup', category: 'Storage', color: '#7AA116' },
   'fsx': { name: 'Amazon FSx', category: 'Storage', color: '#7AA116' },
-  'quick': { name: 'Amazon Quick', category: 'Business Applications', color: '#DD344C' },
+  'quick': { name: 'AWS Quick', category: 'Business Applications', color: '#DD344C' },
   'connect': { name: 'Amazon Connect', category: 'Business Applications', color: '#DD344C' },
   'ses': { name: 'Amazon Simple Email Service', category: 'Business Applications', color: '#DD344C' },
   'workspaces': { name: 'Amazon WorkSpaces', category: 'End User Computing', color: '#01A88D' },
