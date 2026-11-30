@@ -8,6 +8,7 @@ An offline study and exam simulator for AWS certifications. It runs locally: a s
 | Cloud Practitioner (CLF-C02) | 352 | 26 |
 | AI Practitioner (AIF-C01) | 276 | 24 |
 | Developer - Associate (DVA-C03) | 288 | 35 planned |
+| Solutions Architect - Associate (SAA-C03) | 386 | 44 planned |
 
 Pages:
 - **Overview**: the exam in short, with a 2-minute video
