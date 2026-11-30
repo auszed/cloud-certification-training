@@ -385,11 +385,14 @@ def report(questions, ctx, strict, targets):
             err(f"skill {s}", f"{by_skill[s]} questions, minimum {MIN_PER_SKILL}")
     singles = [q for q in questions if q["type"] == "single"]
     longest = sum(1 for q in singles if max(range(4), key=lambda i: len(q["options"][i])) == q["answer"][0])
+    shortest = sum(1 for q in singles if min(range(4), key=lambda i: len(q["options"][i])) == q["answer"][0])
     if singles:
-        share = longest / len(singles)
-        print(f"  Correct option is the longest in {share:.0%} of single questions")
+        share, short = longest / len(singles), shortest / len(singles)
+        print(f"  Correct option is the longest in {share:.0%} and the shortest in {short:.0%} of single questions")
         if share > 0.40:
             warn("length bias", f"correct option is longest in {share:.0%} (aim for 40% or less)")
+        if short > 0.40:
+            warn("length bias", f"correct option is shortest in {short:.0%} (aim for 40% or less)")
 
 
 def near_duplicates(questions):
