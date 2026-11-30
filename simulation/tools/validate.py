@@ -314,7 +314,8 @@ def check_project_stub(s, ctx):
 def check_project(p, ctx, explainers):
     """A project: 7 scenes in order, known shapes and tones, and every referenced id exists."""
     where = f"project {p.get('id')}"
-    for field in ["tag", "track", "domain", "skills", "title", "subtitle", "level", "minutes", "chips", "zones", "nodes", "flows", "scenes", "cheat", "links", "refs"]:
+    required = ["tag", "track", "domain", "skills", "title", "subtitle", "level", "minutes", "chips", "zones", "nodes", "flows", "scenes", "cheat", "refs"]
+    for field in required + (["links"] if explainers else []):
         if not p.get(field):
             err(where, f"missing {field}")
     check_project_meta(p, ctx, where)
