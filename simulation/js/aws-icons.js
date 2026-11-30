@@ -98,6 +98,19 @@ App.awsIcons = {
   'support': { name: 'AWS Support', category: 'Customer Enablement', color: '#C925D1' },
   'health-dashboard': { name: 'AWS Health Dashboard', category: 'Management Tools', color: '#E7157B' },
   'marketplace': { name: 'AWS Marketplace', category: 'General', color: '#232F3E' },
+  'cognito': { name: 'Amazon Cognito', category: 'Security, Identity & Compliance', color: '#DD344C' },
+  'codedeploy': { name: 'AWS CodeDeploy', category: 'Developer Tools', color: '#C925D1' },
+  'cloudformation': { name: 'AWS CloudFormation', category: 'Management Tools', color: '#E7157B' },
+  'appconfig': { name: 'AWS AppConfig', category: 'Management Tools', color: '#E7157B' },
+  'systems-manager': { name: 'AWS Systems Manager', category: 'Management Tools', color: '#E7157B' },
+  'cdk': { name: 'AWS Cloud Development Kit', category: 'Developer Tools', color: '#C925D1' },
+  'codeartifact': { name: 'AWS CodeArtifact', category: 'Developer Tools', color: '#C925D1' },
+  'cloudshell': { name: 'AWS CloudShell', category: 'Developer Tools', color: '#C925D1' },
+  'acm': { name: 'AWS Certificate Manager', category: 'Security, Identity & Compliance', color: '#DD344C' },
+  'private-ca': { name: 'AWS Private CA', category: 'Security, Identity & Compliance', color: '#DD344C' },
+  'elastic-beanstalk': { name: 'AWS Elastic Beanstalk', category: 'Compute', color: '#ED7100' },
+  's3-glacier': { name: 'Amazon S3 Glacier', category: 'Storage', color: '#7AA116' },
+  'privatelink': { name: 'AWS PrivateLink', category: 'Networking & Content Delivery', color: '#8C4FFF' },
 };
 
 /** Icon id for a project node: its own, else its library entry's. */
