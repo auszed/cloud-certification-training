@@ -11,6 +11,11 @@
     const cat = await get('/api/catalog');
     addCertifications(cat.certifications);
     addRoles(cat.roles);
+    const linked = App.certBySlug(location.hash.replace(/^#\/?/, '').split('/')[0]);
+    if (linked && linked.id !== App.store.cert) {
+      App.store.choose(linked.id);
+      App.store.load();
+    }
     if (App.store.cert) {
       const c = await get(`/api/content/${encodeURIComponent(App.store.cert)}`);
       setGuide(c.guide);

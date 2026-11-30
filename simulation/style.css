@@ -568,7 +568,7 @@ a.cm-node:hover, a.cm-node:focus-visible { border-color: var(--accent); box-shad
 .cert-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #08070e; }
 
 /* Before a certification is chosen, the top menu shows only Home. */
-body.no-cert .nav a:not([href="#/home"]) { display: none; }
+body.no-cert .nav { display: none; }
 .cert-grid { margin-top: 18px; }
 .cert-card h3 { font: 700 1.4rem/1.2 var(--mono); }
 .quest .body { flex-wrap: nowrap; align-items: flex-start; }

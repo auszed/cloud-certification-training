@@ -51,12 +51,12 @@ App.views.home = function (el) {
   );
 };
 
-/** Select a certification (or null to go back to the picker) and reload, so that only its content is loaded. */
+/** Open a certification's Today page (the router loads its content), or the picker with null. */
 App.chooseCert = function (id) {
-  App.store.choose(id);
-  location.hash = '#/home';
-  location.reload();
+  location.hash = id ? `#/${App.slug(App.certById(id))}/home` : '#/';
 };
+
+App.views.picker = el => App.certPicker(el);
 
 /** Order of the level groups on the picker. */
 App.CERT_LEVELS = ['Business', 'Foundational', 'Associate', 'Professional', 'Specialty', 'Microcredential'];
