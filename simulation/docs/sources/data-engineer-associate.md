@@ -59,6 +59,8 @@ Read on 2026-11-30. All questions and projects are written from the exam guide a
 - **Kinesis Data Analytics for SQL applications:** discontinued; applications were deleted from 2026-01-27. Use Managed Service for Apache Flink.
 - **AWS SCT:** removed from the in-scope list. DMS Schema Conversion is the correct answer for schema conversion.
 - **SageMaker Studio Classic:** no new onboarding. Lineage questions use SageMaker ML Lineage Tracking and SageMaker Catalog.
+- **AWS CloudTrail Lake:** no longer open to new customers from 2026-05-31. Audit SQL questions use a trail to S3 with Athena. https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake.html
+- **CloudWatch Logs Infrequent Access:** renamed the Essentials log class; it differs from Standard in ingestion cost only.
 - **Out of scope (not used as answers):** X-Ray, Fault Injection Service, Elastic Beanstalk, App Runner, Lightsail, Amplify, AppSync, SES, Migration Hub, FinSpace, DevOps Guru, EC2 Image Builder.
 
 ## Tracks for projects
