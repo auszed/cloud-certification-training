@@ -1,34 +1,51 @@
 # Certification Simulation
 
-Offline study and exam simulator for cloud certifications. First certification: AWS Certified Machine Learning Engineer - Associate (MLA-C02).
+An offline study and exam simulator for AWS certifications. It runs locally: a small Rust server serves the site and its content from SQLite.
 
-- Today: a daily plan built from your exam date
-- Projects: guided scenarios with a 5-question check
-- Exam: timed mock exams with review
-- Practice, Progress and Reference pages
+| Certification | Questions | Projects |
+|---|---|---|
+| Machine Learning Engineer - Associate (MLA-C02) | 491 | 51 |
+| Cloud Practitioner (CLF-C02) | 352 | 26 |
+| AI Practitioner (AIF-C01) | 276 | planned |
+
+Pages:
+- **Today**: a daily plan built from your exam date
+- **Practice**: questions by domain and skill, with explanations
+- **Exam**: timed mock exams with review
+- **Projects**: guided architecture scenarios in seven animated scenes, each ending with a short check
+- **Progress** and **Reference**
+
+All content is original. Facts come from the AWS documentation, and every project links its sources.
 
 ## Run
 
-Needs Rust (MSVC toolchain). From `simulation/`:
+You need Rust with the MSVC toolchain. From `simulation/`:
 
 ```
 cargo run --release --manifest-path server/Cargo.toml -- serve
 ```
 
-Open http://localhost:8000. Content is in `simulation/data/content.db` (SQLite, read through rusqlite). Progress is saved in `simulation/data/progress.db` (not committed) and in the browser.
+Then open http://localhost:8000 and pick a certification. The server listens on 127.0.0.1 only. Stop it with Ctrl+C.
 
-## Content
+## Data
 
-New content files (`addQuestions([...]);` and the other add* formats) are loaded with:
+- `simulation/data/content.db`: all questions, guides, visuals and projects. It is committed to git.
+- `simulation/data/progress.db`: your answers and settings. It is never committed. A copy is also kept in the browser.
+
+## Add content
+
+Content is written as JS files such as `addQuestions([...]);` or `addProjects([...]);` (formats in `simulation/docs/`). Load them with `import`; a matching id is updated in place.
 
 ```
 cargo run --release --manifest-path server/Cargo.toml -- import --cert <id> <file.js>...
 cargo run --release --manifest-path server/Cargo.toml -- stats
 ```
 
-An existing id is updated in place.
+While the server is running, Windows locks `server/target/release/sim.exe`. To import at the same time, build a second copy with `--target-dir server/target/alt`.
 
 ## Checks
+
+From `simulation/`:
 
 ```
 uv run tools/validate.py
@@ -36,4 +53,8 @@ uv run tools/check_refs.py
 cargo test --release --manifest-path server/Cargo.toml
 ```
 
-Adding another certification: see `simulation/docs/certifications.md`.
+## Docs
+
+- `simulation/docs/certifications.md`: adding a certification
+- `simulation/docs/projects.md`: project format and rules
+- `simulation/docs/explainers.md`: explainer format
