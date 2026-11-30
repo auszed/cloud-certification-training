@@ -9,7 +9,7 @@
   --border: #d6cdb8; --line: #1e1c2b; --shade: #d9cfb8; --dot: #e5dfcf;
   --accent: #3d3fc8; --accent-soft: #e5e4fa; --on-fill: #ffffff;
   --ok: #17703a; --ok-soft: #dcefdd; --bad: #be2f2a; --bad-soft: #f9e1dd; --warn: #8f5400; --warn-soft: #f7e7c8;
-  --d1: #257de0; --d2: #f47230; --d3: #00b894; --d4: #f2a600; --d5: #c2409a;
+  --d1: #257de0; --d2: #f47230; --d3: #00b894; --d4: #f2a600; --d5: #c2409a; --d6: #8a5a2b;
   --hud: #13121d; --hud2: #262439; --hud-text: #ece9f6; --hud-muted: #a6a2bd; --hud-accent: #9094ff; --hud-warn: #f0b04a;
   --mono: ui-monospace, "Cascadia Mono", "Cascadia Code", Consolas, "SF Mono", Menlo, monospace;
   /* Notched pixel outline: four hard shadows, then a drop shadow is added per component. */
@@ -22,7 +22,7 @@
     --border: #34314a; --line: #6a6492; --shade: #08070e; --dot: #1b1a29;
     --accent: #9094ff; --accent-soft: #2a2858; --on-fill: #13121d;
     --ok: #57c98a; --ok-soft: #16301f; --bad: #ff8076; --bad-soft: #3b1d1f; --warn: #f0b04a; --warn-soft: #372913;
-    --d1: #338ced; --d2: #e76624; --d3: #00a888; --d4: #d28e05; --d5: #e070b8;
+    --d1: #338ced; --d2: #e76624; --d3: #00a888; --d4: #d28e05; --d5: #e070b8; --d6: #c4905c;
     --hud: #08070e; --hud2: #1c1b2a;
   }
 }
@@ -136,7 +136,7 @@ label.inline { display: inline-flex; align-items: center; gap: 6px; }
 .badge.multi { color: var(--warn); border-color: var(--warn); background: var(--warn-soft); }
 .badge.ok { color: var(--ok); border-color: var(--ok); background: var(--ok-soft); }
 .badge.bad { color: var(--bad); border-color: var(--bad); background: var(--bad-soft); }
-.badge.d1 { --dc: var(--d1); } .badge.d2 { --dc: var(--d2); } .badge.d3 { --dc: var(--d3); } .badge.d4 { --dc: var(--d4); } .badge.d5 { --dc: var(--d5); }
+.badge.d1 { --dc: var(--d1); } .badge.d2 { --dc: var(--d2); } .badge.d3 { --dc: var(--d3); } .badge.d4 { --dc: var(--d4); } .badge.d5 { --dc: var(--d5); } .badge.d6 { --dc: var(--d6); }
 .badge.d1, .badge.d2, .badge.d3, .badge.d4, .badge.d5 { color: var(--text); border-color: var(--dc); box-shadow: inset 6px 0 0 var(--dc); padding-left: 12px; }
 .alert { padding: 10px 14px; border: 2px solid var(--border); background: var(--surface2); margin: 10px 0; }
 .alert.ok { border-color: var(--ok); background: var(--ok-soft); }

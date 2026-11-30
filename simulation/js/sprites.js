@@ -111,6 +111,24 @@ App.sprites = {
     '..kkkkkkkkkkkk..',
     '................',
   ],
+  gear: [
+    '................',
+    '.......kk.......',
+    '...kk.kddk.kk...',
+    '..kddkkddkkddk..',
+    '..kdddddddddk...',
+    '...kdddkkdddk...',
+    '.kkddkkwwkkddkk.',
+    'kdddkwwwwwwkdddk',
+    'kdddkwwwwwwkdddk',
+    '.kkddkkwwkkddkk.',
+    '...kdddkkdddk...',
+    '...kdddddddddk..',
+    '..kddkkddkkddk..',
+    '...kk.kddk.kk...',
+    '.......kk.......',
+    '................',
+  ],
 };
 
 /** CSS variable behind each sprite color character (d is set per use). */
@@ -145,7 +163,7 @@ App.sprite = function (name, size = 32, domain) {
 };
 
 /** Sprite name for each exam domain. */
-App.DOMAIN_SPRITES = { 1: 'data', 2: 'model', 3: 'deploy', 4: 'shield', 5: 'lock' };
+App.DOMAIN_SPRITES = { 1: 'data', 2: 'model', 3: 'deploy', 4: 'shield', 5: 'lock', 6: 'gear' };
 
 /** 9x9 pixel icons ('#' lit), drawn at 2x in the current text color. */
 App.icons = {
