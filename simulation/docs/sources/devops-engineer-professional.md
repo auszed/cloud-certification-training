@@ -5,7 +5,7 @@ Read on 2026-12-01. All questions and projects are written from the exam guide a
 ## Official sources
 
 - Exam guide DOP-C02 (AWS Certified DevOps Engineer - Professional): https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02.html
-  - 6 domains (22, 17, 15, 15, 14, 17 percent), 18 tasks, 81 skills (17, 12, 13, 20, 7, 12). The guide lists skills without numbers; they are numbered in list order, as for CLF-C02 and SAA-C03.
+  - 6 domains (22, 17, 15, 15, 14, 17 percent), 19 tasks, 81 skills (17, 12, 13, 20, 7, 12). The guide lists skills without numbers; they are numbered in list order, as for CLF-C02 and SAA-C03.
   - 75 questions (65 scored, 10 unscored), scaled score 100-1,000, pass mark 750.
   - Target candidate: 2 or more years provisioning, operating and managing AWS environments, with SDLC and scripting experience.
   - Out of scope for the candidate: advanced networking, deep security recommendations for developers, database design and tuning, full-stack application code.
