@@ -93,6 +93,24 @@ App.sprites = {
     '.......kk.......',
     '................',
   ],
+  lock: [
+    '................',
+    '.....kkkkkk.....',
+    '....kk....kk....',
+    '....k......k....',
+    '....k......k....',
+    '....k......k....',
+    '..kkkkkkkkkkkk..',
+    '..kddddddddddk..',
+    '..kddddkkddddk..',
+    '..kdddkwwkdddk..',
+    '..kddddwwddddk..',
+    '..kddddwwddddk..',
+    '..kddddddddddk..',
+    '..kddddddddddk..',
+    '..kkkkkkkkkkkk..',
+    '................',
+  ],
 };
 
 /** CSS variable behind each sprite color character (d is set per use). */
@@ -113,7 +131,7 @@ App.spriteRuns = function (rows) {
   return out;
 };
 
-/** Inline SVG sprite; parts drawn with 'd' take the color of domain 1-4 (accent otherwise). */
+/** Inline SVG sprite; parts drawn with 'd' take the color of domain 1-5 (accent otherwise). */
 App.sprite = function (name, size = 32, domain) {
   const rows = App.sprites[name];
   const paths = Object.entries(App.spriteRuns(rows))
@@ -127,7 +145,7 @@ App.sprite = function (name, size = 32, domain) {
 };
 
 /** Sprite name for each exam domain. */
-App.DOMAIN_SPRITES = { 1: 'data', 2: 'model', 3: 'deploy', 4: 'shield' };
+App.DOMAIN_SPRITES = { 1: 'data', 2: 'model', 3: 'deploy', 4: 'shield', 5: 'lock' };
 
 /** 9x9 pixel icons ('#' lit), drawn at 2x in the current text color. */
 App.icons = {
