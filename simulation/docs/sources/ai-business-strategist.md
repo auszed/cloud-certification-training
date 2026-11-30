@@ -6,7 +6,7 @@ Read on 2026-11-30. All questions and projects are written from the exam guide a
 
 - Exam guide AIB-C01 (AWS Certified AI Business Strategist): https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01.html
   - First version; the guide has no revisions page yet.
-  - 4 domains (24, 28, 24, 24 percent), 15 tasks, 58 numbered skills, imported as the `ai-business-strategist` guide.
+  - 4 domains (24, 28, 24, 24 percent), 13 tasks, 58 numbered skills, imported as the `ai-business-strategist` guide.
   - Standard exam: 130 minutes. Scaled score 100-1,000, pass mark 700, compensatory scoring.
   - Question types: multiple choice and multiple response. No penalty for guessing.
 - Certification page: https://aws.amazon.com/certification/certified-ai-business-strategist/
