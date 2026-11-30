@@ -278,9 +278,12 @@ def s_format(cv, t):
     filled = int(q * clamp((t - 0.6) / 2.2))
     unscored = {int((k + 0.5) * q / u) for k in range(u)}
     dim = t > 4
+    cols = max(13, -(-q // 5))
+    step = min(40, 520 // cols)
+    size = step * 3 // 4
     for i in range(filled):
-        x, y = 100 + (i % 13) * 40, 200 + (i // 13) * 40
-        cv.rect((x, y, x + 30, y + 30), "surface2" if dim and i in unscored else "accent")
+        x, y = 100 + (i % cols) * step, 200 + (i // cols) * step
+        cv.rect((x, y, x + size, y + size), "surface2" if dim and i in unscored else "accent")
     cv.text((100, 420), f"{q} QUESTIONS", mono(30), "text", prog(t, 2.6, 0.5))
     cv.text((100, 462), f"{S['scored']} scored + {u} unscored (not identified)", sans(24), "muted", prog(t, 4, 0.5))
     cv.text((100, 510), S["minutes_label"], mono(30), "text", prog(t, 5, 0.5))
