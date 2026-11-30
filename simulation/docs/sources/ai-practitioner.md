@@ -37,4 +37,4 @@ AI terms and learning types (1.1), techniques and when not to use AI (1.2.1-1.2.
 
 ## Icons still needed
 
-Built projects may need icons not in `assets/aws-icons/` yet: Amazon Translate, Amazon Polly, Amazon Lex, Amazon Personalize, AWS Artifact, Amazon Q.
+Icons for Amazon Translate, Polly, Lex, Personalize, Amazon Q and AWS Artifact were added to `assets/aws-icons/` on 2026-11-30 (ids `translate`, `polly`, `lex`, `personalize`, `amazon-q`, `artifact`).

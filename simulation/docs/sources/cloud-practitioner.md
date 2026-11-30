@@ -39,4 +39,4 @@ Well-Architected (1.2), migration and CAF (1.3), compliance and governance (2.2)
 
 ## Icons still needed
 
-The stubs use existing icons. Built projects will need official AWS icons that are not in `assets/aws-icons/` yet, for example Route 53, CloudFront, Elastic Load Balancing, Auto Scaling, EBS, EFS, Organizations, Trusted Advisor, Shield, WAF, GuardDuty, Artifact, Direct Connect, IAM Identity Center.
+Icons added on 2026-11-30 for the built projects: `route-53`, `cloudfront`, `elb`, `auto-scaling`, `ebs`, `efs`, `organizations`, `trusted-advisor`, `shield`, `waf`, `guardduty`, `artifact`, `direct-connect`, `iam-identity-center`.
