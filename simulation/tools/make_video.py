@@ -201,7 +201,7 @@ def s_validates(cv, t):
     active = min(n - 1, int(max(0, t - 0.8) / STEP))
     gap = min(300, 1056 // (n - 1))
     x0, y = (W - gap * (n - 1)) // 2, 230
-    half = 60 if n > 5 else 100
+    half = 60 if n > 4 else 100
     cv.rect((x0, y + 38, x0 + gap * (n - 1), y + 44), "surface2")
     cv.rect((x0, y + 38, x0 + gap * (n - 1) * clamp((t - 0.8) / (STEP * (n - 1))), y + 44), "accent")
     for i, (name, _) in enumerate(steps):
@@ -255,7 +255,7 @@ def s_domains(cv, t):
 
 def s_new(cv, t):
     new = S["new"]
-    title(cv, t, "NEW IN C02", new["sub"])
+    title(cv, t, f"NEW IN {S['code'].split('-')[1]}", new["sub"])
     for i, (head, body) in enumerate(new["items"]):
         p = prog(t, 0.7 + i * 0.5, 0.5)
         if p <= 0:
