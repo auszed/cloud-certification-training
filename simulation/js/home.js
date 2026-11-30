@@ -1,7 +1,6 @@
-/* Home ("Today"): the day's study list, pace to the exam, the video, key dates, and progress backup. */
+/* Home ("Today"): the day's study list, pace to the exam, key dates, and progress backup. */
 App.views.home = function (el) {
-  if (!App.cert()) return App.certPicker(el);
-  const h = App.h, data = App.store.data, cert = App.cert();
+  const h = App.h, data = App.store.data;
 
   App.append(el, h('section', { class: 'dialog stack' },
     h('span', { class: 'tab' }, 'Player 1'),
@@ -27,12 +26,6 @@ App.views.home = function (el) {
 
   App.append(el, h('h2', null, `Today's list (${new Date().toLocaleDateString()})`), App.todayList(),
     h('h2', null, 'Last 7 days'), App.planHistory());
-
-  if (cert.video) {
-    App.append(el, h('h2', null, `The ${cert.code} exam in 2 minutes`),
-      h('div', { class: 'card cert-video' },
-        h('video', { src: cert.video, poster: cert.poster, controls: '', preload: 'metadata' })));
-  }
 
   App.append(el, h('h2', null, 'Key dates'), App.datesTable());
 
