@@ -11,6 +11,7 @@ An offline study and exam simulator for AWS certifications. It runs locally: a s
 | Solutions Architect - Associate (SAA-C03) | 386 | 44 planned |
 | CloudOps Engineer - Associate (SOA-C03) | 242 | 34 planned |
 | Data Engineer - Associate (DEA-C01) | 480 | 58 planned |
+| AI Business Strategist (AIB-C01) | 232 | 34 planned |
 
 Pages:
 - **Overview**: the exam in short, with a 2-minute video
