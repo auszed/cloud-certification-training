@@ -14,13 +14,19 @@ The simulator code is the same for every exam. A certification is data in `data/
    - `domains`: `id`, `name`, `weight`, and `tasks` with `skills` (`id`, `short`, `text`, `new`)
    - `tracks`: the project tracks, for example `{"ML": "Machine learning"}`
 5. **Questions and projects.** Same shapes as MLA-C02; see `docs/projects.md` and `docs/explainers.md`. Every question and project names skills from the guide.
-6. **Video (optional).** `tools/make_video.py` renders the MLA-C02 explainer; copy it and change the scenes.
+6. **Video.** Add the certification's texts to `tools/video_specs.py` (keyed by URL slug, facts from the exam guide), render with `uv run tools/make_video.py --cert <slug>` (writes `video/<slug>-explainer.mp4` and `.jpg`), and set `video` and `poster` in the catalog row. The Overview page shows it.
 
 ## Catalog and role paths
 
 - The `certifications` table lists all 23 credentials (13 certifications, 10 microcredentials). Each has `type` (`certification` or `microcredential`) and `status` (`ready` or `planned`); only `ready` ones can be opened and need a `code`.
 - The `roles` table holds 30 job roles, each with up to 5 steps of credential ids (business, foundational, associate, microcredential, professional, deepDive). The paths follow the role picker on the AWS Skill Builder certification page as read in November 2026; descriptions are our own words. The validator checks that every id exists in the catalog.
 - The chosen role is saved under `examSim.role` and shared by all credentials. Page: `#/roles` (`js/roles.js`).
+
+## URLs
+
+- `#/` is the role and certification picker; `#/roles` the role paths.
+- A certification's pages live under its slug, the exam code in lower case (the id while it has no code): `#/mla-c02/overview`, `#/clf-c02/projects`, `#/aif-c01/exam`. `#/<slug>` alone opens Today.
+- Opening a link of another certification switches to it and reloads (`js/router.js`). Old links without a slug, such as `#/projects`, are rewritten to the loaded certification.
 
 ## What is separate per certification
 

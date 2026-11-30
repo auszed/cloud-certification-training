@@ -9,6 +9,7 @@ An offline study and exam simulator for AWS certifications. It runs locally: a s
 | AI Practitioner (AIF-C01) | 276 | planned |
 
 Pages:
+- **Overview**: the exam in short, with a 2-minute video
 - **Today**: a daily plan built from your exam date
 - **Practice**: questions by domain and skill, with explanations
 - **Exam**: timed mock exams with review
@@ -25,7 +26,7 @@ You need Rust with the MSVC toolchain. From `simulation/`:
 cargo run --release --manifest-path server/Cargo.toml -- serve
 ```
 
-Then open http://localhost:8000 and pick a certification. The server listens on 127.0.0.1 only. Stop it with Ctrl+C.
+Then open http://localhost:8000 and pick a certification. Each one has its own address, for example http://localhost:8000/#/mla-c02/overview. The server listens on 127.0.0.1 only. Stop it with Ctrl+C.
 
 ## Data
 

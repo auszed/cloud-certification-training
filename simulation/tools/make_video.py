@@ -2,15 +2,15 @@
 # requires-python = ">=3.12"
 # dependencies = ["pillow", "numpy", "imageio-ffmpeg"]
 # ///
-"""Render the MLA-C02 explainer (motion graphics, about 2 minutes) to video/.
+"""Render a certification's explainer (motion graphics, about 2 minutes) to video/. Texts live in video_specs.py.
 
 Usage:
-  uv run tools/make_video.py                 render video/mla-c02-explainer.mp4 (with 8-bit sound) and its poster
-  uv run tools/make_video.py --still 5 30    save frames at those seconds as PNGs in video/stills/
+  uv run tools/make_video.py --cert clf-c02             render video/clf-c02-explainer.mp4 (with 8-bit sound) and its poster
+  uv run tools/make_video.py --cert clf-c02 --still 5 30  save frames at those seconds as PNGs in video/stills/clf-c02/
 """
+import argparse
 import re
 import subprocess
-import sys
 import tempfile
 from functools import cache
 from pathlib import Path
@@ -20,6 +20,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 import chiptune
+from video_specs import SPECS
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "video"
@@ -146,18 +147,22 @@ def caption(cv, t, dur, lines):
     cv.text((W // 2, 685), cur[-1], sans(24), "text", 1.0, anchor="mm")
 
 
-# ---------- scenes: each draws one frame at local time t ----------
+# ---------- scenes: each draws one frame at local time t from the selected spec S ----------
+
+S: dict = {}
+
 
 def s_intro(cv, t):
+    code = S["code"]
     cv.text((W // 2, 170), "AWS CERTIFICATION EXPLAINED"[: int(t * 22)], mono(22), "accent", anchor="mm")
-    for i, ch in enumerate("MLA-C02"):
+    for i, ch in enumerate(code):
         p = prog(t, 0.8 + i * 0.12, 0.5)
         if p > 0:
-            x = W // 2 - pixel_width("MLA-C02") * 16 // 2 + sum((len(GLYPHS[c][0]) + 1) * 16 for c in "MLA-C02"[:i])
+            x = W // 2 - pixel_width(code) * 16 // 2 + sum((len(GLYPHS[c][0]) + 1) * 16 for c in code[:i])
             cv.pixel((x + 8, 238 + 8), ch, 16, "shade")
             cv.pixel((x, int(lerp(170, 238, p))), ch, 16, "accent" if ch in "-" else "text", p)
-    cv.text((W // 2, 400), "AWS Certified Machine Learning Engineer - Associate", bold(34), "text", prog(t, 2.4, 0.8), anchor="mm")
-    chips = ["Associate level", "Traditional ML and generative AI", "Beta from September 2026"]
+    cv.text((W // 2, 400), S["name"], bold(34), "text", prog(t, 2.4, 0.8), anchor="mm")
+    chips = S["chips"]
     widths = [int(mono(18).getlength(c.upper())) + 36 for c in chips]
     x = (W - sum(widths) - 30 * (len(chips) - 1)) // 2
     for i, chip in enumerate(chips):
@@ -173,12 +178,7 @@ def s_intro(cv, t):
 
 def s_who(cv, t):
     title(cv, t, "WHO IT IS FOR", "The target candidate, from the official exam guide")
-    cards = [
-        ("1+ YEAR ON AWS", "At least 1 year using Amazon SageMaker AI, Amazon Bedrock, and other AWS services for ML engineering."),
-        ("A RELATED ROLE", "At least 1 year as a backend developer, DevOps developer, data engineer, or data scientist."),
-        ("ML AND GENAI", "Experience with both traditional machine learning and generative AI."),
-    ]
-    for i, (head, body) in enumerate(cards):
+    for i, (head, body) in enumerate(S["who"]):
         p = prog(t, 0.8 + i * 0.6, 0.7)
         if p <= 0:
             continue
@@ -188,87 +188,75 @@ def s_who(cv, t):
         cv.pixel((x + 24, 207), str(i + 1), 4, "accent")
         cv.text((x + 70, 220), head, mono(20), "text", anchor="lm")
         cv.para((x + 24, 280), body, sans(24), 285)
-    caption(cv, t, 13, [(0.5, "Who is this exam for?"), (4, "Hands-on ML engineers who build on AWS every day."),
-                        (9, "You need both classic ML and generative AI experience.")])
+    caption(cv, t, 13, S["who_captions"])
+
+
+STEP = 1.9
 
 
 def s_validates(cv, t):
-    title(cv, t, "WHAT IT VALIDATES", "Seven abilities, end to end")
-    steps = [
-        ("DATA", "Ingest, transform, validate, and prepare data for AI and ML modeling."),
-        ("MODELS", "Select modeling approaches, train models, tune hyperparameters, analyze performance, and manage model versions."),
-        ("DEPLOY", "Choose deployment infrastructure and endpoints, provision compute, and configure auto scaling."),
-        ("CI/CD", "Set up CI/CD pipelines to automate the orchestration of AI and ML workflows."),
-        ("AGENTS", "Build agentic workflows and maintain observability to optimize efficiency and cost."),
-        ("MONITOR", "Monitor models, agentic workflows, data, and infrastructure to detect issues."),
-        ("SECURE", "Secure AI and ML systems with access controls, compliance features, and best practices."),
-    ]
-    step_dur = 1.9
-    active = min(6, int(max(0, t - 0.8) / step_dur))
-    x0, gap, y = 110, 176, 230
-    line_end = x0 + gap * 6 * clamp((t - 0.8) / (step_dur * 6))
-    cv.rect((x0, y + 38, x0 + gap * 6, y + 44), "surface2")
-    cv.rect((x0, y + 38, line_end, y + 44), "accent")
+    steps = S["validates"]
+    n = len(steps)
+    title(cv, t, "WHAT IT VALIDATES", S["validates_sub"])
+    active = min(n - 1, int(max(0, t - 0.8) / STEP))
+    gap = min(300, 1056 // (n - 1))
+    x0, y = (W - gap * (n - 1)) // 2, 230
+    half = 60 if n > 5 else 100
+    cv.rect((x0, y + 38, x0 + gap * (n - 1), y + 44), "surface2")
+    cv.rect((x0, y + 38, x0 + gap * (n - 1) * clamp((t - 0.8) / (STEP * (n - 1))), y + 44), "accent")
     for i, (name, _) in enumerate(steps):
         x = x0 + i * gap
-        on = t > 0.8 + i * step_dur
-        cv.panel((x - 60, y, x + 60, y + 82), "accent_soft" if i == active and on else "surface",
+        on = t > 0.8 + i * STEP
+        cv.panel((x - half, y, x + half, y + 82), "accent_soft" if i == active and on else "surface",
                  "accent" if on else "line", 6)
         cv.text((x, y + 41), name, mono(20), "text" if on else "muted", anchor="mm")
     if t > 0.8:
         name, desc = steps[active]
-        p = prog(t, 0.8 + active * step_dur, 0.4)
+        p = prog(t, 0.8 + active * STEP, 0.4)
         cv.panel((110, 380, 1170, 580), "surface")
-        cv.text((140, 410), f"{active + 1} / 7  {name}", mono(22), "accent", p)
+        cv.text((140, 410), f"{active + 1} / {n}  {name}", mono(22), "accent", p)
         cv.para((140, 455), desc, sans(32), 1000, "text", p)
-    caption(cv, t, 16, [(0.5, "The exam checks the full ML lifecycle on AWS."),
-                        (8, "From raw data to secure, monitored, cost-aware AI systems.")])
+    caption(cv, t, 0, S["validates_captions"])
 
 
-DOMAINS = [
-    ("Data Preparation for ML and AI", 28, ["Collect and store data", "Transform data and engineer features", "Validate data quality and manage bias"]),
-    ("ML Model and FM Development", 24, ["Choose modeling approaches", "Train, fine-tune, and customize models", "Analyze and evaluate performance"]),
-    ("Deployment and Orchestration", 24, ["Manage deployment infrastructure", "Provision and configure resources", "Automate CI/CD pipelines for MLOps"]),
-    ("Operating, Monitoring, and Securing", 24, ["Monitor inference and performance", "Optimize infrastructure cost and performance", "Secure workloads and endpoints"]),
-]
+PER_DOMAIN = 4.6
 
 
 def s_domains(cv, t):
-    title(cv, t, "FOUR DOMAINS", "Share of scored content per domain")
-    active = min(3, int(max(0, t - 3) / 4.6))
-    for i, (name, weight, _) in enumerate(DOMAINS):
-        y = 170 + i * 110
+    domains = S["domains"]
+    n, top = len(domains), max(w for _, w, _ in domains)
+    row = 110 if n <= 4 else 90
+    title(cv, t, S["domains_title"], "Share of scored content per domain")
+    active = min(n - 1, int(max(0, t - 3) / PER_DOMAIN))
+    for i, (name, weight, _) in enumerate(domains):
+        y = 170 + i * row
         p = prog(t, 0.6 + i * 0.35, 1.0)
         hi = t > 3 and i == active
         cv.text((100, y), f"DOMAIN {i + 1}", mono(18), "accent" if hi else "muted", p)
         cv.text((100, y + 26), name, bold(24), "text", p)
         cv.rect((100, y + 64, 100 + 520, y + 82), "surface2")
-        bar = int(520 * weight / 28 * p)
+        bar = int(520 * weight / top * p)
         for x in range(100, 100 + bar, 10):
             cv.rect((x, y + 64, min(x + 7, 100 + bar), y + 82), "accent" if hi or t <= 3 else "line")
         cv.text((640, y + 73), f"{round(weight * p)}%", mono(26), "text", p, anchor="lm")
     if t > 3:
-        name, weight, tasks = DOMAINS[active]
-        p = prog(t, 3 + active * 4.6, 0.4)
+        name, weight, tasks = domains[active]
+        p = prog(t, 3 + active * PER_DOMAIN, 0.4)
         cv.panel((760, 170, 1180, 590), "surface", "accent")
         cv.text((790, 200), f"DOMAIN {active + 1}  -  {weight}%", mono(20), "accent", p)
         y = cv.para((790, 240), name, bold(28), 360, "text", p)
         y += 16
         for j, task in enumerate(tasks):
-            q = prog(t, 3.3 + active * 4.6 + j * 0.3, 0.4)
+            q = prog(t, 3.3 + active * PER_DOMAIN + j * 0.3, 0.4)
             cv.rect((790, y + 10, 802, y + 22), "accent", q)
-            y = cv.para((820, y), f"{active + 1}.{j + 1} {task}", sans(23), 330, "text", q) + 18
-    caption(cv, t, 22, [(0.5, "Four domains, each with three task statements."),
-                        (3, "Data preparation carries the most weight: 28%."),
-                        (8, "Model development, deployment, and operations: 24% each.")])
+            y = cv.para((820, y), task, sans(23), 330, "text", q) + 18
+    caption(cv, t, 0, S["domains_captions"])
 
 
 def s_new(cv, t):
-    title(cv, t, "NEW IN C02", "What changed compared with MLA-C01")
-    items = [("GENERATIVE AI", "Build and deploy GenAI: RAG and fine-tuning"), ("AGENTIC AI", "Orchestrate AI agents and complex workflows"),
-             ("FMS AND LLMS", "Select, customize, and operate large models"), ("AMAZON BEDROCK", "Expanded coverage of Bedrock capabilities"),
-             ("RESPONSIBLE AI", "Across traditional ML and generative AI")]
-    for i, (head, body) in enumerate(items):
+    new = S["new"]
+    title(cv, t, "NEW IN C02", new["sub"])
+    for i, (head, body) in enumerate(new["items"]):
         p = prog(t, 0.7 + i * 0.5, 0.5)
         if p <= 0:
             continue
@@ -280,24 +268,22 @@ def s_new(cv, t):
         if p > 0.6:
             cv.text((x + 24, y + 26), head, mono(22), "accent")
             cv.para((x + 24, y + 66), body, sans(23), 285)
-    cv.text((W // 2, 610), "Domain structure unchanged; skills updated to current practice.", sans(24), "muted", prog(t, 4.5, 0.8), anchor="mm")
-    caption(cv, t, 14, [(0.5, "Version C02 adds generative and agentic AI."), (7, "Expect questions on Amazon Bedrock, RAG, agents, and responsible AI.")])
+    cv.text((W // 2, 610), new["note"], sans(24), "muted", prog(t, 4.5, 0.8), anchor="mm")
+    caption(cv, t, 14, new["captions"])
 
 
 def s_format(cv, t):
-    title(cv, t, "EXAM FORMAT", "Standard exam, expected to match MLA-C01")
-    filled = int(65 * clamp((t - 0.6) / 2.2))
-    unscored = {3, 8, 12, 17, 22, 26, 31, 35, 40, 44, 49, 53, 57, 60, 63}
+    q, u = S["questions"], S["unscored"]
+    title(cv, t, "EXAM FORMAT", S["format_sub"])
+    filled = int(q * clamp((t - 0.6) / 2.2))
+    unscored = {int((k + 0.5) * q / u) for k in range(u)}
     dim = t > 4
-    for i in range(65):
-        if i >= filled:
-            break
+    for i in range(filled):
         x, y = 100 + (i % 13) * 40, 200 + (i // 13) * 40
-        c = "surface2" if dim and i in unscored else "accent"
-        cv.rect((x, y, x + 30, y + 30), c)
-    cv.text((100, 420), "65 QUESTIONS", mono(30), "text", prog(t, 2.6, 0.5))
-    cv.text((100, 462), "50 scored + 15 unscored (not identified)", sans(24), "muted", prog(t, 4, 0.5))
-    cv.text((100, 510), "130 MINUTES (EXPECTED)", mono(30), "text", prog(t, 5, 0.5))
+        cv.rect((x, y, x + 30, y + 30), "surface2" if dim and i in unscored else "accent")
+    cv.text((100, 420), f"{q} QUESTIONS", mono(30), "text", prog(t, 2.6, 0.5))
+    cv.text((100, 462), f"{S['scored']} scored + {u} unscored (not identified)", sans(24), "muted", prog(t, 4, 0.5))
+    cv.text((100, 510), S["minutes_label"], mono(30), "text", prog(t, 5, 0.5))
     types = [("MULTIPLE CHOICE", "1 correct of 4 options", 4, {1}), ("MULTIPLE RESPONSE", "2+ correct of 5+ options; select all of them", 5, {0, 3})]
     for i, (head, body, n, good) in enumerate(types):
         p = prog(t, 6.5 + i * 1.5, 0.5)
@@ -312,66 +298,69 @@ def s_format(cv, t):
             lit = k in good and t > 7.3 + i * 1.5
             cv.rect((x + 24 + k * 60, y + 100, x + 70 + k * 60, y + 136), "ok" if lit else "surface2")
     cv.text((935, 600), "No penalty for guessing: answer every question.", sans(23), "warn", prog(t, 11, 0.6), anchor="mm")
-    caption(cv, t, 16, [(0.5, "65 questions. 15 of them are unscored and you cannot tell which."),
+    caption(cv, t, 16, [(0.5, f"{q} questions. {u} of them are unscored and you cannot tell which."),
                         (6.5, "Two question types: multiple choice and multiple response."),
                         (11, "Unanswered questions count as wrong, so never leave one blank.")])
 
 
 def s_score(cv, t):
+    passing = S["pass"]
     title(cv, t, "SCORING", "Scaled score from 100 to 1,000")
     cx, cy, r = 420, 470, 240
     for k in range(0, 181, 6):
         val = 100 + 900 * k / 180
         p0 = np.deg2rad(180 - k)
-        c = "ok" if val >= 720 else "surface2"
+        c = "ok" if val >= passing else "surface2"
         x1, y1 = cx + r * np.cos(p0), cy - r * np.sin(p0)
         x2, y2 = cx + (r - 36) * np.cos(p0), cy - (r - 36) * np.sin(p0)
         cv.d.line((x1, y1, x2, y2), fill=(*C[c], 255), width=10)
-    score = lerp(100, 720, prog(t, 1, 3.5))
+    score = lerp(100, passing, prog(t, 1, 3.5))
     ang = np.deg2rad(180 - (score - 100) / 900 * 180)
     cv.d.line((cx, cy, cx + (r - 50) * np.cos(ang), cy - (r - 50) * np.sin(ang)), fill=(*C["text"], 255), width=8)
     cv.rect((cx - 14, cy - 14, cx + 14, cy + 14), "accent")
     cv.text((cx - r, cy + 30), "100", mono(20), "muted", anchor="mm")
     cv.text((cx + r, cy + 30), "1000", mono(20), "muted", anchor="mm")
-    cv.pixel((cx, cy - 130), f"{int(score)}", 8, "ok" if score >= 719.5 else "text", anchor="c")
-    cv.text((cx, cy - 160), "PASS" if score >= 719.5 else "", mono(22), "ok", anchor="mm")
-    notes = ["Minimum passing score: 720", "Compensatory: pass the exam overall, not each domain",
+    passed = score >= passing - 0.5
+    cv.pixel((cx, cy - 130), f"{int(score)}", 8, "ok" if passed else "text", anchor="c")
+    cv.text((cx, cy - 160), "PASS" if passed else "", mono(22), "ok", anchor="mm")
+    notes = [f"Minimum passing score: {passing}", "Compensatory: pass the exam overall, not each domain",
              "Scaled scores keep exam forms of different difficulty fair"]
     for i, n in enumerate(notes):
         p = prog(t, 5 + i * 1.2, 0.5)
-        cv.panel((760, 200 + i * 125, 1180, 300 + i * 125), "surface", "line", 6) if p > 0 else None
         if p > 0:
+            cv.panel((760, 200 + i * 125, 1180, 300 + i * 125), "surface", "line", 6)
             cv.para((785, 222 + i * 125), n, sans(24), 375, "text", p)
-    caption(cv, t, 12, [(0.5, "Your result is a scaled score between 100 and 1,000."), (5, "Score 720 or more overall and you pass.")])
+    caption(cv, t, 12, [(0.5, "Your result is a scaled score between 100 and 1,000."), (5, f"Score {passing} or more overall and you pass.")])
 
 
 def s_dates(cv, t):
-    title(cv, t, "KEY DATES", "From the beta to general availability")
-    events = [("2026-09-01", "Beta registration opens; exam guide released"), ("2026-09-28", "Last day for MLA-C01 in English"),
-              ("2026-09-29", "Beta (ME1-C02) delivery begins"), ("2027-01-14", "GA in all languages; MLA-C01 retired")]
+    events = S["dates"]
+    n = len(events)
+    title(cv, t, "KEY DATES", S["dates_sub"])
     y = 300
+    gap = 960 // max(n - 1, 1)
     cv.rect((120, y - 3, int(lerp(120, 1160, prog(t, 0.5, 1.5))), y + 3), "line")
     for i, (date, text) in enumerate(events):
         p = prog(t, 1 + i * 0.8, 0.5)
         if p <= 0:
             continue
-        x = 160 + i * 320
-        cv.rect((x - 12, y - 12, x + 12, y + 12), "accent" if i < 3 else "ok")
+        x = 160 + i * gap
+        cv.rect((x - 12, y - 12, x + 12, y + 12), "ok" if i == n - 1 else "accent")
         cv.text((x, y - 50), date, mono(22), "text", p, anchor="mm")
         cv.para((x - 130, y + 34), text, sans(21), 260, "muted", p)
     p = prog(t, 4.5, 0.6)
-    if p > 0:
+    if S.get("beta") and p > 0:
+        head, body = S["beta"]
         cv.panel((160, 480, 1120, 590), "surface", "warn")
-        cv.text((190, 505), "BETA EXAM ME1-C02", mono(22), "warn", p)
-        cv.text((190, 545), "85 questions  |  170 minutes  |  $75 USD  |  English only  |  Pearson VUE", sans(24), "text", p)
-    caption(cv, t, 11, [(0.5, "The beta runs from September 2026; GA starts on 14 January 2027."),
-                        (4.5, "The beta is longer and cheaper, with extra unscored questions.")])
+        cv.text((190, 505), head, mono(22), "warn", p)
+        cv.text((190, 545), body, sans(24), "text", p)
+    caption(cv, t, 11, S["dates_captions"])
 
 
 def s_outro(cv, t):
     title(cv, t, "PRACTICE HERE", "Everything in this simulator runs offline in your browser")
     tiles = [("EXAM", "Timed 65-question mock exams"), ("PRACTICE", "Hints, explanations, and a diagram for every miss"),
-             ("PROJECTS", "51 hands-on AWS solution walkthroughs"), ("LEARN", "Lessons, visual explainers, and a service library")]
+             ("PROJECTS", S["projects"]), ("LEARN", S["learn"])]
     for i, (head, body) in enumerate(tiles):
         p = prog(t, 0.6 + i * 0.4, 0.5)
         if p <= 0:
@@ -383,12 +372,24 @@ def s_outro(cv, t):
         cv.para((x + 22, y + 66), body, sans(23), 205)
     if t > 3.5 and int(t * 2) % 2 == 0:
         cv.pixel((W // 2, 520), "PRESS START", 7, "accent", anchor="c")
-    caption(cv, t, 9, [(0.5, "Study by domain, then test yourself under exam conditions."), (4, "Good luck on the MLA-C02 exam!")])
+    caption(cv, t, 9, [(0.5, "Study by domain, then test yourself under exam conditions."), (4, f"Good luck on the {S['code']} exam!")])
 
 
-SCENES = [(s_intro, 10), (s_who, 13), (s_validates, 16), (s_domains, 22), (s_new, 14),
-          (s_format, 16), (s_score, 12), (s_dates, 11), (s_outro, 9)]
-TOTAL = sum(d for _, d in SCENES)
+SCENES: list = []
+TOTAL = 0
+
+
+def use(slug: str):
+    """Select a certification's spec and build its scene list; scene lengths follow the number of steps and domains."""
+    global SCENES, TOTAL
+    S.clear()
+    S.update(SPECS[slug])
+    validates = round(0.8 + STEP * len(S["validates"]) + 2.5)
+    domains = round(3 + PER_DOMAIN * len(S["domains"]) + 0.6)
+    SCENES = [(s_intro, 10), (s_who, 13), (s_validates, validates), (s_domains, domains)]
+    SCENES += [(s_new, 14)] if S.get("new") else []
+    SCENES += [(s_format, 16), (s_score, 12), (s_dates, 11), (s_outro, 9)]
+    TOTAL = sum(d for _, d in SCENES)
 
 
 def background() -> Image.Image:
@@ -427,7 +428,7 @@ def scene_start(fn) -> float:
 
 
 def audio_cues() -> dict[str, list[float]]:
-    """Sound effect times: a blip per scene change, a coin when the gauge reaches 720, a chime on PRESS START."""
+    """Sound effect times: a blip per scene change, a coin when the gauge reaches the pass mark, a chime on PRESS START."""
     return {"scene": [scene_start(fn) for fn, _ in SCENES[1:]],
             "coin": [scene_start(s_score) + 4.2], "start": [scene_start(s_outro) + 3.5]}
 
@@ -444,10 +445,10 @@ def render_frames(path: Path):
     writer.close()
 
 
-def render():
-    """Render frames and soundtrack, then mux them into video/mla-c02-explainer.mp4."""
+def render(slug: str):
+    """Render frames and soundtrack, then mux them into video/<slug>-explainer.mp4 with a poster image."""
     OUT.mkdir(exist_ok=True)
-    path = OUT / "mla-c02-explainer.mp4"
+    path = OUT / f"{slug}-explainer.mp4"
     with tempfile.TemporaryDirectory() as tmp:
         silent, wav = Path(tmp) / "silent.mp4", Path(tmp) / "audio.wav"
         render_frames(silent)
@@ -455,20 +456,29 @@ def render():
         subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-loglevel", "error", "-i", str(silent), "-i", str(wav),
                         "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(path)],
                        check=True)
-    frame(5.5).save(OUT / "mla-c02-explainer.jpg", quality=90)
+    frame(5.5).save(OUT / f"{slug}-explainer.jpg", quality=90)
     print(f"wrote {path} ({TOTAL}s with 8-bit soundtrack)")
 
 
-def stills(secs: list[float]):
-    folder = OUT / "stills"
+def stills(slug: str, secs: list[float]):
+    folder = OUT / "stills" / slug
     folder.mkdir(parents=True, exist_ok=True)
     for s in secs:
         frame(s).save(folder / f"t{s:06.1f}.png")
     print(f"wrote {len(secs)} stills to {folder}")
 
 
-if __name__ == "__main__":
-    if sys.argv[1:2] == ["--still"]:
-        stills([float(a) for a in sys.argv[2:]])
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--cert", default="mla-c02", choices=sorted(SPECS))
+    parser.add_argument("--still", type=float, nargs="+", help="save frames at these seconds instead of rendering")
+    args = parser.parse_args()
+    use(args.cert)
+    if args.still:
+        stills(args.cert, args.still)
     else:
-        render()
+        render(args.cert)
+
+
+if __name__ == "__main__":
+    main()
