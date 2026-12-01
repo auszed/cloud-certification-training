@@ -7,7 +7,7 @@ An offline study and exam simulator for AWS certifications. It runs locally: a s
 | Machine Learning Engineer - Associate (MLA-C02) | 491 | 51 |
 | Cloud Practitioner (CLF-C02) | 352 | 26 |
 | AI Practitioner (AIF-C01) | 276 | 24 |
-| Developer - Associate (DVA-C03) | 288 | 35 planned |
+| Developer - Associate (DVA-C03) | 288 | 35 |
 | Solutions Architect - Associate (SAA-C03) | 386 | 44 planned |
 | CloudOps Engineer - Associate (SOA-C03) | 242 | 34 planned |
 | Data Engineer - Associate (DEA-C01) | 480 | 58 planned |
