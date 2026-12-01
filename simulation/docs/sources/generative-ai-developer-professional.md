@@ -5,7 +5,7 @@ Read on 2026-12-01. All questions and projects are written from the exam guide a
 ## Official sources
 
 - Exam guide AIP-C01 (AWS Certified Generative AI Developer - Professional): https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01.html
-  - 5 domains (31, 26, 20, 12, 11 percent), 21 tasks, 98 numbered skills (28, 25, 15, 16, 14).
+  - 5 domains (31, 26, 20, 12, 11 percent), 20 tasks, 98 numbered skills (28, 25, 15, 16, 14).
   - 75 questions (65 scored, 10 unscored), multiple choice and multiple response, scaled score 100-1,000, pass mark 750.
   - Target candidate: 2 or more years building production applications on AWS or with open-source tools, general AI/ML or data engineering experience, and 1 year of hands-on GenAI work.
   - Out of scope for the candidate: model development and training, advanced ML techniques, data and feature engineering.
