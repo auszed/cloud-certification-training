@@ -123,6 +123,7 @@ App.awsIcons = {
   'transfer-family': { name: 'AWS Transfer Family', category: 'Migration & Transfer', color: '#01A88D' },
   'image-builder': { name: 'EC2 Image Builder', category: 'Compute', color: '#ED7100' },
   'appflow': { name: 'Amazon AppFlow', category: 'Application Integration', color: '#E7157B' },
+  'mwaa': { name: 'Amazon MWAA', category: 'Application Integration', color: '#E7157B' },
   'data-transfer-terminal': { name: 'AWS Data Transfer Terminal', category: 'Migration & Transfer', color: '#01A88D' },
   'application-migration-service': { name: 'AWS Application Migration Service', category: 'Migration & Transfer', color: '#01A88D' },
   'emr': { name: 'Amazon EMR', category: 'Analytics', color: '#8C4FFF' },
