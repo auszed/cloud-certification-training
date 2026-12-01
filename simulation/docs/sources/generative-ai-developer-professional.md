@@ -45,6 +45,7 @@ Read on 2026-12-01. All questions and projects are written from the exam guide a
   - Amazon Q Developer IDE plugins end support on 2027-04-30; IDE answers prefer Kiro (Q Developer CLI and chat applications are fine).
   - SageMaker Studio Classic: no new onboarding; use the current SageMaker Studio.
 - **Available:** Bedrock (Knowledge Bases, Guardrails, Prompt Management, Flows, Evaluations, Data Automation, Cross-Region inference, Provisioned Throughput, prompt caching, batch inference), AgentCore, Titan Text Embeddings, SageMaker AI endpoints, JumpStart, Model Registry, Processing, Data Wrangler, Neo, Unified Studio, Comprehend (PII, entities, toxicity), Macie, Textract, Transcribe, Rekognition, Lex V2, OpenSearch Service (vector search, Neural plugin), Aurora PostgreSQL with pgvector, AppConfig, Amplify.
+- Knowledge Bases: AWS now recommends the Bedrock Managed Knowledge Base (Bedrock runs the datastore, embedding and reranking; native connectors for S3, SharePoint, Confluence, Web Crawler, Google Drive, OneDrive and custom). From 2026-09-30, customer-managed knowledge bases can't create new Confluence, SharePoint, Salesforce or Web Crawler connectors; existing ones keep working.
 - Bedrock models move through Active, Legacy and EOL states; questions name model families only where the docs list them as Active.
 
 ## Tracks for projects
