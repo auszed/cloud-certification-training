@@ -121,6 +121,7 @@ App.awsIcons = {
   'cloudhsm': { name: 'AWS CloudHSM', category: 'Security, Identity & Compliance', color: '#DD344C' },
   'datasync': { name: 'AWS DataSync', category: 'Migration & Transfer', color: '#01A88D' },
   'transfer-family': { name: 'AWS Transfer Family', category: 'Migration & Transfer', color: '#01A88D' },
+  'image-builder': { name: 'EC2 Image Builder', category: 'Compute', color: '#ED7100' },
   'data-transfer-terminal': { name: 'AWS Data Transfer Terminal', category: 'Migration & Transfer', color: '#01A88D' },
   'application-migration-service': { name: 'AWS Application Migration Service', category: 'Migration & Transfer', color: '#01A88D' },
   'emr': { name: 'Amazon EMR', category: 'Analytics', color: '#8C4FFF' },
