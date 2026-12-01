@@ -303,7 +303,7 @@ def s_format(cv, t):
             cv.rect((x + 24 + k * 60, y + 100, x + 70 + k * 60, y + 136), "ok" if lit else "surface2")
     cv.text((935, 600), "No penalty for guessing: answer every question.", sans(23), "warn", prog(t, 11, 0.6), anchor="mm")
     caption(cv, t, 16, [(0.5, f"{q} questions. {u} of them are unscored and you cannot tell which."),
-                        (6.5, "Two question types: multiple choice and multiple response."),
+                        (6.5, S.get("types_caption", "Two question types: multiple choice and multiple response.")),
                         (11, "Unanswered questions count as wrong, so never leave one blank.")])
 
 

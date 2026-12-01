@@ -15,6 +15,7 @@ An offline study and exam simulator for AWS certifications. It runs locally: a s
 | Solutions Architect - Professional (SAP-C03) | 460 | 74 planned |
 | DevOps Engineer - Professional (DOP-C02) | 324 | 56 planned |
 | Generative AI Developer - Professional (AIP-C01) | 392 | 70 planned |
+| Security - Specialty (SCS-C03) | 281 | 50 planned |
 
 Pages:
 - **Overview**: the exam in short, with a 2-minute video
