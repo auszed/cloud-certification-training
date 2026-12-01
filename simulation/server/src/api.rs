@@ -100,7 +100,7 @@ mod tests {
         let app = test_app();
         let (_, _, body) = call(&app, get("/api/catalog")).await;
         let cat: Value = serde_json::from_slice(&body).unwrap();
-        assert_eq!(cat["certifications"].as_array().unwrap().len(), 23);
+        assert_eq!(cat["certifications"].as_array().unwrap().len(), 22);
         assert_eq!(cat["roles"].as_array().unwrap().len(), 30);
         for (cert, n) in [("mla-c02", 491), ("cloud-practitioner", 352), ("ai-practitioner", 276)] {
             let (status, _, body) = call(&app, get(&format!("/api/content/{cert}"))).await;
