@@ -13,6 +13,7 @@ An offline study and exam simulator for AWS certifications. It runs locally: a s
 | Data Engineer - Associate (DEA-C01) | 480 | 58 planned |
 | AI Business Strategist (AIB-C01) | 232 | 34 planned |
 | Solutions Architect - Professional (SAP-C03) | 460 | 74 planned |
+| DevOps Engineer - Professional (DOP-C02) | 324 | 56 planned |
 
 Pages:
 - **Overview**: the exam in short, with a 2-minute video

@@ -225,7 +225,8 @@ PER_DOMAIN = 4.6
 def s_domains(cv, t):
     domains = S["domains"]
     n, top = len(domains), max(w for _, w, _ in domains)
-    row = 110 if n <= 4 else 90
+    row, dy, size = (110, 26, 24) if n <= 4 else (90, 26, 24) if n == 5 else (78, 22, 22)
+    bar_y = dy + 38 if n <= 5 else dy + 30
     title(cv, t, S["domains_title"], "Share of scored content per domain")
     active = min(n - 1, int(max(0, t - 3) / PER_DOMAIN))
     for i, (name, weight, _) in enumerate(domains):
@@ -233,12 +234,12 @@ def s_domains(cv, t):
         p = prog(t, 0.6 + i * 0.35, 1.0)
         hi = t > 3 and i == active
         cv.text((100, y), f"DOMAIN {i + 1}", mono(18), "accent" if hi else "muted", p)
-        cv.text((100, y + 26), name, bold(24), "text", p)
-        cv.rect((100, y + 64, 100 + 520, y + 82), "surface2")
+        cv.text((100, y + dy), name, bold(size), "text", p)
+        cv.rect((100, y + bar_y, 100 + 520, y + bar_y + 18), "surface2")
         bar = int(520 * weight / top * p)
         for x in range(100, 100 + bar, 10):
-            cv.rect((x, y + 64, min(x + 7, 100 + bar), y + 82), "accent" if hi or t <= 3 else "line")
-        cv.text((640, y + 73), f"{round(weight * p)}%", mono(26), "text", p, anchor="lm")
+            cv.rect((x, y + bar_y, min(x + 7, 100 + bar), y + bar_y + 18), "accent" if hi or t <= 3 else "line")
+        cv.text((640, y + bar_y + 9), f"{round(weight * p)}%", mono(26), "text", p, anchor="lm")
     if t > 3:
         name, weight, tasks = domains[active]
         p = prog(t, 3 + active * PER_DOMAIN, 0.4)
