@@ -47,10 +47,9 @@ Grid: one unit is 34 px across, 17 px down. Nodes need about 2.5 units between t
 
 All icons are in one list, `App.productIcons`, filled by one file per cloud. An id is used once across all clouds.
 
-- **Azure** (`az-`) and **Google Cloud** (`gcp-`): official files, never changed, cropped or recolored. Microsoft permits its icons in diagrams, training materials and documentation, with the product name beside them. Google draws an own icon only for its main products; every other product uses the icon of its category (`gcp-c-`).
+- **Azure** (`az-`, with Microsoft Entra and Microsoft Fabric) and **Google Cloud** (`gcp-`): official files, never changed, cropped or recolored. Microsoft permits its icons in diagrams, training materials and documentation, with the product name beside them. Google draws an own icon only for its main products; every other product uses the icon of its category (`gcp-c-`).
 - **Databricks** (`dbx-`): our own 12 x 12 pixel drawings in `tools/authoring/databricks-icons.txt`.
-- To add one, add a line to `tools/authoring/icons.txt` or a drawing, and run `icons.py` again (it needs the unpacked official sets).
-- Not included yet: the icons of Microsoft Entra ID itself, Microsoft Fabric and Power BI. They are separate downloads from Microsoft.
+- To add one, add a line to `tools/authoring/icons.txt` or a drawing, and run `icons.py` with the unpacked set that has the new icon.
 
 ### AWS
 

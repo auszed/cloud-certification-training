@@ -9,11 +9,19 @@ KINDS = ["scenario", "what", "how", "action", "features", "when", "recap"]
 COLS = [-1.6, 2.8, 7.2, 11.6, 15.6]
 ROWS = {"a": 0, "b": -4.2, "c": 4.0}
 CHIPS = ["Service model", "Scaling", "You pay for", "You manage"]
-LEVEL = {"ai-business-strategist": ("Business", 10), "data-engineer-associate": ("Associate", 12), "security-specialty": ("Specialty", 14)}
+# Start of the documentation links of each cloud; sources only name the rest of the path.
+DOCS = {"aws": "https://docs.aws.amazon.com/", "azure": "https://learn.microsoft.com/en-us/",
+        "gcp": "https://docs.cloud.google.com/", "databricks": "https://docs.databricks.com/"}
+LEVEL = {"ai-business-strategist": ("Business", 10), "data-engineer-associate": ("Associate", 12), "security-specialty": ("Specialty", 14),
+         "az-305": ("Expert", 14)}
 
 
 def db():
     return sqlite3.connect(f"file:{SITE}/data/content.db?mode=ro", uri=True)
+
+
+def cloud(cert):
+    return json.loads(db().execute("SELECT json FROM certifications WHERE id=?", (cert,)).fetchone()[0])["cloud"]
 
 
 def stubs(cert):
@@ -50,6 +58,7 @@ def parse(path, cert):
             apply(p, key, rest.strip())
         except (ValueError, IndexError, KeyError) as e:
             raise SystemExit(f"{path}:{no}: {e!r}: {line[:90]}")
+    p["refs"] = [DOCS[cloud(cert)] + u for u in p["refs"]]
     ids = [f["id"] for f in p["flows"]]
     for s in p["scenes"]:
         s["flows"] = ids if s["flows"] == ["all"] else s["flows"]
@@ -98,6 +107,6 @@ def apply(p, key, rest):
         a, b = cells(rest)
         p["cheat"].append([a, b])
     elif key == "r":
-        p["refs"] += [f"https://docs.aws.amazon.com/{u}" for u in rest.split()]
+        p["refs"] += rest.split()
     else:
         raise ValueError(f"unknown key {key}")

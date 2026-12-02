@@ -35,7 +35,7 @@ def context(cert, icons):
     g = json.loads(pj.db().execute("SELECT json FROM guides WHERE cert=?", (cert,)).fetchone()[0])
     skills = {s["id"]: {"domain": d["id"]} for d in g["domains"] for t in d["tasks"] for s in t["skills"]}
     library = {i for (i,) in pj.db().execute("SELECT id FROM items WHERE kind='library'")}
-    return {"tracks": g["tracks"], "skills": skills, "library": library, "icons": icons}
+    return {"tracks": g["tracks"], "skills": skills, "library": library, "icons": icons, "docs": validate.DOCS[pj.cloud(cert)]}
 
 
 def main():

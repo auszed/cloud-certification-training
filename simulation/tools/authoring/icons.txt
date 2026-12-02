@@ -1,5 +1,6 @@
 # Product icons of Azure and Google Cloud: id | file in the official set | product | category
 # Azure: the part after "icon-service-" in Azure_Public_Service_Icons_V25.zip. Google Cloud: the start of the file name in core-products-icons.zip and category-icons.zip.
+# Microsoft Entra: file names of "Microsoft Entra architecture icons - Oct 2023.zip". Microsoft Fabric: file names of Icons.zip in github.com/microsoft/fabric-samples.
 # Google draws an own icon only for its main products. Every other product uses the icon of its category.
 
 az-virtual-machines | Virtual-Machine | Azure Virtual Machines | Compute
@@ -69,6 +70,14 @@ az-managed-redis | Azure-Managed-Redis | Azure Managed Redis | Databases
 az-database-migration | Azure-Database-Migration-Services | Azure Database Migration Service | Databases
 az-databricks | Azure-Databricks | Azure Databricks | Analytics
 az-data-factory | Data-Factories | Azure Data Factory | Analytics
+az-fabric | fabric_48_color | Microsoft Fabric | Analytics
+az-onelake | one_lake_48_color | OneLake | Analytics
+az-fabric-data-factory | data_factory_48_color | Data Factory in Microsoft Fabric | Analytics
+az-fabric-data-warehouse | data_warehouse_48_color | Fabric Data Warehouse | Analytics
+az-fabric-lakehouse | lakehouse_64_item | Fabric lakehouse | Analytics
+az-fabric-real-time | real_time_intelligence_48_color | Fabric Real-Time Intelligence | Analytics
+az-power-bi | power_bi_48_color | Power BI | Analytics
+az-purview | purview_48_color | Microsoft Purview | Governance
 az-synapse | Azure-Synapse-Analytics | Azure Synapse Analytics | Analytics
 az-event-hubs | Event-Hubs | Azure Event Hubs | Analytics
 az-stream-analytics | Stream-Analytics-Jobs | Azure Stream Analytics | Analytics
@@ -108,6 +117,10 @@ az-app-registration | App-Registrations | App registration | Security and identi
 az-enterprise-app | Enterprise-Applications | Enterprise application | Security and identity
 az-users | Users | Microsoft Entra users | Security and identity
 az-groups | Groups | Microsoft Entra groups | Security and identity
+az-entra-id | Microsoft Entra ID color icon | Microsoft Entra ID | Security and identity
+az-entra-private-access | Microsoft Entra Private Access color icon | Microsoft Entra Private Access | Security and identity
+az-entra-internet-access | Microsoft Entra Internet Access color icon | Microsoft Entra Internet Access | Security and identity
+az-entra-workload-id | Microsoft Entra Workload ID color icon | Microsoft Entra Workload ID | Security and identity
 az-entra-roles | Entra-Identity-Roles-and-Administrators | Microsoft Entra roles | Security and identity
 az-pim | Entra-Privleged-Identity-Management | Privileged Identity Management | Security and identity
 az-identity-governance | Identity-Governance | Microsoft Entra ID Governance | Security and identity

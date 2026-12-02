@@ -131,7 +131,7 @@ def context(cert, src):
     con = pj.db()
     guide = json.loads(con.execute("SELECT json FROM guides WHERE cert=?", (cert,)).fetchone()[0])
     skills = {s["id"]: {"domain": d["id"]} for d in guide["domains"] for t in d["tasks"] for s in t["skills"]}
-    return {"skills": skills, "icons": validate.product_icons(), "visuals": {src.vis["id"]: src.vis}, "library": set(), "oos": []}
+    return {"skills": skills, "icons": validate.product_icons(), "visuals": {src.vis["id"]: src.vis}, "library": set(), "oos": [], "docs": validate.DOCS["aws"], "cases": set()}
 
 
 def lint(src, ctx):

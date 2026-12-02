@@ -1,4 +1,4 @@
-/* Official Azure architecture icons (V25, November 2026), unchanged. Microsoft permits them in diagrams, training materials and documentation. Written by tools/authoring/icons.py; files in assets/azure-icons/. */
+/* Official Azure (V25, November 2026), Microsoft Entra (October 2023) and Microsoft Fabric (6.1.0) icons, unchanged. Microsoft permits them in diagrams, training materials and documentation. Written by tools/authoring/icons.py; files in assets/azure-icons/. */
 App.addProductIcons('azure', {
   'az-virtual-machines': { name: 'Azure Virtual Machines', category: 'Compute', color: '#ED7100' },
   'az-vm-scale-sets': { name: 'Virtual Machine Scale Sets', category: 'Compute', color: '#ED7100' },
@@ -67,6 +67,14 @@ App.addProductIcons('azure', {
   'az-database-migration': { name: 'Azure Database Migration Service', category: 'Databases', color: '#C925D1' },
   'az-databricks': { name: 'Azure Databricks', category: 'Analytics', color: '#8C4FFF' },
   'az-data-factory': { name: 'Azure Data Factory', category: 'Analytics', color: '#8C4FFF' },
+  'az-fabric': { name: 'Microsoft Fabric', category: 'Analytics', color: '#8C4FFF' },
+  'az-onelake': { name: 'OneLake', category: 'Analytics', color: '#8C4FFF' },
+  'az-fabric-data-factory': { name: 'Data Factory in Microsoft Fabric', category: 'Analytics', color: '#8C4FFF' },
+  'az-fabric-data-warehouse': { name: 'Fabric Data Warehouse', category: 'Analytics', color: '#8C4FFF' },
+  'az-fabric-lakehouse': { name: 'Fabric lakehouse', category: 'Analytics', color: '#8C4FFF' },
+  'az-fabric-real-time': { name: 'Fabric Real-Time Intelligence', category: 'Analytics', color: '#8C4FFF' },
+  'az-power-bi': { name: 'Power BI', category: 'Analytics', color: '#8C4FFF' },
+  'az-purview': { name: 'Microsoft Purview', category: 'Governance', color: '#DD344C' },
   'az-synapse': { name: 'Azure Synapse Analytics', category: 'Analytics', color: '#8C4FFF' },
   'az-event-hubs': { name: 'Azure Event Hubs', category: 'Analytics', color: '#8C4FFF' },
   'az-stream-analytics': { name: 'Azure Stream Analytics', category: 'Analytics', color: '#8C4FFF' },
@@ -106,6 +114,10 @@ App.addProductIcons('azure', {
   'az-enterprise-app': { name: 'Enterprise application', category: 'Security and identity', color: '#DD344C' },
   'az-users': { name: 'Microsoft Entra users', category: 'Security and identity', color: '#DD344C' },
   'az-groups': { name: 'Microsoft Entra groups', category: 'Security and identity', color: '#DD344C' },
+  'az-entra-id': { name: 'Microsoft Entra ID', category: 'Security and identity', color: '#DD344C' },
+  'az-entra-private-access': { name: 'Microsoft Entra Private Access', category: 'Security and identity', color: '#DD344C' },
+  'az-entra-internet-access': { name: 'Microsoft Entra Internet Access', category: 'Security and identity', color: '#DD344C' },
+  'az-entra-workload-id': { name: 'Microsoft Entra Workload ID', category: 'Security and identity', color: '#DD344C' },
   'az-entra-roles': { name: 'Microsoft Entra roles', category: 'Security and identity', color: '#DD344C' },
   'az-pim': { name: 'Privileged Identity Management', category: 'Security and identity', color: '#DD344C' },
   'az-identity-governance': { name: 'Microsoft Entra ID Governance', category: 'Security and identity', color: '#DD344C' },

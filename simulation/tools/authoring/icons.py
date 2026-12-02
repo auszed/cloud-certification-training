@@ -1,6 +1,7 @@
 """Write js/<cloud>-icons.js and assets/<cloud>-icons/ from icons.txt (official files, copied unchanged) and databricks-icons.txt (our own pixel art).
 
-Usage: uv run --no-project icons.py <folder with the unpacked Azure set> <folder with the two unpacked Google Cloud sets>
+Usage: uv run --no-project icons.py <folder with unpacked official sets>...
+An icon that is in none of the folders keeps the file it already has.
 """
 import re
 import shutil
@@ -13,7 +14,7 @@ COLORS = {"Compute": "#ED7100", "Containers": "#ED7100", "Networking": "#8C4FFF"
           "Storage": "#7AA116", "Databases": "#C925D1", "Developer tools": "#C925D1", "Development": "#C925D1", "AI and machine learning": "#01A88D",
           "Integration": "#E7157B", "Management": "#E7157B", "Governance": "#DD344C", "Security and identity": "#DD344C",
           "Hybrid and multicloud": "#0078D4", "Collaboration": "#0078D4"}
-SOURCES = {"azure": "Official Azure architecture icons (V25, November 2026), unchanged. Microsoft permits them in diagrams, training materials and documentation",
+SOURCES = {"azure": "Official Azure (V25, November 2026), Microsoft Entra (October 2023) and Microsoft Fabric (6.1.0) icons, unchanged. Microsoft permits them in diagrams, training materials and documentation",
            "gcp": "Official Google Cloud product and category icons (2025 set), unchanged",
            "databricks": "Our own pixel icons for Databricks, drawn in tools/authoring/databricks-icons.txt"}
 
@@ -22,13 +23,14 @@ def lines(name):
     return [s for s in (HERE / name).read_text(encoding="utf-8").splitlines() if not s.startswith("# ")]
 
 
-def official(prefix, files, pattern):
+def official(cloud, prefix, files, pattern):
     """(id, source file, product, category) of every row with this id prefix."""
     by_key = {re.sub(pattern, "", f.stem): f for f in reversed(files)}
     rows = [[c.strip() for c in s.split("|")] for s in lines("icons.txt") if s.startswith(prefix)]
-    missing = [r[1] for r in rows if r[1] not in by_key]
-    assert not missing, f"not in the official set: {missing}"
-    return [(i, by_key[key], name, cat) for i, key, name, cat in rows]
+    sources = {i: by_key.get(key, SITE / "assets" / f"{cloud}-icons" / f"{i}.svg") for i, key, _, _ in rows}
+    missing = [i for i, f in sources.items() if not f.exists()]
+    assert not missing, f"in no official set: {missing}"
+    return [(i, sources[i], name, cat) for i, _, name, cat in rows]
 
 
 def pixel_svg(rows, color):
@@ -53,11 +55,14 @@ def drawn():
 def write(cloud, icons):
     folder = SITE / "assets" / f"{cloud}-icons"
     folder.mkdir(exist_ok=True)
-    for old in folder.glob("*.svg"):
+    for old in set(folder.glob("*.svg")) - {folder / f"{i[0]}.svg" for i in icons}:
         old.unlink()
     for icon, source, _, _ in icons:
         target = folder / f"{icon}.svg"
-        shutil.copyfile(source, target) if isinstance(source, Path) else target.write_text(source, encoding="utf-8", newline="\n")
+        if isinstance(source, str):
+            target.write_text(source, encoding="utf-8", newline="\n")
+        elif source != target:
+            shutil.copyfile(source, target)
     rows = "".join(f"  '{i}': {{ name: '{name}', category: '{cat}', color: '{COLORS[cat]}' }},\n" for i, _, name, cat in icons)
     js = f"/* {SOURCES[cloud]}. Written by tools/authoring/icons.py; files in assets/{cloud}-icons/. */\nApp.addProductIcons('{cloud}', {{\n{rows}}});\n"
     (SITE / "js" / f"{cloud}-icons.js").write_text(js, encoding="utf-8", newline="\n")
@@ -65,9 +70,9 @@ def write(cloud, icons):
 
 
 def main():
-    azure, gcp = [sorted(p for p in Path(a).rglob("*.svg") if "__MACOSX" not in p.parts) for a in sys.argv[1:3]]
-    write("azure", official("az-", azure, r"^\d+-icon-service-"))
-    write("gcp", official("gcp-", gcp, r"-512-color(-rgb)?$"))
+    files = sorted(p for a in sys.argv[1:] for p in Path(a).rglob("*.svg") if "__MACOSX" not in p.parts)
+    write("azure", official("azure", "az-", files, r"^\d+-icon-service-"))
+    write("gcp", official("gcp", "gcp-", files, r"-512-color(-rgb)?$"))
     write("databricks", drawn())
 
 
