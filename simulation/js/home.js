@@ -60,16 +60,17 @@ App.certBadge = function (c) {
   return App.h('span', { class: `cert-badge ${c.type} lv-${c.level.toLowerCase()}` }, label);
 };
 
-/** Answers and finished projects in a credential's saved progress. */
+/** Answers, finished projects and solved labs in a credential's saved progress. */
 App.certProgress = function (id) {
   const d = JSON.parse(localStorage.getItem(`examSim.${id}`) || '{}');
-  return { answers: (d.answers || []).length, projects: Object.values(d.projects || {}).filter(p => p.done).length };
+  const done = o => Object.values(o || {}).filter(x => x.done).length;
+  return { answers: (d.answers || []).length, projects: done(d.projects), labs: done(d.labs) };
 };
 
 /** Short progress text of a ready credential, or null when nothing is saved. */
 App.certProgressText = function (id) {
-  const { answers, projects } = App.certProgress(id);
-  return answers || projects ? `${answers} answers, ${projects} projects done` : null;
+  const { answers, projects, labs } = App.certProgress(id);
+  return answers || projects || labs ? `${labs ? `${labs} labs solved, ` : ''}${answers} answers, ${projects} projects done` : null;
 };
 
 /** One picker card: selectable when the credential is ready, greyed out while it is planned. */

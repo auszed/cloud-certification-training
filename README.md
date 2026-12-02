@@ -17,11 +17,27 @@ An offline study and exam simulator for AWS certifications. It runs locally: a s
 | Generative AI Developer - Professional (AIP-C01) | 392 | 70 |
 | Security - Specialty (SCS-C03) | 281 | 50 |
 
+The AWS microcredentials are hands-on labs without multiple-choice questions, so here they have labs: broken systems to repair in the browser, with written steps for your own AWS account. Each also has 4 questions per objective.
+
+| Microcredential | Labs | Projects |
+|---|---|---|
+| Serverless | 7 | 7 |
+| Application Networking | 7 | 7 |
+| Incident Response | 6 | 6 |
+| Agentic AI | 6 | 6 |
+| Securing Agent Identities | 6 | 6 |
+| Databases for Agentic AI | 7 | 7 |
+| Data Streaming | 7 | 7 |
+| Data Lakehouse | 7 | 7 |
+| Data Visualization | 7 | 7 |
+| MLOps | 7 | 7 |
+
 Pages:
 - **Overview**: the exam in short, with a 2-minute video
 - **Today**: a daily plan built from your exam date
 - **Practice**: questions by domain and skill, with explanations
 - **Exam**: timed mock exams with review
+- **Labs** (microcredentials): repair tasks with checks, hints and a timed run
 - **Projects**: guided architecture scenarios in seven animated scenes, each ending with a short check
 - **Progress** and **Reference**
 
@@ -65,6 +81,7 @@ cargo test --release --manifest-path server/Cargo.toml
 
 ## Docs
 
-- `simulation/docs/certifications.md`: adding a certification
+- `simulation/docs/certifications.md`: adding a certification or microcredential
 - `simulation/docs/projects.md`: project format and rules
 - `simulation/docs/explainers.md`: explainer format
+- `simulation/tools/authoring/`: writing guides for projects (`GUIDE.md`) and labs (`LABS.md`), with their tools
