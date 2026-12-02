@@ -4,3 +4,5 @@ screenshots/
 simulation/server/target/
 simulation/data/progress.db
 simulation/video/stills/
+simulation/tools/authoring/docs/
+simulation/tools/authoring/work/

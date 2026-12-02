@@ -11,6 +11,7 @@ window.App = {
   explainerStubs: [],
   projects: [],
   projectStubs: [],
+  labs: [],
   widgets: {},
   views: {},
   byId: {},
@@ -28,6 +29,7 @@ function addExplainers(list) { App.explainers.push(...list); }
 function addExplainerStubs(list) { App.explainerStubs.push(...list); }
 function addProjects(list) { App.projects.push(...list); }
 function addProjectStubs(list) { App.projectStubs.push(...list); }
+function addLabs(list) { App.labs.push(...list); }
 function addCertifications(list) { App.certifications = list; }
 function addRoles(list) { App.roles = list; }
 

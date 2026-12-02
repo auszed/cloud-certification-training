@@ -78,7 +78,7 @@ App.planPace = function (plan) {
       h('span', { class: 'small status' }, App.icon(onTrack ? 'check' : 'cross'), onTrack ? 'On track' : 'Behind pace')),
     App.meter(total ? seen / total : 0, 'accent'),
     h('p', { class: 'small muted' }, `Seen ${seen} of ${total} bank questions. To see the rest before the exam, answer about ${need} new questions per day; your goal is ${plan.daily}.`),
-    h('p', { class: 'small muted' }, `Projects done: ${App.projects.filter(p => App.store.data.projects[p.id]?.done).length} of ${App.projects.length}. ${App.passLine()}`));
+    h('p', { class: 'small muted' }, `Projects done: ${App.projects.filter(p => App.store.data.projects[p.id]?.done).length} of ${App.projects.length}. ${App.isMicro() ? App.labsLine() : App.passLine()}`));
 };
 
 /** One sentence on the estimated pass probability. */
@@ -108,12 +108,8 @@ App.planItems = function (daily) {
   const h = App.h, data = App.store.data;
   const missed = Object.entries(data.missed).sort((a, b) => a[1] - b[1]).map(([id]) => App.byId[id]).filter(Boolean);
   const weak = App.weakSkillQuestions(daily);
-  const every = data.plan.examDate && App.daysUntil(data.plan.examDate) <= 21 ? 3 : 7;
-  const lastMock = Math.max(0, ...data.sessions.map(s => s.date)) || data.answers[0]?.t || Date.now();
-  const sinceMock = Math.floor((Date.now() - lastMock) / 86400000);
-  const mockDue = sinceMock >= every;
-  const std = App.examPresets().standard;
   return [
+    ...(App.isMicro() ? App.labItems() : []),
     ...App.todayProjects().map(p => ({ key: `project-${p.id}`, done: !!data.projects[p.id]?.done,
       title: `Project ${p.tag}: ${p.title}`,
       detail: `${p.minutes} min, skills ${p.skills.join(', ')}. ${App.projectStatus(p)}. ${App.projectScore(p)}`,
@@ -124,10 +120,20 @@ App.planItems = function (daily) {
     { key: 'new', title: `New questions from your weakest skills (${daily})`,
       detail: weak.skills.length ? `Skills ${weak.skills.slice(0, 6).join(', ')}${weak.skills.length > 6 ? ' and more' : ''}` : 'No questions available.',
       action: weak.questions.length > 0 && h('button', { class: 'btn small', onclick: () => App.startPractice(weak.questions, 'practice', daily) }, 'Start') },
-    { key: 'mock', title: mockDue ? 'Full mock exam (due today)' : `Full mock exam (next in ${every - sinceMock} day${every - sinceMock === 1 ? '' : 's'})`,
-      detail: mockDue ? `Take a Standard exam (${std.count} questions, ${std.minutes} minutes) under exam conditions.` : `One mock every ${every} days. Projects and questions come first today.`,
-      action: mockDue && h('a', { class: 'btn small', href: '#/exam' }, 'Go to exams') },
+    ...(App.isMicro() ? [] : [App.mockItem()]),
   ];
+};
+
+/** The mock exam entry: due every 7 days, or every 3 days in the last 3 weeks. */
+App.mockItem = function () {
+  const h = App.h, data = App.store.data, std = App.examPresets().standard;
+  const every = data.plan.examDate && App.daysUntil(data.plan.examDate) <= 21 ? 3 : 7;
+  const lastMock = Math.max(0, ...data.sessions.map(s => s.date)) || data.answers[0]?.t || Date.now();
+  const sinceMock = Math.floor((Date.now() - lastMock) / 86400000);
+  const mockDue = sinceMock >= every;
+  return { key: 'mock', title: mockDue ? 'Full mock exam (due today)' : `Full mock exam (next in ${every - sinceMock} day${every - sinceMock === 1 ? '' : 's'})`,
+    detail: mockDue ? `Take a Standard exam (${std.count} questions, ${std.minutes} minutes) under exam conditions.` : `One mock every ${every} days. Projects and questions come first today.`,
+    action: mockDue && h('a', { class: 'btn small', href: '#/exam' }, 'Go to exams') };
 };
 
 /** Questions from the weakest skills (smoothed accuracy; untried skills count as 50%) until `count` are unseen. */

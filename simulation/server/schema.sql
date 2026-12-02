@@ -13,7 +13,7 @@ CREATE TABLE questions(
   json TEXT NOT NULL
 );
 CREATE INDEX questions_cert_skill ON questions(cert, skill);
--- kind: visual, library, lesson, explainer, explainer_stub, project, project_stub. cert '' means shared by all credentials.
+-- kind: visual, library, lesson, explainer, explainer_stub, project, project_stub, lab. cert '' means shared by all credentials.
 CREATE TABLE items(
   cert TEXT NOT NULL,
   kind TEXT NOT NULL,

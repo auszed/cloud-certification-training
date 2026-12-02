@@ -1,5 +1,6 @@
 /* Dashboard: pass probability, level, domain meters, score trend, sessions, weak areas, tips. */
 App.views.dashboard = function (el) {
+  if (App.isMicro()) return App.labProgress(el);
   const h = App.h, st = App.stats, data = App.store.data;
   const all = st.answers(), exam = st.answers('exam');
   const correct = all.filter(a => a.ok).length;

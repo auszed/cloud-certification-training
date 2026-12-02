@@ -108,6 +108,7 @@ mod tests {
             assert_eq!(status, StatusCode::OK);
             assert_eq!(c["questions"].as_array().unwrap().len(), n, "{cert}");
             assert!(c["guide"].is_object(), "{cert} guide");
+            assert!(c["labs"].as_array().unwrap().is_empty(), "{cert} labs");
         }
     }
 

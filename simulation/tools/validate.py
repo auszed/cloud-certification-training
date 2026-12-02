@@ -14,10 +14,11 @@ ROOT = Path(__file__).resolve().parent.parent / "data"
 DB = ROOT / "content.db"
 # items.kind in content.db -> the content function the front end calls with that list
 KINDS = {"visual": "addVisuals", "library": "addLibrary", "lesson": "addLessons", "explainer": "addExplainers",
-         "explainer_stub": "addExplainerStubs", "project": "addProjects", "project_stub": "addProjectStubs"}
+         "explainer_stub": "addExplainerStubs", "project": "addProjects", "project_stub": "addProjectStubs", "lab": "addLabs"}
 # Question bank target per domain, by certification; certifications without targets only get the per-skill check.
 TARGETS = {"mla-c02": {1: 120, 2: 104, 3: 104, 4: 104}}
 GUIDE_FIELDS = ["exam", "code", "domains", "formats", "scale", "outOfScope"]
+MICRO_FIELDS = ["exam", "code", "domains", "lab", "outOfScope"]  # hands-on microcredentials have a lab instead of an exam
 MIN_PER_SKILL = 4
 REMOVED_KEYWORDS = ["SageMaker Neo", "bring your own container", "BYOC"]
 EXERCISE_TYPES = {"sort", "blanks", "trace", "build", "flaw", "order", "complete", "pick"}
@@ -369,6 +370,50 @@ def check_project(p, ctx, explainers):
             err(where, f"ref is not an AWS docs link: {u}")
 
 
+def check_lab(lab, ctx):
+    """A lab: every wrong setting belongs to a task, every task starts broken, and the solution is among the options."""
+    where = f"lab {lab.get('id')}"
+    for field in ["skill", "title", "minutes", "story", "evidence", "resources", "tasks", "real", "refs"]:
+        if not lab.get(field):
+            err(where, f"missing {field}")
+    if lab.get("skill") not in ctx["skills"]:
+        err(where, f"unknown skill {lab.get('skill')}")
+    settings = {}
+    for r in lab.get("resources", []):
+        if r.get("icon") and r["icon"] not in ctx["icons"]:
+            err(f"{where} {r['id']}", f"unknown icon {r['icon']}")
+        for s in r["settings"]:
+            key = f"{r['id']}.{s['id']}"
+            if key in settings:
+                err(where, f"setting {key} used twice")
+            settings[key] = s
+            n = len(s["options"])
+            if n < 2 or len(set(s["options"])) != n or any(not 0 <= i < n for i in s["value"] + s["want"]):
+                err(f"{where} {key}", "needs 2+ different options and valid value and want")
+            if not s.get("multi") and (len(s["value"]) != 1 or len(s["want"]) != 1):
+                err(f"{where} {key}", "needs exactly one current and one right option")
+    wrong = {k for k, s in settings.items() if sorted(s["value"]) != sorted(s["want"])}
+    fixed = set()
+    for i, t in enumerate(lab.get("tasks", []), 1):
+        for field in ["text", "fix", "ok", "bad", "hint", "why"]:
+            if not t.get(field):
+                err(f"{where} task {i}", f"missing {field}")
+        for key in t.get("fix", []):
+            if key not in settings:
+                err(f"{where} task {i}", f"unknown setting {key}")
+        if not wrong & set(t.get("fix", [])):
+            err(f"{where} task {i}", "passes before anything is changed")
+        fixed |= set(t.get("fix", []))
+    for key in wrong - fixed:
+        err(f"{where} {key}", "is wrong but belongs to no task")
+    for field in ["cost", "steps", "verify", "cleanup"]:
+        if not lab.get("real", {}).get(field):
+            err(where, f"real is missing {field}")
+    for u in lab.get("refs", []):
+        if not u.startswith("https://docs.aws.amazon.com/"):
+            err(where, f"ref is not an AWS docs link: {u}")
+
+
 def report(questions, ctx, strict, targets):
     by_domain = Counter(ctx["skills"][q["skill"]]["domain"] for q in questions)
     by_skill = Counter(q["skill"] for q in questions)
@@ -463,7 +508,7 @@ def main():
 def validate_cert(cid, data, strict):
     """All content checks for one certification's content."""
     guide = data["setGuide"][0][1]
-    for field in GUIDE_FIELDS:
+    for field in MICRO_FIELDS if "lab" in guide else GUIDE_FIELDS:
         if field not in guide:
             err("guide", f"missing {field}")
     skills = {s["id"]: {**s, "domain": d["id"]} for d in guide["domains"] for t in d["tasks"] for s in t["skills"]}
@@ -539,6 +584,12 @@ def validate_cert(cid, data, strict):
         for v, c in Counter(p[key] for p in projects + project_stubs).items():
             if c > 1:
                 err(v, f"project {key} used {c} times (a built project must replace its stub)")
+    labs = [x for _, xs in data["addLabs"] for x in xs]
+    for lab in labs:
+        check_lab(lab, ctx)
+    if "lab" in guide:
+        for sk in set(skills) - {x["skill"] for x in labs}:
+            warn(f"skill {sk}", "has no lab")
     built = {sk for p in projects for sk in p.get("skills", [])}
     planned = built | {sk for s in project_stubs for sk in s.get("skills", [])}
     missing = sorted(set(skills) - planned, key=lambda s: [int(x) for x in s.split(".")])
@@ -547,7 +598,8 @@ def validate_cert(cid, data, strict):
     print(f"Visuals: {len(visuals)}  Library: {len(library)}  Lessons: {len(lesson_ids)} "
           f"(exercises {sum(len(l['exercises']) for _, ls in data['addLessons'] for l in ls)})  "
           f"Explainers: {len(explainer_ids) - len(stubs)} + {len(stubs)} planned (steps {sum(len(s['steps']) for _, es in data['addExplainers'] for e in es for s in e['sections'])})  "
-          f"Projects: {len(projects)} + {len(project_stubs)} planned")
+          f"Projects: {len(projects)} + {len(project_stubs)} planned"
+          + (f"  Labs: {len(labs)} (tasks {sum(len(x['tasks']) for x in labs)})" if labs else ""))
     print(f"Project skills: built {len(built)}/{len(skills)}, with planned {len(planned)}/{len(skills)}"
           + (f", not covered: {' '.join(missing)}" if missing else ""))
 

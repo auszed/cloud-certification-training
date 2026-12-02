@@ -38,7 +38,15 @@ The simulator code is the same for every exam. A certification is data in `data/
 
 - Explainer widgets (`js/widgets/`) are loaded for every certification from `index.html`.
 - Question types are single and multi-response. Ordering, matching or case-study types are added only when an exam guide uses them.
-- Microcredentials are hands-on lab exams; their offline form (build projects and task checks) is decided when the first one is built.
+## Microcredentials
+
+A microcredential is a hands-on lab without multiple-choice questions, so it has labs instead of mock exams (`js/labs.js`, `js/labinfo.js`):
+
+- Its guide has `lab` (`minutes`, `rules`, `services`, `read`) instead of `formats` and `scale`. Each official objective is one skill of a single domain.
+- Each skill has one lab (`addLabs`), one project and 4 questions. A lab is a broken system: `resources` with `settings` (`options`, current `value`, right `want`) and `tasks` that check some of them (`fix`). It passes when every task passes and no right setting was changed.
+- `real` holds the steps, checks, cost and cleanup for doing the same in an AWS account. There are no templates, and nothing was deployed to test these steps.
+- Guides, outlines and picker rows come from `tools/authoring/micro.py`. Labs and questions are written as `.lab` files (`tools/authoring/LABS.md`), projects as `.pj` files (`tools/authoring/GUIDE.md`).
+
 ## Checks
 
 ```

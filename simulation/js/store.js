@@ -18,6 +18,9 @@ App.store = {
       lessons: {},
       explainers: {},
       projects: {},
+      labs: {},
+      labRun: null,
+      labRuns: [],
       prep: {},
       plan: { examDate: null, daily: 30, done: {} },
     };

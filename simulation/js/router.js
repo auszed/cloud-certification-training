@@ -6,8 +6,8 @@ const NAV_PARENT = { plan: 'home', missed: 'practice', results: 'dashboard', les
 /** Pages that belong to no certification. */
 App.OPEN_VIEWS = ['picker', 'roles'];
 
-/** URL slug of a credential: its exam code in lower case, or its id while it has no code. */
-App.slug = c => (c.code || c.id).toLowerCase();
+/** URL slug of a credential: its exam code or short name in lower case, or its id while it has no code. */
+App.slug = c => (c.code || c.id).toLowerCase().replaceAll(' ', '-');
 
 /** The ready credential behind a URL slug. */
 App.certBySlug = slug => App.certifications.find(c => c.status === 'ready' && App.slug(c) === slug);
@@ -45,6 +45,7 @@ App.route = function () {
   const cert = App.cert();
   const view = App.views[name] && (cert || App.OPEN_VIEWS.includes(name)) ? name : 'picker';
   document.body.classList.toggle('no-cert', !cert || view === 'picker');
+  document.body.classList.toggle('micro', App.isMicro());
   App.setBrand('Certification Simulation');
   document.title = cert && view !== 'picker' ? `${cert.code} - Certification Simulation` : 'Certification Simulation';
   if (App.cleanup) App.cleanup();

@@ -1,0 +1,43 @@
+area Choosing a transformation service
+sub A hospital group runs every data job on one EMR cluster: renaming small lab files, cleaning billing records, joining 20 TB of imaging metadata and building warehouse reports. Small files wait behind huge joins, and one engineer spends the week patching the cluster. The team sorts each job by its data and picks a service for it.
+chips From functions to clusters | Per event, worker or warehouse | Run time of each service | Job code, sizing, schedules
+zone three d2 1.0,-6.0 13.4,-2.4 | LARGER AND DISTRIBUTED JOBS
+n labs cylinder d3 a1 s3-bucket | Lab results | small JSON files | Semi-structured data such as JSON carries its own structure in keys but doesn't follow a fixed table schema. | Thousands of small files a day, each from a different analyzer with slightly different fields.
+n fn cube accent a2 lambda | File cleaner | Lambda, S3 event | Lambda suits small, event-driven transforms that finish within its timeout. Each invocation runs on its own, so it can't shuffle data between workers. | Each upload starts one function that renames fields, checks units and writes the result in seconds.
+n lake cylinder d4 a3 s3 | Clinical lake | S3, Parquet | Compressed columnar files in S3 hold large volumes cheaply, and every engine here can read them. | The shared place where each service leaves its output.
+n wh cylinder accent a4 redshift | SQL transforms | Redshift | Redshift can transform data that is already in the warehouse with SQL, for example as scheduled queries, so nothing has to move out and back. | Daily occupancy tables are built by a scheduled query next to the data they read.
+n reports users d1 a5 | Hospital managers | dashboards | Managers open the occupancy and billing dashboards each morning.
+n etl slab d2 b2 glue | Billing ETL | Glue Spark | Glue runs serverless Spark with job bookmarks, connections and the Data Catalog, and the team manages no servers. | Joins billing tables with the catalog every night. Bookmarks skip files it has already read.
+n emrs stack d2 b3 emr | Imaging join | EMR Serverless | EMR Serverless runs Spark and Hive without clusters to configure. It works out the resources each job needs and releases them at the end. | The 20 TB monthly join runs here, with the team's existing Spark code and libraries.
+n scans cylinder d2 b4 s3 | Scans and notes | images, documents | Images, audio and free text are unstructured: they have no fields to query until a service extracts some. | The join uses the metadata written by the scanners, not the images themselves.
+f f-lab ingest labs fn lake wh reports
+f f-etl ingest etl lake
+f f-img ingest scans emrs lake
+s One cluster for everything | labs lake wh reports | labs lake |
+t Every job joined the same queue on one EMR cluster. A two-second rename waited behind a three-hour join, so doctors saw lab results late. Warehouse tables were exported to S3, transformed on the cluster and loaded back. The cluster needed patches, resizing and an engineer who could not go on holiday.
+co lake | Problems | Small jobs wait; Data leaves and returns; One size for all; Patching every week
+s Describe the data first | all | labs scans emrs etl |
+t Three Vs describe a workload. Volume is how much data there is, velocity is how fast it arrives and must be processed, and variety is how many structures it has: tables, semi-structured JSON, or unstructured images and text. Together with the length of the job, they point to a service.
+cards Volume: GB or TB?; Velocity: Batch or constant?; Variety: Tables, JSON, images.; Duration: Seconds or hours?
+s Give each job its service | all | fn etl emrs wh | all
+t Lab files start a Lambda function on upload. Billing records go through a nightly Glue job that uses bookmarks and the Data Catalog. The monthly imaging join keeps its Spark code and moves to EMR Serverless. Occupancy tables are built by SQL inside Redshift. All of them share the lake in S3.
+notes fn: Short, per file.; etl: Serverless Spark.; emrs: Existing Spark code, 20 TB.; wh: SQL where the data is.
+s The first of the month | all | fn emrs lake wh | all
+t At 01:00 the imaging join starts and EMR Serverless adds workers until the shuffle is done. Meanwhile 400 lab files arrive, and each is cleaned in its own function within seconds, because it no longer shares a queue. At 05:00 Redshift builds the occupancy tables, and managers find fresh dashboards at 07:00.
+co lake | After | Labs in seconds; Join runs alone; No cluster to patch; Fresh by 07:00
+s Limits that decide | all | fn etl emrs | f-lab f-etl f-img
+t A Lambda function has a maximum timeout and invocations don't exchange data, so long jobs and distributed shuffles belong on Spark. Glue adds bookmarks, crawlers and connections to serverless Spark. EMR gives more control over frameworks and versions, on clusters, on EKS or as EMR Serverless. Redshift works best on data it already holds.
+cards Lambda: Short, no shuffle.; Glue: Managed Spark ETL.; EMR: More frameworks.; Redshift: SQL in place.
+s Pick by the job, not by habit | all | fn etl emrs wh | all
+t Small and started by an event: Lambda. Regular ETL with catalogs and connections: Glue. Very large jobs, existing Spark or Hive code, or special frameworks: EMR. Data already in the warehouse and logic that fits SQL: Redshift. If records arrive all day and answers are needed in seconds, add a streaming service first.
+cards Per-file event: Lambda.; Nightly ETL: Glue.; Huge or custom Spark: EMR.; In the warehouse: Redshift SQL.
+s Four services, one lake | all | | all
+t The hospital group describes each job by volume, velocity, variety and duration. Lambda cleans lab files as they land, Glue prepares billing data, EMR Serverless runs the 20 TB join and Redshift builds report tables with SQL. Small work no longer waits for big work, and there is no cluster to patch.
+k Small file, on upload | Lambda
+k Serverless Spark ETL | Glue
+k Spark without a cluster | EMR Serverless
+k Data already in Redshift | SQL, scheduled query
+k Many data structures | variety
+k Data arrives fast | velocity, streaming
+k JSON with mixed fields | semi-structured
+r lambda/latest/dg/gettingstarted-limits.html emr/latest/EMR-Serverless-UserGuide/emr-serverless.html emr/latest/ManagementGuide/emr-what-is-emr.html redshift/latest/mgmt/data-api.html glue/latest/dg/aws-glue-programming-etl-format-parquet-home.html athena/latest/ug/columnar-storage.html

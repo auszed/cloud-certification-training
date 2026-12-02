@@ -27,6 +27,7 @@
       addExplainerStubs(c.explainerStubs);
       addProjects(c.projects);
       addProjectStubs(c.projectStubs);
+      addLabs(c.labs || []); // a server started before labs existed doesn't send the key
     }
   } catch (e) {
     App.loadErrors.push(e.message);

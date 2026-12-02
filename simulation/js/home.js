@@ -6,7 +6,7 @@ App.views.home = function (el) {
     h('span', { class: 'tab' }, 'Player 1'),
     App.certBar(),
     h('h1', { style: 'margin:0' }, 'Today'),
-    h('p', { class: 'muted', style: 'margin:0' }, 'Your study list for today: projects to learn, questions to practise, and a mock exam when one is due. Everything runs in this browser without internet.')),
+    h('p', { class: 'muted', style: 'margin:0' }, `Your study list for today: projects to learn, questions to practise, and ${App.isMicro() ? 'labs to solve' : 'a mock exam when one is due'}. Everything runs in this browser without internet.`)),
     App.planSettings(data.plan),
     App.planPace(data.plan));
 
@@ -27,7 +27,7 @@ App.views.home = function (el) {
   App.append(el, h('h2', null, `Today's list (${new Date().toLocaleDateString()})`), App.todayList(),
     h('h2', null, 'Last 7 days'), App.planHistory());
 
-  App.append(el, h('h2', null, 'Key dates'), App.datesTable());
+  if (App.guide.dates.length) App.append(el, h('h2', null, 'Key dates'), App.datesTable());
 
   const file = h('input', { type: 'file', accept: 'application/json', style: 'display:none', onchange: async e => {
     await App.store.importFile(e.target.files[0]);
@@ -56,7 +56,7 @@ App.CERT_LEVELS = ['Business', 'Foundational', 'Associate', 'Professional', 'Spe
 
 /** Own-drawn badge: a hexagon for certifications, a circle for microcredentials, coloured by level. */
 App.certBadge = function (c) {
-  const label = c.name.replace('AWS Certified ', '').split(' - ')[0];
+  const label = c.name.replace(/^AWS (Certified )?| Demonstrated$/g, '').split(' - ')[0];
   return App.h('span', { class: `cert-badge ${c.type} lv-${c.level.toLowerCase()}` }, label);
 };
 
@@ -111,7 +111,7 @@ App.certBar = function () {
   const h = App.h, cert = App.cert();
   return h('div', { class: 'cert-menu row' },
     h('span', { class: 'kicker' }, 'Certification'),
-    h('strong', null, `${cert.code}: ${cert.name}`),
+    h('strong', null, App.isMicro() ? cert.name : `${cert.code}: ${cert.name}`),
     h('button', { class: 'btn small ghost', onclick: () => App.chooseCert(null) }, 'Change certification'));
 };
 

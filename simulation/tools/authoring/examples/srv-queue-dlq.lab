@@ -1,0 +1,183 @@
+# One objective: the lab, its diagram and 4 questions. Format: LABS.md
+skill 1.1.3
+title Cold-room alarms that never arrive
+min 20
+story A bakery wholesaler keeps frozen dough in 40 cold rooms. Every sensor publishes to the event bus `cold-chain`. Events of the type `TemperatureException` should go through the queue `alarm-queue` to the function `alarm-handler`, which opens a repair ticket. Since the move to EventBridge no ticket has been opened. When the team puts test messages into the queue by hand, one damaged message makes the whole batch repeat for hours. Make the events arrive, and make bad messages step aside.
+
+ev Event on the bus (CloudWatch Logs archive rule)
+| {
+|   "source": "coldchain.sensors",
+|   "detail-type": "TemperatureException",
+|   "detail": { "room": "R-17", "celsius": -9.5, "limit": -18 }
+| }
+ev EventBridge metrics of the rule, last 3 hours
+| MatchedEvents        0
+| Invocations          0
+| FailedInvocations    0
+|
+| After a colleague tried a looser pattern for 5 minutes:
+| MatchedEvents       12
+| Invocations         12
+| FailedInvocations   12
+ev Log of alarm-handler during the hand-made test (batch of 10)
+| 09:00:04  m-01 ticket opened
+| 09:00:11  m-02 ticket opened
+| 09:00:12  m-03 ERROR KeyError: 'room'
+| 09:00:12  Returning {"batchItemFailures": [{"itemIdentifier": "m-03"}]}
+| 09:00:34  m-01 ticket opened    <- second ticket for the same alarm
+| 09:00:41  m-02 ticket opened    <- second ticket for the same alarm
+| 09:00:42  m-03 ERROR KeyError: 'room'
+| ... repeats until the messages are 4 days old
+
+res rule eventbridge-rule | temperature-exceptions | EventBridge rule on the bus cold-chain
+set pattern | Event pattern
+o*
+| { "source": ["coldchain.sensor"],
+|   "detail-type": ["TemperatureException"] }
+o!
+| { "source": ["coldchain.sensors"],
+|   "detail-type": ["TemperatureException"] }
+o
+| { "source": ["coldchain.sensors"],
+|   "detail-type": ["temperatureexception"] }
+set target | Target (no execution role is configured)
+o*! SQS queue alarm-queue
+o SQS queue alarm-dlq
+o Lambda function alarm-handler
+
+res queue sqs | alarm-queue | SQS standard queue
+set policy | Access policy: who may send messages
+o*
+| "Principal": { "Service": "sns.amazonaws.com" },
+| "Action": "sqs:SendMessage",
+| "Condition": { "ArnEquals": { "aws:SourceArn": "arn:aws:sns:eu-west-1:111122223333:cold-chain" } }
+o
+| "Principal": "*",
+| "Action": "sqs:*"
+o!
+| "Principal": { "Service": "events.amazonaws.com" },
+| "Action": "sqs:SendMessage",
+| "Condition": { "ArnEquals": { "aws:SourceArn": "arn:aws:events:eu-west-1:111122223333:rule/cold-chain/temperature-exceptions" } }
+set visibility | Visibility timeout (alarm-handler has a timeout of 30 seconds)
+o* 30 seconds
+o 60 seconds
+o! 180 seconds
+set redrive | Dead-letter queue
+o* None
+o! alarm-dlq
+o alarm-queue
+set receives | Maximum receives before a message moves to the dead-letter queue
+o* 1
+o! 5
+o 1000
+
+res dlq sqs | alarm-dlq | SQS standard queue
+set retention | Message retention period (alarm-queue keeps messages for 4 days)
+o* 4 days
+o 1 day
+o! 14 days
+
+res fn lambda | alarm-handler | Lambda function
+set batch | Event source mapping: batch size
+o 1
+o*! 10
+set partial | Event source mapping: report batch item failures
+o* Off
+o! On
+
+res alarm cloudwatch-alarm | alarm-dlq-not-empty | CloudWatch alarm, sends to the on-call team
+set metric | Metric of alarm-dlq
+o* NumberOfMessagesSent
+o! ApproximateNumberOfMessagesVisible
+o NumberOfMessagesDeleted
+set threshold | Alarm when the value is
+o*! 1 or more
+o 100 or more
+
+task Make the rule match the sensors' events.
+fix rule.pattern rule.target
+ok MatchedEvents rises to 12 in five minutes.
+bad MatchedEvents stays at 0. The sensors are sending, but the rule doesn't recognise their events.
+hint Compare the pattern with the event on the bus, letter by letter.
+why A value in an event pattern must match exactly, including upper and lower case. The sensors send `coldchain.sensors`, and the pattern had `coldchain.sensor`.
+task Let the rule deliver to the queue, and let nobody else send.
+fix queue.policy
+ok Invocations 12, FailedInvocations 0. The queue receives the events.
+bad FailedInvocations is as high as Invocations, or the queue accepts messages from anyone.
+hint Without an execution role on the target, the queue's own policy decides. Which service sends, and from which rule?
+why The target has no execution role, so EventBridge uses the queue's own policy and needs `sqs:SendMessage` there. The condition on `aws:SourceArn` limits it to this one rule. A policy for `*` would also work, but then anyone could send.
+task Stop good messages from being processed twice when one message in the batch fails.
+fix fn.partial queue.visibility
+ok m-03 comes back alone. m-01 and m-02 are deleted after their first run.
+bad Tickets are still opened twice: the whole batch returns to the queue, or it returns while the function is still working.
+hint The function already returns the failed message ID. Does Lambda read that answer? And how long is a batch hidden while it's being worked on?
+why With `ReportBatchItemFailures` on, Lambda returns only the failed messages to the queue. AWS recommends a visibility timeout of at least six times the function timeout: 6 x 30 = 180 seconds.
+task Move a message out of the way after five failed attempts and keep it long enough to study it.
+fix queue.redrive queue.receives dlq.retention
+ok After the fifth receive m-03 is in alarm-dlq, and it stays there for 14 days counted from its first day in alarm-queue.
+bad The damaged message is retried until it expires, moves away after a single hiccup, or expires in the dead-letter queue before anyone looks.
+hint A standard queue doesn't restart a message's age when it moves. What does that mean for two queues with the same retention?
+why AWS recommends at least 5 receives for a queue that Lambda reads. In standard queues the age counts from the first send, so the dead-letter queue needs a longer retention than the source queue.
+task Tell the on-call team as soon as one message is set aside.
+fix alarm.metric alarm.threshold
+ok The alarm goes to ALARM soon after m-03 reaches alarm-dlq.
+bad There is a message in alarm-dlq and the alarm is still OK.
+hint Messages that SQS moves by itself are not counted as sent.
+why `NumberOfMessagesSent` ignores messages that SQS moves to a dead-letter queue. `ApproximateNumberOfMessagesVisible` shows how many are waiting there.
+
+cost EventBridge, SQS and Lambda cost close to nothing for a few test messages. The CloudWatch alarm is billed while it exists, so delete it at the end.
+do In SQS, create the standard queue `alarm-dlq` with a retention period of 14 days.
+do Create the standard queue `alarm-queue` with a visibility timeout of 180 seconds. Turn on the dead-letter queue, choose `alarm-dlq` and set the maximum receives to 5.
+do In EventBridge, create the event bus `cold-chain` and a rule on it with the event pattern from this lab. Choose `alarm-queue` as the target.
+do Open the access policy of `alarm-queue` and read the statement that lets `events.amazonaws.com` send. If it's missing, add it with your rule's ARN in the condition.
+do In Lambda, create the Python function `alarm-handler` with a timeout of 30 seconds. Let it raise an error when `room` is missing, catch it per message and return the failed IDs in `batchItemFailures`.
+do Give the function's role `sqs:ReceiveMessage`, `sqs:DeleteMessage` and `sqs:GetQueueAttributes` on `alarm-queue`. Then add the queue as a trigger with batch size 10 and report batch item failures turned on.
+do In CloudWatch, create an alarm on `ApproximateNumberOfMessagesVisible` of `alarm-dlq` for 1 or more.
+see Send a good event with "Send events" on the bus `cold-chain`. The function's log shows one ticket.
+see Send an event without `room`. After five attempts the message is in `alarm-dlq` and the alarm is in the state ALARM.
+see Change the source in a test event to `coldchain.sensor`. Nothing arrives, because the pattern doesn't match.
+del Delete the rule, then the event bus `cold-chain`.
+del Delete the function, its log group and its role.
+del Delete both queues and the CloudWatch alarm.
+r eventbridge/latest/userguide/eb-event-patterns.html eventbridge/latest/userguide/eb-use-resource-based.html lambda/latest/dg/services-sqs-configure.html lambda/latest/dg/services-sqs-errorhandling.html AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-available-cloudwatch-metrics.html
+
+vt From an event to a queue that sets bad messages aside
+vc rule | EventBridge rule | Picks events by exact values and sends them to the queue | A wrong letter or wrong case means no match and no error
+vc queue | Source queue | Holds messages until the function has deleted them | Visibility timeout at least 6 times the function timeout
+vc map | Lambda event source mapping | Reads batches and deletes what succeeded | Without batch item failures, one error returns the whole batch
+vc dlq | Dead-letter queue | Keeps messages that failed too often | Same account and Region, longer retention than the source queue
+vn The rule needs permission from the queue's own policy, or an execution role on the target. The alarm watches how many messages are visible in the dead-letter queue.
+
+q An EventBridge rule shows as many FailedInvocations as Invocations. Its target is an SQS queue with an empty access policy, and the target has no execution role. What fixes it?
+a - | Attach an IAM user policy with sqs:SendMessage to the event bus. | event buses don't use IAM user policies to reach a queue.
+a! queue | Let events.amazonaws.com send messages in the queue policy. | without an execution role, the queue's resource-based policy must allow the rule.
+a dlq | Add a dead-letter queue with a longer retention period to the queue. | that handles messages that can't be processed, and none has arrived.
+a rule | Remove the detail type from the event pattern of the rule. | the pattern already matches, because the rule is being invoked.
+h The events match, but they are refused at the door.
+e When a target has no execution role, EventBridge uses the resource-based policy of the queue. Allow sqs:SendMessage for events.amazonaws.com and limit it to the rule with aws:SourceArn.
+qr eventbridge/latest/userguide/eb-use-resource-based.html
+q A Lambda function reads an SQS queue in batches of 10. When one message fails, the other nine are processed again. The function already returns the failed message IDs in `batchItemFailures`. What is missing?
+a queue | A longer retention period on the queue | retention decides when unread messages expire, not what returns after an error.
+a - | A larger memory size and a longer timeout for the function | memory doesn't change which messages go back.
+a! map | `ReportBatchItemFailures` in the event source mapping | Lambda reads the list of failed messages only when this response type is turned on.
+a dlq | A maximum receive count of 1 in the redrive policy | then good messages in a failed batch would also move to the dead-letter queue.
+h The function answers, but nobody listens.
+e A partial batch response needs both parts: the function returns the failed IDs, and the event source mapping has ReportBatchItemFailures in its function response types.
+qr lambda/latest/dg/services-sqs-errorhandling.html
+q A function with a timeout of 60 seconds reads a standard queue through an event source mapping without a batch window. Which TWO settings follow the AWS recommendations for the queue? (Select TWO.)
+a! queue | A visibility timeout of 360 seconds | that is six times the function timeout.
+a queue | A visibility timeout of 60 seconds | there would be no room for retries when the function is throttled.
+a! dlq | A maximum receive count of 5 | at least 5 gives Lambda a few chances before a message is set aside.
+a dlq | A maximum receive count of 1 | a single throttled attempt could send a good message to the dead-letter queue.
+a - | A delivery delay of 360 seconds | a delay only makes every message wait before its first attempt.
+h One number depends on the function timeout, the other one doesn't.
+e AWS recommends a visibility timeout of at least six times the function timeout, and a maxReceiveCount of at least 5 for queues that Lambda reads.
+qr lambda/latest/dg/services-sqs-configure.html
+q Messages moved to a dead-letter queue disappear after about a day, although its retention period is 4 days. The standard source queue also keeps messages for 4 days. Why?
+a map | Lambda deletes them from the dead-letter queue. | the function reads only the source queue.
+a! dlq | Their age counts from the first send. | in standard queues the original send time stays with the message.
+a queue | The visibility timeout of the source queue is too short. | that only affects how soon a message can be received again.
+a rule | EventBridge removes events after 24 hours. | the events already left EventBridge when they reached the queue.
+h How old were the messages when they moved?
+e For standard queues, expiration is based on the original enqueue time, also after the move. Give the dead-letter queue a longer retention period than the source queue.
+qr AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html

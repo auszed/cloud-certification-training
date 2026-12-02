@@ -1,5 +1,6 @@
 /* Exam info: every official fact about the selected exam, browsable offline. */
 App.views.info = function (el) {
+  if (App.isMicro()) return App.labInfo(el);
   const h = App.h, g = App.guide;
   const list = items => h('ul', { class: 'clean' }, items.map(i => h('li', null, i)));
   const section = (title, ...body) => h('details', { class: 'card', open: true }, h('summary', null, title), ...body);

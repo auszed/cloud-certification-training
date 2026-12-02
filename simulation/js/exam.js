@@ -1,5 +1,6 @@
 /* Exam simulation: presets, timer, flags, navigator, Help, pause/resume, submit. */
 App.views.exam = function (el, params) {
+  if (App.isMicro()) return App.go('#/labs');
   if (params[0] === 'run') return App.examRun(el);
   App.examSetup(el);
 };

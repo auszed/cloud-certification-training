@@ -1,0 +1,44 @@
+area Cost-aware data processing
+sub A mobile game studio spends more on Spark than on its game servers. An EMR cluster of On-Demand nodes stays up all week for a six-hour nightly job, every Glue job has 40 fixed workers, and analysts scan terabytes of CSV for one column. The team cuts the bill without moving the morning deadline.
+chips Managed Spark | Auto scaling, managed scaling | Node time, DPU-hours, data scanned | Urgency, node roles, file format
+zone cheap d2 1.0,-6.0 13.4,-2.4 | CAPACITY THAT FLEXES
+n raw cylinder d3 a1 s3 | Player events | S3, raw CSV | Every tap and match result from 12 million players, written as CSV by the old pipeline. | About 3 TB a day. The nightly job turns it into player profiles and match statistics.
+n emr cube accent a2 emr | Nightly Spark job | EMR, On-Demand core | On EMR, the primary node runs the cluster and core nodes hold HDFS data, so both usually stay On-Demand. Losing a core node can lose data, and losing the primary node ends the cluster. | Now a transient cluster with a small On-Demand core that starts for the job and ends with it.
+n lake cylinder d4 a3 s3 | Player profiles | S3, partitioned Parquet | Columnar, compressed files let a query read only the columns it needs. Partitions let it skip whole dates. | Partitioned by date and game, so a query about last week's matches skips years of history.
+n athena slab d1 a4 athena | Analyst queries | Athena | Athena charges by the data each query scans, so file format and partition filters decide the bill. | The same retention query now reads two columns of seven days instead of every CSV file.
+n costs slab d1 a5 cost-explorer | Cost Explorer | grouped by tag | Cost Explorer shows spending by service, tag and time. | Each job carries a team tag, so the studio can see which pipeline a saving came from.
+n spot stack d2 b2 ec2 | Task nodes | Spot Instances | Task nodes only run compute and hold no HDFS data, so a Spot interruption costs some repeated work but no data. | Most of the nightly compute power. EMR managed scaling adds task nodes for the heavy join and removes them afterwards.
+n flex slab d2 b3 glue | Test and backfill jobs | Glue Flex | The flexible execution class suits non-urgent work such as tests and one-time loads. It needs Glue 3.0 or later and G.1X or G.2X workers, and bills each worker only for the time it ran. | Backfills run on Flex because nobody waits for them.
+n scale slab d2 b4 glue | Daily Glue jobs | auto scaling | Glue auto scaling adds and removes workers during a run. Glue 6.0 and later offer a managed scaling profile; earlier versions from 3.0 use the legacy setting. | Small days use a handful of workers, and a launch weekend grows to the maximum the team set.
+f f-main ingest raw emr lake athena
+f f-spot private spot emr
+f f-flex ingest flex lake
+f f-scale ingest scale lake
+f f-cost logs athena costs
+s Paying for idle | raw emr lake athena | emr athena |
+t The EMR cluster ran all week for a job that needs six hours a night. Glue jobs kept 40 workers even on quiet Tuesdays, when most of them waited. Analysts queried raw CSV, so a question about one column of one week scanned the whole history. Nobody could say which team caused which part of the bill.
+co emr | Problems | Cluster idle 18 h a day; 40 fixed workers; Full CSV scans; No cost per team
+s Match capacity to the work | all | spot flex scale lake |
+t Four levers lower the cost of processing. Release capacity when a job ends. Let workers grow and shrink during a run. Use cheaper capacity where an interruption or a late start does no harm. Read less data, with columnar files and partitions. None of them needs a rewrite of the Spark code.
+cards Release: Transient clusters.; Scale: Workers follow load.; Cheaper capacity: Spot, Flex.; Scan less: Parquet, partitions.
+s Change one lever at a time | all | emr spot flex scale lake costs | all
+t The nightly job moves to a transient EMR cluster with On-Demand primary and core nodes and Spot task nodes under managed scaling. Daily Glue jobs turn on auto scaling with a maximum. Backfills use the Flex execution class. The output becomes partitioned Parquet, and every job is tagged so Cost Explorer can split the bill.
+notes emr: Primary and core stay On-Demand.; spot: Safe to lose.; flex: Can start late.; scale: Follows the data volume.; lake: Less to scan.; costs: Split by team tag.
+s A Spot interruption at 02:10 | all | spot emr lake | f-main f-spot
+t During the heavy join, EC2 takes back nine task nodes. Spark runs their unfinished tasks again on other nodes, and managed scaling replaces part of the lost capacity. The HDFS blocks on the core nodes are untouched. The job ends 12 minutes later than usual, well before the 06:00 deadline, and the cluster shuts down.
+co spot | What happened | 9 nodes reclaimed; Tasks run again; No data lost; Deadline met
+s Settings to remember | all | scale flex spot | f-scale f-flex f-spot
+t Glue Flex needs version 3.0 or later and G.1X or G.2X workers; the larger and memory-optimized types don't support it. On Glue 6.0 and later, the managed scaling profile is the recommended way to scale Spark ETL jobs. On a running EMR cluster you can't switch primary or core nodes between On-Demand and Spot.
+cards Glue Flex: G.1X, G.2X.; Glue 6.0+: Scaling profile.; EMR core: Holds HDFS.; EMR task: Compute only.
+s Which lever first | all | emr flex athena | f-main f-flex
+t Ask what would happen if the capacity vanished or came late. Nothing much: use Spot task nodes or Glue Flex. A missed deadline: stay with standard capacity and scale it. If the cost comes from queries instead of jobs, change the file format and partitions first, because more capacity never lowers the data scanned.
+cards Urgent job: Standard, auto scaled.; Can wait: Glue Flex.; Can retry: Spot task nodes.; Query bill: Parquet, partitions.
+s Less waste, same deadline | all | | all
+t The studio runs its nightly job on a transient EMR cluster with On-Demand core nodes and Spot task nodes. Daily Glue jobs scale with the data, backfills run on Flex, and analysts query partitioned Parquet. Tags in Cost Explorer show each team what its pipelines cost.
+k Non-urgent Glue job | Flex, G.1X or G.2X
+k Data volume varies per run | Glue auto scaling
+k Safest nodes for Spot | EMR task nodes
+k Nodes that hold HDFS | core, On-Demand
+k Lower the Athena bill | Parquet + partitions
+k See cost per pipeline | tags, Cost Explorer
+r glue/latest/dg/add-job.html glue/latest/dg/auto-scaling.html emr/latest/ManagementGuide/emr-plan-instances-guidelines.html emr/latest/ManagementGuide/emr-managed-scaling.html athena/latest/ug/columnar-storage.html

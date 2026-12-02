@@ -1,0 +1,103 @@
+"""Compile compact project sources (.pj) into project dicts. See GUIDE.md for the format."""
+import json
+import re
+import sqlite3
+from pathlib import Path
+
+SITE = Path(__file__).resolve().parents[2]
+KINDS = ["scenario", "what", "how", "action", "features", "when", "recap"]
+COLS = [-1.6, 2.8, 7.2, 11.6, 15.6]
+ROWS = {"a": 0, "b": -4.2, "c": 4.0}
+CHIPS = ["Service model", "Scaling", "You pay for", "You manage"]
+LEVEL = {"ai-business-strategist": ("Business", 10), "data-engineer-associate": ("Associate", 12), "security-specialty": ("Specialty", 14)}
+
+
+def db():
+    return sqlite3.connect(f"file:{SITE}/data/content.db?mode=ro", uri=True)
+
+
+def stubs(cert):
+    """Planned outlines and built projects of one certification, by id."""
+    rows = db().execute("SELECT json FROM items WHERE cert=? AND kind IN ('project_stub','project')", (cert,))
+    return {d["id"]: d for d in (json.loads(j) for (j,) in rows)}
+
+
+def place(s):
+    return [COLS[int(s[1]) - 1], ROWS[s[0]]] if re.fullmatch(r"[abc][1-5]", s) else [float(v) for v in s.split(",")]
+
+
+def cells(s):
+    return [c.strip() for c in s.split("|")]
+
+
+def pairs(s):
+    return [[v.strip() for v in p.split(":", 1)] for p in s.split(";") if p.strip()]
+
+
+def parse(path, cert):
+    pid = Path(path).stem
+    stub = stubs(cert)[pid]
+    level, minutes = ("Hands-on", 12) if cert.startswith("mc-") else LEVEL.get(cert, ("Professional", 14))
+    p = {"id": pid, "tag": stub["tag"], "track": stub["track"], "domain": stub["domain"], "skills": stub["skills"],
+         "area": "", "title": stub["title"], "subtitle": "", "level": level, "minutes": minutes,
+         "chips": [], "zones": [], "nodes": [], "flows": [], "scenes": [], "cheat": [], "refs": []}
+    for no, line in enumerate(Path(path).read_text(encoding="utf-8").splitlines(), 1):
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        key, _, rest = line.partition(" ")
+        try:
+            apply(p, key, rest.strip())
+        except (ValueError, IndexError, KeyError) as e:
+            raise SystemExit(f"{path}:{no}: {e!r}: {line[:90]}")
+    ids = [f["id"] for f in p["flows"]]
+    for s in p["scenes"]:
+        s["flows"] = ids if s["flows"] == ["all"] else s["flows"]
+    return p
+
+
+def apply(p, key, rest):
+    if key in ("area", "title"):
+        p[key] = rest
+    elif key == "sub":
+        p["subtitle"] = rest
+    elif key == "chips":
+        p["chips"] = [{"label": a, "value": b} for a, b in zip(CHIPS, cells(rest), strict=True)]
+    elif key == "zone":
+        head, label = cells(rest)
+        zid, tone, a, b = head.split()
+        p["zones"].append({"id": zid, "label": label, "from": [float(v) for v in a.split(",")], "to": [float(v) for v in b.split(",")], "tone": tone, "labelAt": 0.5})
+    elif key == "n":
+        head, *text = cells(rest)
+        nid, shape, tone, at, *icon = head.split()
+        n = {"id": nid, "label": text[0], "sub": text[1], "shape": shape, "tone": tone, "at": place(at)}
+        if icon:
+            n["icon"] = icon[0]
+        n["info"] = text[2]
+        if len(text) > 3:
+            n["here"] = text[3]
+        p["nodes"].append(n)
+    elif key == "f":
+        fid, kind, *path = rest.split()
+        p["flows"].append({"id": fid, "kind": kind, "path": path})
+    elif key == "s":
+        title, show, focus, flows = cells(rest)
+        p["scenes"].append({"kind": KINDS[len(p["scenes"])], "title": title, "caption": "",
+                            "show": "all" if show == "all" else show.split(), "focus": focus.split(), "flows": flows.split()})
+    elif key == "t":
+        s = p["scenes"][-1]
+        s["caption"] = (s["caption"] + " " + rest).strip()
+    elif key == "co":
+        node, title, lines = cells(rest)
+        p["scenes"][-1]["callout"] = {"node": node, "side": "bottom", "title": title, "lines": [x.strip() for x in lines.split(";")]}
+    elif key == "cards":
+        p["scenes"][-1]["cards"] = [{"title": a, "text": b} for a, b in pairs(rest)]
+    elif key == "notes":
+        p["scenes"][-1]["notes"] = dict(pairs(rest))
+    elif key == "k":
+        a, b = cells(rest)
+        p["cheat"].append([a, b])
+    elif key == "r":
+        p["refs"] += [f"https://docs.aws.amazon.com/{u}" for u in rest.split()]
+    else:
+        raise ValueError(f"unknown key {key}")

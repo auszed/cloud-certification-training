@@ -1,5 +1,6 @@
 /* Overview: a short introduction to the loaded certification, with its explainer video. */
 App.views.overview = function (el) {
+  if (App.isMicro()) return App.labOverview(el);
   const h = App.h, g = App.guide, cert = App.cert();
   App.append(el,
     h('section', { class: 'dialog stack' },
