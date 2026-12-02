@@ -458,31 +458,46 @@ def near_duplicates(questions):
                     warn(a["id"], f"very similar to {b['id']}")
 
 
+def cloud_levels():
+    """Level names of every cloud in js/clouds.js, by cloud id."""
+    text = (ROOT.parent / "js" / "clouds.js").read_text(encoding="utf-8")
+    found = re.findall(r"id: '([a-z]+)'.*?levels: \[(.*?)\]", text, re.S)
+    return {cloud: re.findall(r"'([^']+)'", levels) for cloud, levels in found}
+
+
 def check_catalog(data, lists):
     """Catalog entries, role paths, and a content list for every ready credential."""
-    for c in [c for _, cs in data["addCertifications"] for c in cs]:
+    clouds = cloud_levels()
+    certs = [c for _, cs in data["addCertifications"] for c in cs]
+    slugs = Counter((c.get("code") or c["id"]).lower().replace(" ", "-") for c in certs)
+    for slug, n in slugs.items():
+        if n > 1 or slug in clouds:
+            err("certifications", f"address #/{slug} is used more than once")
+    for c in certs:
         ready = c.get("status") == "ready"
-        for field in ["id", "name", "level", "summary", "type", "status"] + (["code"] if ready else []):
+        for field in ["id", "cloud", "name", "level", "summary", "type", "status", "code" if ready else "page"]:
             if field not in c:
                 err(f"certification {c.get('id')}", f"missing {field}")
+        if c.get("level") not in clouds.get(c.get("cloud"), []):
+            err(f"certification {c.get('id')}", f"cloud {c.get('cloud')} has no level {c.get('level')}")
         if c.get("type") not in ("certification", "microcredential"):
             err(f"certification {c.get('id')}", "type must be certification or microcredential")
         if c.get("status") not in ("ready", "planned"):
             err(f"certification {c.get('id')}", "status must be ready or planned")
         if ready and c.get("id") not in lists:
             err(f"certification {c.get('id')}", "ready but has no content in content.db")
-    cert_ids = {c["id"] for _, cs in data["addCertifications"] for c in cs}
+    cert_ids = {c["id"]: c.get("cloud") for c in certs}
     for cid in lists:
         if cid not in cert_ids:
             err("content.db", f"{cid} is not in the certifications table")
     for r in [r for _, rs in data["addRoles"] for r in rs]:
-        for field in ["id", "group", "name", "summary", "steps"]:
+        for field in ["id", "cloud", "group", "name", "summary", "steps"]:
             if field not in r:
                 err(f"role {r.get('id')}", f"missing {field}")
         for st in r.get("steps", []):
             for cid in st["items"]:
-                if cid not in cert_ids:
-                    err(f"role {r.get('id')}", f"unknown credential {cid}")
+                if cid not in cert_ids or cert_ids[cid] != r.get("cloud"):
+                    err(f"role {r.get('id')}", f"{cid} is no credential of {r.get('cloud')}")
 
 
 def main():
