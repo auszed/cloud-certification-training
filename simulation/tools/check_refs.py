@@ -4,6 +4,7 @@
 """Check that every AWS docs link in the content exists (needs internet). Run: uv run tools/check_refs.py
 
 docs.aws.amazon.com answers 200 even for missing .html pages, so each link is checked through its .md twin.
+Some missing pages answer 200 there too, with an HTML error page instead of Markdown.
 """
 import json
 import re
@@ -31,7 +32,8 @@ def status(url):
     req = urllib.request.Request(probe, method="GET", headers={"User-Agent": "mla-sim-linkcheck"})
     try:
         with urllib.request.urlopen(req, timeout=20) as resp:
-            return url, resp.status
+            missing = probe.endswith(".md") and resp.read(200).lstrip()[:5].lower() == b"<!doc"
+            return url, "no such page" if missing else resp.status
     except urllib.error.HTTPError as e:
         return url, e.code
     except urllib.error.URLError as e:

@@ -17,7 +17,10 @@ def fetch(path):
     req = urllib.request.Request(f"https://docs.aws.amazon.com/{md}", headers={"User-Agent": "linkcheck"})
     try:
         with urllib.request.urlopen(req, timeout=30) as resp:
-            (DOCS / md.replace("/", "_")).write_bytes(resp.read())
+            body = resp.read()
+            if body.lstrip()[:5].lower() == b"<!doc":
+                return path, "no such page", ""
+            (DOCS / md.replace("/", "_")).write_bytes(body)
             return path, resp.status, md.replace("/", "_")
     except urllib.error.HTTPError as e:
         return path, e.code, ""
