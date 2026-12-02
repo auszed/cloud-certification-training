@@ -1,0 +1,233 @@
+# AZ-305 task 1.1: logging and monitoring. Format: BANK.md
+svc az-log-analytics az-log-analytics | Log Analytics workspace | Management
+sum The store for logs in Azure Monitor. You query it with the Kusto Query Language (KQL), and alerts, workbooks and Microsoft Sentinel read from it.
+use Logs from many resources must be searched and combined in one place
+use Alerts need a query over log data instead of one ready-made metric
+use Different tables need different prices and retention times
+not Logs only have to be kept as files for auditors (send them to an Azure Storage account)
+not Another company's tool must receive the logs as a stream (send them to Azure Event Hubs)
+tip Start with one workspace and add more only for a reason: region rules, separate data owners, another Microsoft Entra tenant, or different retention for the same table
+tip Table plans: Analytics for alerts and frequent queries, Basic for troubleshooting, Auxiliary for verbose logs and audits
+tip Total retention can be up to 12 years. The Analytics part of it can be up to 2 years
+rel az-monitor az-application-insights az-alerts
+doc azure/azure-monitor/logs/log-analytics-workspace-overview
+
+svc az-monitor az-monitor | Azure Monitor | Management
+sum The monitoring platform of Azure. It collects metrics, logs and traces from Azure, from other clouds and from your own data centers, and it alerts, shows and analyzes them.
+use You need one place to watch applications, servers, containers and networks
+use Data must be filtered or changed before it is stored (data collection rules with transformations)
+not The question is how attackers are found across many sources (use Microsoft Sentinel)
+not The question is which resources break a company rule (use Azure Policy)
+tip Platform metrics and the activity log are collected by themselves. Resource logs are collected only after you create a diagnostic setting
+tip The activity log is kept for 90 days. Send it to a workspace or storage account to keep it longer
+rel az-log-analytics az-application-insights az-alerts az-managed-grafana
+doc azure/azure-monitor/fundamentals/overview
+
+svc az-application-insights az-application-insights | Application Insights | Management
+sum The part of Azure Monitor that watches applications. It records requests, dependencies, failures and traces, and shows how a request travels through the parts of a system.
+use Developers must find which service or database makes a page slow
+use A public web address must be tested from several places around the world
+not Only the CPU or the disk of a server matters (platform metrics or VM insights are enough)
+not A network path between two machines has to be tested (use Connection monitor in Network Watcher)
+tip Standard availability tests also check the TLS certificate and how long it is still valid
+tip New applications are instrumented with OpenTelemetry. The data is stored in a Log Analytics workspace
+rel az-monitor az-log-analytics az-alerts
+doc azure/azure-monitor/app/app-insights-overview
+
+svc az-alerts az-alerts | Azure Monitor alerts | Management
+sum Rules that watch metrics, logs or the activity log. When a condition is true, the rule starts an action group, which can notify people or start automation.
+use Someone must know within minutes that a limit is crossed
+use The same notification should be used by many rules (one action group)
+not A person only wants to look at trends now and then (use a workbook or a dashboard)
+tip Metric alerts suit data that is ready as a metric. Log search alerts suit conditions that need a query
+tip Service Health alerts are activity log alerts. They tell you about outages and planned maintenance in your regions
+rel az-monitor az-log-analytics az-service-health
+doc azure/azure-monitor/alerts/alerts-overview
+
+svc az-managed-grafana az-managed-grafana | Azure Managed Grafana | Management
+sum Grafana dashboards run by Microsoft. They can show Azure Monitor data and Prometheus metrics beside data from other sources.
+use A team already works with Grafana dashboards and Prometheus metrics
+use One dashboard must combine Azure with other data sources
+not The team only needs charts of Azure data inside the portal (use workbooks)
+tip For Kubernetes: the managed service for Prometheus stores the metrics, and Grafana shows them
+rel az-monitor az-alerts
+doc azure/managed-grafana/overview
+
+svc az-service-health az-service-health | Azure Service Health | Management
+sum Personal news about the Azure services and regions you use: outages, planned maintenance and health advisories. Resource Health adds the state of each single resource.
+use Operations wants a message when Microsoft has a problem in a region that the company uses
+use Planned maintenance must be known in advance
+not The own application is slow while Azure is healthy (use Application Insights)
+tip The Azure status page shows big problems worldwide. Service Health shows what affects your own subscriptions
+rel az-alerts az-monitor
+doc azure/service-health/overview
+
+svc az-network-watcher az-network-watcher | Azure Network Watcher | Networking
+sum Tools to watch and repair the network of Azure virtual machines and virtual networks: connection tests, next hop, packet capture and flow logs.
+use Packet loss and delay between two places must be measured all the time (Connection monitor)
+use You want to know which rule blocks the traffic of a virtual machine
+not The delay is inside the application's own code (use Application Insights)
+tip Connection monitor works for Azure machines, for servers connected with Azure Arc, and toward any address
+rel az-monitor az-application-insights
+doc azure/network-watcher/network-watcher-overview
+
+vis az305-log-stores | Where a log can go | Best for | Watch for
+vc analytics | Analytics table | Alerts, dashboards and daily queries in a workspace | Standard ingestion price, up to 2 years of fast retention
+vc basic | Basic table | Troubleshooting with queries now and then | Every query costs money, fixed query period of 30 days
+vc aux | Auxiliary table | Verbose logs and audits at the lowest price | Slow queries and no alerts
+vc storage | Storage account | Files for auditors, also in immutable storage | Same region as a regional resource, no log queries
+vc hub | Event Hubs | A stream into a tool outside Azure | Same region as a regional resource, the other tool must read in time
+vn One diagnostic setting can send the same log to a workspace, a storage account and an event hub.
+
+vis az305-monitoring | Which tool answers which question | Answers | Watch for
+vc metric | Metric alert | Is a ready-made number too high or too low? | Not for conditions that need a query
+vc logalert | Log search alert | Does a query over logs return something? | The more often it runs, the more it costs
+vc apm | Application Insights | Which call makes this request slow? | The application must send data
+vc avail | Availability test | Does the public address answer from outside? | Only for addresses that are reachable from the internet
+vc conn | Connection monitor | Which hop loses packets or time? | The source needs the Network Watcher extension
+vc health | Service Health alert | Does Microsoft have a problem in my region? | Says nothing about your own code
+vn Start from the question that somebody asks at night, then choose the tool.
+
+skill 1.1.1 az305-log-stores
+q A logistics company has 60 subscriptions in one Microsoft Entra tenant. All data may be stored in one region. The platform team must search all logs together, and application teams may see only the logs of their own resources. Which design needs the least work?
+a! analytics | One workspace that uses resource or workspace permissions | in this mode, people who can read a resource also see its logs, and the platform team gets rights on the whole workspace.
+a analytics | One workspace for each subscription, joined by cross-workspace queries | this works, but the team would look after 60 workspaces without a requirement that needs them.
+a storage | One storage account for each application team with its own access keys | files in storage can't be searched together with log queries.
+a analytics | One workspace that requires workspace permissions for every reader | application teams would then need rights on the workspace, and would see data of other teams.
+h Who can read the resource should also be able to read its logs.
+e Start with one workspace. With the access mode "Use resource or workspace permissions", a reader of a resource can query the logs of that resource and nothing else.
+l az-log-analytics
+qr azure/azure-monitor/logs/workspace-design azure/azure-monitor/logs/manage-access
+q A game studio writes 900 GB of verbose debug logs a day into a custom table. The logs are read a few times a year for an audit, slow queries are fine, and no alert uses them. Which table plan costs the least?
+a analytics | Analytics, with the retention set to 30 days | this plan has the highest ingestion price, which is paid for speed that nobody needs.
+a basic | Basic, with the total retention set to one year | this is cheaper than Analytics, but it is made for troubleshooting and still costs more to ingest.
+a! aux | Auxiliary, with the total retention that the audit needs | this plan has the lowest ingestion price and is meant for verbose logs and audits.
+a analytics | Analytics, with a commitment tier for the workspace | a commitment tier lowers the price, but the data would still be paid as high-value data.
+h The plan should match how often someone looks at the data.
+e Table plans follow the use of the data. Analytics is for continuous monitoring, Basic for troubleshooting, and Auxiliary for verbose data and compliance, where slower queries are accepted.
+l az-log-analytics
+qr azure/azure-monitor/logs/data-platform-logs
+q An insurer operates in Germany and in Canada. The law of each country requires that its logs stay in that country. Both teams work in the same Microsoft Entra tenant. What should the architect recommend?
+a analytics | One workspace in Germany with table-level access for the Canadian team | access rights don't change where the data is stored.
+a! analytics | One workspace in each of the two countries | a workspace stores its data in its own region, so each country needs one.
+a analytics | One workspace in Germany that is replicated to Canada | then German logs would also be stored in Canada.
+a hub | One event hub in each country that feeds a single workspace | the logs of both countries would end up in the same region.
+h Where does a workspace keep its data?
+e A Log Analytics workspace lives in one region. Rules about where data must be stored are one of the few good reasons for more than one workspace.
+l az-log-analytics
+qr azure/azure-monitor/logs/workspace-design
+q A bank must be able to query sign-in logs at once for 12 months. After that they must be kept for 7 more years and are needed only if there is an investigation. The operations team doesn't want to run another service. What should the architect choose?
+a storage | Export the table to a storage account every month and delete it from the workspace | it keeps the data, but adds jobs to run and a second place to search.
+a basic | Change the table to the Basic plan and set the total retention to 8 years | Basic data can be queried directly only for 30 days.
+a aux | Change the table to the Auxiliary plan and set the total retention to 8 years | the queries of the first 12 months would be slow and couldn't be used for alerts.
+a! analytics | Set 12 months of analytics retention and 8 years of total retention for the table | the first year stays fast, and the rest moves to low-cost long-term retention in the same table.
+h One table can have two retention times.
+e For a table in the Analytics plan, the analytics retention can be up to 2 years and the total retention up to 12 years. Data in long-term retention is read with a search job.
+l az-log-analytics
+qr azure/azure-monitor/logs/data-retention-configure
+q A retailer has a security team that uses Microsoft Sentinel and an operations team that uses Azure Monitor. The operations logs are ten times larger than the security logs and have no value for the security team. Which TWO results come from separate workspaces for the two teams? (Select TWO.)
+a! analytics | Operations logs are not charged at Microsoft Sentinel prices. | when Sentinel is enabled on a workspace, all data in it falls under Sentinel pricing.
+a hub | Both teams need an event hub between their workspaces. | queries can read several workspaces without an event hub.
+a! - | Each team owns the access to its own data. | separate workspaces give the two kinds of data separate owners.
+a basic | The security team can no longer use the Analytics plan. | every workspace can use all table plans.
+a - | Microsoft Sentinel can no longer read Microsoft Entra logs. | the logs can be sent to the security team's workspace.
+h Think of the price of a workspace and of who may read it.
+e Combining operations and security data gives better visibility and may reach a commitment tier. Separate workspaces keep operations data out of Sentinel pricing and separate the owners.
+l az-log-analytics
+qr azure/azure-monitor/logs/workspace-design
+
+skill 1.1.2 az305-log-stores
+q A city must store the audit logs of its key vaults so that nobody can change or delete them for 5 years. The logs are almost never read, and cost matters. Where should the diagnostic setting send them?
+a analytics | To a Log Analytics workspace with 5 years of total retention | data in a workspace can't be edited, but it can be purged.
+a hub | To an event hub with a long message retention | an event hub is a stream and not an archive for years.
+a! storage | To a storage account with an immutability policy | immutable storage prevents changes and deletions for the set time, at a low price.
+a storage | To a storage account with geo-redundant replication | copies in another region protect against an outage and not against deletion.
+h Only one of these stores can refuse to delete.
+e A diagnostic setting can write to a storage account. With an immutability policy, the blobs can't be changed or deleted until the time is over.
+l az-monitor
+qr azure/azure-monitor/platform/diagnostic-settings azure/azure-monitor/logs/logs-data-export
+q A hospital group pays another company to watch its security. That company runs its own security information and event management (SIEM) system outside Azure and wants the firewall logs a few seconds after they appear. What should receive the logs?
+a storage | A storage account that the company reads once an hour | the logs would arrive up to an hour late.
+a! hub | An event hub that the company's system reads from | Event Hubs is the destination for streaming logs to tools outside Azure.
+a analytics | A workspace with a guest account for the company | the people could search the logs, but their own system would not receive them.
+a aux | An Auxiliary table with a scheduled export rule | data export rules don't support the Auxiliary plan.
+h The other system wants a stream.
+e Diagnostic settings can stream logs to Azure Event Hubs. This is the usual way into a SIEM system that is not from Microsoft.
+l az-monitor
+qr azure/azure-monitor/platform/diagnostic-settings
+q A developer created an Azure SQL database and a key vault last month. In the Log Analytics workspace the team finds metrics of both in the portal, but no resource logs at all. What is the reason?
+a analytics | Resource logs need a workspace in the same region as the resource. | that rule applies to storage accounts and event hubs, and not to a workspace.
+a basic | Resource logs appear only after a table is set to the Basic plan. | the table plan changes price and features, and not whether data is collected.
+a! - | Resource logs are not collected until a diagnostic setting exists. | metrics and the activity log are collected by themselves, and resource logs are not.
+a - | Resource logs are deleted when they are older than 30 days. | nothing was collected, so there is nothing to delete.
+h Some data is collected without any work, and some is not.
+e Azure collects platform metrics and the activity log automatically. Resource logs need a diagnostic setting for every resource, which Azure Policy can create at scale.
+l az-monitor
+qr azure/azure-monitor/platform/diagnostic-settings
+q 300 Windows servers in Azure and 80 in a company's own data center send event logs to one workspace. Only errors from three applications are useful, and they must be filtered before they are paid for. The same settings should apply to all servers. What should the architect recommend?
+a hub | Send all events to an event hub and filter them in a function | it can work, but adds an event hub and code that somebody must look after.
+a analytics | Collect all events and delete the useless ones with a daily query | the data would already have been ingested and paid for.
+a basic | Create a diagnostic setting for each server with the three applications | diagnostic settings collect platform logs and not the event logs inside a server.
+a! analytics | Use the Azure Monitor Agent with a shared data collection rule | the rule names the events to collect and is linked to every server, with Azure Arc for those in the data center.
+h One rule, linked to many machines.
+e A data collection rule says what the Azure Monitor Agent collects and where it goes. It can filter data, and one rule can be associated with many machines.
+l az-monitor
+qr azure/azure-monitor/data-collection/data-collection-rule-overview azure/azure-monitor/agents/azure-monitor-agent-overview
+q A regional Azure Firewall runs in West Europe. Its logs must go to a Log Analytics workspace for queries and to a storage account for auditors. Which TWO statements are correct for this design? (Select TWO.)
+a! storage | The storage account must be in West Europe. | for a regional resource, the storage account must be in the same region.
+a analytics | The workspace must be in West Europe. | a workspace may be in another region than the resource.
+a! - | One diagnostic setting can send to both destinations. | a setting can have one destination of each type.
+a - | The firewall needs a second diagnostic setting for the storage account. | a second setting is needed only for two destinations of the same type.
+a hub | An event hub must copy the logs from the workspace to the storage account. | the diagnostic setting writes to both by itself.
+h Check the region of each destination, and how many destinations one setting can have.
+e A diagnostic setting can send to one workspace, one storage account, one event hub and one partner solution. Storage accounts and event hubs must be in the region of a regional resource.
+l az-monitor
+qr azure/azure-monitor/platform/diagnostic-settings
+
+skill 1.1.3 az305-monitoring
+q Customers of a ticket shop report that the payment page is sometimes slow. The page calls three services and a database. The developers must see which of these calls takes the time for a single request. What should they use?
+a metric | Metric alerts on the CPU of the web servers | they show that a server is busy, and not which call is slow.
+a! apm | Application Insights with distributed tracing | it records each request with the calls it makes and how long each of them takes.
+a conn | Connection monitor between the web servers and the database | it measures the network path and not the work of the services.
+a health | Service Health alerts for the region of the shop | they report problems of Azure and not of one page.
+h The question is about one request that passes through several parts.
+e Application Insights follows a request through all parts of an application. Its transaction view shows the time of each dependency.
+l az-application-insights
+qr azure/azure-monitor/app/app-insights-overview
+q A bakery chain has a public order site. The owner wants a message when the site can't be reached from Europe or Asia, and before its TLS certificate runs out. Nobody wants to change the code of the site. What fits?
+a logalert | A log search alert on the web server logs | if nobody can reach the server, it writes no logs to search.
+a metric | A metric alert on the number of requests | a quiet night looks the same as an outage.
+a conn | A connection monitor from a virtual machine in each region | it needs machines to run, and doesn't check the certificate's lifetime.
+a! avail | A Standard availability test in Application Insights | it calls the address from several places and can check the certificate and its remaining time.
+h Someone outside has to knock at the door.
+e Standard tests send requests to a public address at regular intervals and raise an alert when it doesn't answer. They can also check that the TLS certificate is valid long enough.
+l az-application-insights
+qr azure/azure-monitor/app/availability
+q An operations team wants a phone message when Azure has an outage or plans maintenance in the two regions that the company uses. They don't want news about other regions. What should the architect recommend?
+a! health | A Service Health alert with an action group | it can be limited to the services and regions that the company uses.
+a - | A person who reads the Azure status page every morning | the page covers all regions, and the message would come late.
+a metric | A metric alert on each virtual machine in both regions | it doesn't announce maintenance, and it needs rules for every machine.
+a avail | An availability test for the Azure portal address | a portal that answers says nothing about a service in one region.
+h Microsoft already knows. The team only has to subscribe to it.
+e Service Health alerts are activity log alerts about service problems, planned maintenance and health advisories. An action group sends the message.
+l az-service-health az-alerts
+qr azure/service-health/overview azure/azure-monitor/alerts/alerts-types
+q A company runs six AKS clusters. The engineers know Prometheus and the query language PromQL, and they want their Grafana dashboards. They don't want to run the monitoring servers themselves. What should the architect choose?
+a logalert | Container logs in a workspace with log search alerts | this uses KQL on logs, and the team wants PromQL on metrics.
+a apm | Application Insights in every container of the clusters | it watches the applications, and doesn't replace the Prometheus metrics of the clusters.
+a! metric | The managed service for Prometheus with Azure Managed Grafana | both are run by Microsoft and keep the query language and the dashboards that the team knows.
+a - | Prometheus and Grafana in a seventh AKS cluster | the team would still run the monitoring servers.
+h Keep the tools, and give away the servers.
+e Azure Monitor has a managed service for Prometheus with PromQL and 18 months of retention. Azure Managed Grafana shows its data.
+l az-managed-grafana az-monitor
+qr azure/azure-monitor/metrics/prometheus-metrics-overview azure/managed-grafana/overview
+q A factory's server, connected with Azure Arc, talks to a virtual machine in Azure over a VPN. Once a day the connection becomes slow. The network team must measure packet loss and delay all the time and see which hop is responsible. Which TWO parts belong in the design? (Select TWO.)
+a! conn | Connection monitor in Network Watcher | it tests the path all the time and shows the hops with their delay.
+a avail | An availability test for the private address of the machine | standard availability tests are made for addresses on the public internet.
+a! - | The Network Watcher extension on the source machine | a source needs the extension before it can run tests.
+a apm | Application Insights in the program on the factory's server | it shows slow calls and not the hops of the network path.
+a health | A Resource Health alert for the virtual machine | it tells you whether the machine is available, and not how fast the path is.
+h One part measures, the other part must be installed where the measuring starts.
+e Connection monitor measures loss and delay over TCP, ICMP and HTTP. Azure machines and Arc-enabled servers can be the source when they have the Network Watcher extension.
+l az-network-watcher
+qr azure/network-watcher/connection-monitor-overview
