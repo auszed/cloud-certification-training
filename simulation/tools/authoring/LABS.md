@@ -55,7 +55,7 @@ No `|` inside options, notes or labels, except at the start of a continuation li
 - Real-account steps: complete enough to build it from nothing, cheap by default (small sizes, few requests). Say in `cost` what is billed while it exists. No prices, because they change. The cleanup deletes everything that was created.
 
 ## Questions
-4 per file: 3 single (4 options), 1 multiple response (5 options, 2 right, the text ends with "(Select TWO.)"). They test the same objective with other situations than the lab: another setting, another symptom, the choice between two options. Wrong options are plausible and clearly wrong for a reason you can name. The right option must not stand out by its length: in a batch it may be the longest in at most 40% of the single questions.
+4 per file: 3 single (4 options), 1 multiple response (5 options, 2 right, the text ends with "(Select TWO.)"). They test the same objective with other situations than the lab: another setting, another symptom, the choice between two options. Wrong options are plausible and clearly wrong for a reason you can name. The right option must not stand out by its length: in a batch it may be the longest in at most 40% of the single questions, and the shortest in at most 40%.
 
 ## Rules
 - Plain, concrete English in short sentences. Explain a term when it first appears. No em dashes, emojis or marketing words. Original text only.

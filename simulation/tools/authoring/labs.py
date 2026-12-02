@@ -171,7 +171,7 @@ def lint(src, ctx):
 
 def main():
     cert, files = sys.argv[1], sys.argv[2:]
-    failed, longest, singles = 0, 0, 0
+    failed, longest, shortest, singles = 0, 0, 0, 0
     for f in files:
         src = read(f, PREFIX[cert])
         problems = lint(src, context(cert, src))
@@ -180,11 +180,13 @@ def main():
         for q in src.questions:
             if q["type"] == "single" and q["answer"]:
                 singles += 1
-                longest += max(range(len(q["options"])), key=lambda i: len(q["options"][i])) == q["answer"][0]
+                lens = [len(o) for o in q["options"]]
+                longest += lens.index(max(lens)) == q["answer"][0]
+                shortest += lens.index(min(lens)) == q["answer"][0]
         failed += bool(problems)
         print(src.lab["id"], "clean" if not problems else "\n  " + "\n  ".join(problems))
-    print(f"right option is the longest in {longest} of {singles} single questions (at most 40%)")
-    sys.exit(1 if failed else 0)
+    print(f"right option is the longest in {longest} and the shortest in {shortest} of {singles} single questions (each at most 40%)")
+    sys.exit(1 if failed or singles and max(longest, shortest) > 0.4 * singles and singles > 9 else 0)
 
 
 main()
