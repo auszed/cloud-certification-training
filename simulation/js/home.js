@@ -79,7 +79,7 @@ App.certCard = function (c) {
       ? h('div', { class: 'row', style: 'align-items:center' },
           h('button', { class: 'btn primary', onclick: () => App.chooseCert(c.id) }, `Select ${c.code}`),
           h('span', { class: 'muted small' }, progress || 'Not started'))
-      : h('div', { class: 'row small' }, h('span', { class: 'badge' }, 'Planned'),
+      : h('div', { class: 'row small' }, c.code && h('strong', null, c.code), h('span', { class: 'badge' }, 'Planned'),
           h('a', { href: c.page, target: '_blank', rel: 'noopener' }, 'Official page')));
 };
 

@@ -14,7 +14,7 @@ Projects not built yet are stubs (`addProjectStubs`: id, tag, track, domain, tit
   - shape: users, cube, slab, cylinder, disc, shield, stack, globe
   - tone: d1, d2, d3, d4, accent, bad, muted
   - service: a library id; clicking the block opens its entry in the side panel
-  - icon: an AWS icon id from `js/aws-icons.js` (else the library entry's `icon`); drawn on a platform in the AWS category color
+  - icon: an icon id from `js/<cloud>-icons.js` (else the library entry's `icon`); drawn on a platform in its category color
   - info: a short note, required when there is no `service`
   - here: what the block does in this project (hover card and panel); optional steps, options, fit, instead, code (Python, colored)
   - Side panel, all optional, all about THIS project (shown above the library entry):
@@ -43,7 +43,16 @@ Grid: one unit is 34 px across, 17 px down. Nodes need about 2.5 units between t
 3. `uv run tools/validate.py` and `uv run tools/check_refs.py`.
 4. Open every scene in light and dark mode: callouts and the cheat sheet must not cover a node.
 
-## AWS icons
+## Icons
+
+All icons are in one list, `App.productIcons`, filled by one file per cloud. An id is used once across all clouds.
+
+- **Azure** (`az-`) and **Google Cloud** (`gcp-`): official files, never changed, cropped or recolored. Microsoft permits its icons in diagrams, training materials and documentation, with the product name beside them. Google draws an own icon only for its main products; every other product uses the icon of its category (`gcp-c-`).
+- **Databricks** (`dbx-`): our own 12 x 12 pixel drawings in `tools/authoring/databricks-icons.txt`.
+- To add one, add a line to `tools/authoring/icons.txt` or a drawing, and run `icons.py` again (it needs the unpacked official sets).
+- Not included yet: the icons of Microsoft Entra ID itself, Microsoft Fabric and Power BI. They are separate downloads from Microsoft.
+
+### AWS
 
 Official AWS Architecture Icons (release 2026-07-31), copied one by one into `assets/aws-icons/<id>.svg`
 and registered in `js/aws-icons.js` with the AWS category and its color. Use the 48 px service icon

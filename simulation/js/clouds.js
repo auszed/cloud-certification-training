@@ -17,8 +17,10 @@ App.clouds = [
   },
   {
     id: 'gcp', name: 'Google Cloud', fullName: 'Google Cloud', sprite: 'planet',
+    iconTile: true, // Google's icons are thin lines, so diagrams put a white tile behind them
     summary: 'Cloud, data, AI and security certifications from Google.',
     levels: ['Foundational', 'Associate', 'Professional'],
+    steps: { professional: 'Professional' },
     nameParts: /^(Associate|Professional) /g,
     docs: 'https://docs.cloud.google.com/', training: 'Google Skills', practice: 'answer the official sample questions on the exam page',
   },
@@ -26,6 +28,7 @@ App.clouds = [
     id: 'databricks', name: 'Databricks', fullName: 'Databricks', sprite: 'lakehouse',
     summary: 'Data engineering, analytics, machine learning and generative AI on Databricks.',
     levels: ['Associate', 'Professional'],
+    steps: { professional: 'Professional' },
     nameParts: /^Databricks Certified | (Associate|Professional)$/g,
     docs: 'https://docs.databricks.com/aws/en/', training: 'Databricks Academy', practice: 'answer the sample questions in the official exam guide',
   },

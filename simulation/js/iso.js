@@ -75,6 +75,7 @@
     const [x, y] = pt(...n.at), size = 40, top = 8;
     return [
       ...box(n.at[0], n.at[1], 0.5, top, App.productIcons[id].color),
+      App.cloudById(App.productIcons[id].cloud).iconTile && el('rect', { x: x - size / 2, y: y - top - size, width: size, height: size, fill: '#fff' }),
       el('image', { href: App.iconUrl(id), x: x - size / 2, y: y - top - size, width: size, height: size, class: 'iso-icon' }),
     ];
   }

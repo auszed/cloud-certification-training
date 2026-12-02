@@ -1,6 +1,17 @@
 # Certification Simulation
 
-An offline study and exam simulator for AWS certifications. It runs locally: a small Rust server serves the site and its content from SQLite.
+An offline study and exam simulator for cloud certifications. It runs locally: a small Rust server serves the site and its content from SQLite.
+
+You choose a cloud first, then a role or a certification. Each cloud has its own colors.
+
+| Cloud | Ready | Planned |
+|---|---|---|
+| AWS | 12 certifications, 10 microcredentials | |
+| Azure | | 26 certifications |
+| Google Cloud | | 15 certifications |
+| Databricks | | 8 certifications |
+
+## AWS content
 
 | Certification | Questions | Projects |
 |---|---|---|
@@ -32,7 +43,8 @@ The AWS microcredentials are hands-on labs without multiple-choice questions, so
 | Data Visualization | 7 | 7 |
 | MLOps | 7 | 7 |
 
-Pages:
+## Pages
+
 - **Overview**: the exam in short, with a 2-minute video
 - **Today**: a daily plan built from your exam date
 - **Practice**: questions by domain and skill, with explanations
@@ -41,7 +53,7 @@ Pages:
 - **Projects**: guided architecture scenarios in seven animated scenes, each ending with a short check
 - **Progress** and **Reference**
 
-All content is original. Facts come from the AWS documentation, and every project links its sources.
+All content is original. Facts come from the official documentation, and every project links its sources. Product icons belong to their owners; the Databricks icons are our own drawings.
 
 ## Run
 
@@ -51,7 +63,7 @@ You need Rust with the MSVC toolchain. From `simulation/`:
 cargo run --release --manifest-path server/Cargo.toml -- serve
 ```
 
-Then open http://localhost:8000 and pick a certification. Each one has its own address, for example http://localhost:8000/#/mla-c02/overview. The server listens on 127.0.0.1 only. Stop it with Ctrl+C.
+Then open http://localhost:8000 and pick a cloud and a certification. Each one has its own address, for example http://localhost:8000/#/mla-c02/overview. The server listens on 127.0.0.1 only. Stop it with Ctrl+C.
 
 ## Data
 
@@ -81,7 +93,7 @@ cargo test --release --manifest-path server/Cargo.toml
 
 ## Docs
 
-- `simulation/docs/certifications.md`: adding a certification or microcredential
+- `simulation/docs/certifications.md`: clouds, and adding a certification or microcredential
 - `simulation/docs/projects.md`: project format and rules
 - `simulation/docs/explainers.md`: explainer format
 - `simulation/tools/authoring/`: writing guides for projects (`GUIDE.md`) and labs (`LABS.md`), with their tools

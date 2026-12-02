@@ -15,7 +15,7 @@ DB = "https://www.databricks.com/learn/certification/"
 # level: (exam code, name, page, summary[, badge text])
 AZURE = {
     "Business": [
-        ("AB-731", "AI Transformation Leader", "ai-transformation-leader", "Lead AI adoption with Microsoft 365 Copilot and Microsoft Foundry, without writing code.")],
+        ("AB-731", "AI Transformation Leader", "ai-transformation-leader", "Lead AI adoption with Microsoft 365 Copilot and Microsoft Foundry, without writing code.", "AI Leader")],
     "Fundamentals": [
         ("AZ-900", "Azure Fundamentals", "azure-fundamentals", "Cloud concepts, core Azure services, management and governance."),
         ("AI-901", "Azure AI Fundamentals", "azure-ai-fundamentals", "AI concepts and the Azure services to build AI solutions."),
