@@ -1,7 +1,7 @@
 /* The clouds on the first menu. Their colors are the [data-cloud] blocks in style.css, their icons js/<id>-icons.js. */
 App.clouds = [
   {
-    id: 'aws', name: 'AWS', fullName: 'Amazon Web Services', sprite: 'crates',
+    id: 'aws', name: 'AWS', company: 'AWS', fullName: 'Amazon Web Services', sprite: 'crates',
     summary: 'Cloud, AI, data and security certifications, and hands-on microcredentials.',
     levels: ['Business', 'Foundational', 'Associate', 'Professional', 'Specialty', 'Microcredential'],
     nameParts: /^AWS (Certified )?| Demonstrated$/g,
@@ -9,7 +9,7 @@ App.clouds = [
     docs: 'https://docs.aws.amazon.com/', training: 'AWS Skill Builder', practice: 'take the AWS Certification Official Practice Exam on Skill Builder',
   },
   {
-    id: 'azure', name: 'Azure', fullName: 'Microsoft Azure', sprite: 'tower',
+    id: 'azure', name: 'Azure', company: 'Microsoft', fullName: 'Microsoft Azure', sprite: 'tower',
     summary: 'Azure, Fabric, AI and security certifications from Microsoft.',
     levels: ['Business', 'Fundamentals', 'Associate', 'Expert', 'Specialty'],
     steps: { foundational: 'Fundamentals', professional: 'Expert or specialty' },
@@ -18,7 +18,7 @@ App.clouds = [
     docs: 'https://learn.microsoft.com/en-us/', training: 'Microsoft Learn', practice: 'take the free practice assessment on Microsoft Learn',
   },
   {
-    id: 'gcp', name: 'Google Cloud', fullName: 'Google Cloud', sprite: 'planet',
+    id: 'gcp', name: 'Google Cloud', company: 'Google', fullName: 'Google Cloud', sprite: 'planet',
     iconTile: true, // Google's icons are thin lines, so diagrams put a white tile behind them
     summary: 'Cloud, data, AI and security certifications from Google.',
     levels: ['Foundational', 'Associate', 'Professional'],
@@ -27,7 +27,7 @@ App.clouds = [
     docs: 'https://docs.cloud.google.com/', training: 'Google Skills', practice: 'answer the official sample questions on the exam page',
   },
   {
-    id: 'databricks', name: 'Databricks', fullName: 'Databricks', sprite: 'lakehouse',
+    id: 'databricks', name: 'Databricks', company: 'Databricks', fullName: 'Databricks', sprite: 'lakehouse',
     summary: 'Data engineering, analytics, machine learning and generative AI on Databricks.',
     levels: ['Associate', 'Professional'],
     steps: { professional: 'Professional' },

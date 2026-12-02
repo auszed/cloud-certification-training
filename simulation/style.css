@@ -430,6 +430,7 @@ a.dg-node:hover { border-color: var(--accent); box-shadow: 3px 3px 0 var(--accen
 .xp-lens { margin-top: 36px; box-shadow: 4px 4px 0 var(--accent); }
 .cm { padding: 12px; }
 .cm-scroll { overflow-x: auto; }
+.table-scroll { overflow-x: auto; margin-top: 10px; padding: 0 8px 8px 0; }
 .cm-canvas { position: relative; margin: 0 auto; }
 .cm-canvas > svg { position: absolute; inset: 0; }
 .cm-canvas.focus .cm-edge:not(.on) { opacity: .12; }

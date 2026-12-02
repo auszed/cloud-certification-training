@@ -91,7 +91,7 @@ App.groupTable = function (groups, rows, showEmpty) {
 App.sessionTable = function (sessions) {
   const h = App.h;
   if (!sessions.length) return null;
-  return h('table', { class: 'table card', style: 'margin-top:10px' },
+  return h('div', { class: 'table-scroll' }, h('table', { class: 'table card' },
     h('tr', null, h('th', null, '#'), h('th', null, 'Date'), h('th', null, 'Exam'), h('th', null, 'Score'), h('th', null, 'Est. scaled'), h('th', null, 'Time'), h('th', null, '')),
     sessions.map((s, i) => h('tr', null,
       h('td', { class: 'num' }, i + 1),
@@ -100,7 +100,7 @@ App.sessionTable = function (sessions) {
       h('td', { class: 'num' }, `${App.pct(s.correct, s.total)}% (${s.correct}/${s.total})`),
       h('td', { class: 'num' }, App.scaledScore(s.correct / s.total)),
       h('td', { class: 'num' }, App.fmtTime(s.seconds)),
-      h('td', null, h('a', { href: `#/results/${s.id}` }, 'Results')))).reverse());
+      h('td', null, h('a', { href: `#/results/${s.id}` }, 'Results')))).reverse()));
 };
 
 /** Create an SVG element. */

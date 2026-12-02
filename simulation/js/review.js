@@ -31,7 +31,7 @@ App.views.results = function (el, params) {
       kpi(s.items.filter(r => r.flagged).length, 'Flagged')),
     h('h2', null, 'Performance by domain'),
     App.domainClassTable(s.items),
-    h('p', { class: 'muted small' }, `${App.cloud().report} Only the overall score decides pass or fail. The scaled score is an estimate, because ${App.cloud().name} does not publish its scaling.`),
+    h('p', { class: 'muted small' }, `${App.cloud().report} Only the overall score decides pass or fail. The scaled score is an estimate, because ${App.cloud().company} does not publish its scaling.`),
     App.recommendBlock(s.items.filter(r => !r.ok).map(r => App.byId[r.q].skill)),
     h('h2', null, 'Review your answers'),
     bar, list);
