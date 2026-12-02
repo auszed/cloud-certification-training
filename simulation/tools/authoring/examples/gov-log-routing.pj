@@ -1,0 +1,49 @@
+area Log routing
+sub A chain of 90 pharmacies stores all its logs in one expensive workspace. Auditors ask for seven years of key vault logs that nobody could change, and an outside security company reads yesterday's firewall logs from an email. The team decides for each log who reads it, and sends it to exactly that place.
+chips Managed monitoring | Grows with the log volume | Data stored, queried and streamed | Destinations, retention, filters
+zone dest d2 5.3,-6.0 17.4,-2.4 | WHERE EACH LOG ENDS
+n vault shield d1 a1 az-key-vault | Key vaults | audit events | A key vault records each read of a secret in its resource logs. Resource logs are collected only after a diagnostic setting exists. | Twelve vaults hold the passwords of the prescription system.
+n fw shield d3 c2 az-firewall | Azure Firewall | allowed and denied traffic | A firewall writes a log entry for the traffic it allows and denies, which makes its logs large. | It guards the network between the shops and the central systems.
+n act slab muted c4 az-monitor | Activity log | who changed what | The activity log records changes to Azure resources, such as a deleted database. Azure keeps it for 90 days without extra work. | The team wants to look back a whole year.
+n diag cube accent a2 az-monitor | Diagnostic settings | one rule per resource | A diagnostic setting names the log categories of one resource and where they go. It can have one destination of each type. | Each setting lists only the destinations that somebody needs.
+n pol slab d4 a3 az-policy | Azure Policy | creates the settings | A policy can deploy a missing setting to every resource of a type, also to those created later. | A vault that opens in a new shop gets its diagnostic setting without a ticket.
+n law cylinder d2 b3 az-log-analytics | Workspace | searched every day | A Log Analytics workspace is the place for logs that people query or that start an alert. | Operations searches 30 days here, and the activity log stays for a year.
+n blob cylinder d2 b4 az-blob-storage | Immutable storage | seven years | An immutability policy on a storage account stops every change and deletion until the time is over. | Auditors get the key vault logs as files that even an administrator couldn't touch.
+n hub disc d2 b5 az-event-hubs | Event hub | a live stream | Event Hubs hands a stream of events to other systems, also outside Azure. | Firewall events pass through and are read within seconds.
+n siem users muted a5 | Security company | its own SIEM system | A security information and event management (SIEM) system collects security logs and looks for attacks. | It watches the pharmacies at night from its own data center.
+f f-vault ingest vault diag
+f f-fw ingest fw diag
+f f-act ingest act diag
+f f-pol private pol diag
+f f-law logs diag law
+f f-blob logs diag blob
+f f-hub logs diag hub
+f f-siem response hub siem
+s One store for everything | vault fw law | law |
+t Every log went into the same workspace, at the price of data that is searched every hour. The firewall alone filled it with entries that operations never opened. Auditors asked who could delete the key vault logs, and the honest answer was: the administrators. The security company worked with a file from the day before.
+co law | Problems | High ingestion bill; Logs can be purged; Partner sees old data; Same store for all
+s Ask who reads it | all | law blob hub | f-law f-blob f-hub
+t A log has three kinds of readers. People who search it need a workspace. Auditors who may ask once in seven years need cheap files that can't change. A system outside Azure needs a stream. A diagnostic setting can send one log to several of these places, so the choice is made for each log and not for the company.
+cards Search: Workspace.; Archive: Storage account.; Stream: Event Hubs.; Partner tool: Partner solution.
+s Three logs, three routes | all | vault fw act diag pol | all
+t Key vault logs go to immutable storage, and a copy goes to the workspace for alerts. Firewall logs go to the event hub, and only the denied traffic matters to operations. The activity log goes to the workspace, where its table keeps a year. Azure Policy creates these settings, so nobody has to remember them.
+notes vault: To storage and workspace.; fw: To the event hub.; act: One year in the workspace.; diag: One per destination type.; pol: Adds missing settings.
+s A strange login at 03:40 | all | fw hub siem | f-fw f-hub f-siem
+t At 03:40 a cash desk in one shop tries to reach a server in another country. The firewall denies it and writes an entry. The entry passes the event hub, and the security company's system raises an alarm. Its analyst calls the night number at 03:52. Before the change, this line would have arrived with the morning file.
+co hub | What happened | Denied at 03:40; Streamed in seconds; Alarm by the SIEM; Call at 03:52
+s Rules for destinations | all | diag blob hub law | f-law f-blob f-hub
+t A resource can have up to five diagnostic settings, and each can name one destination of a type. Two workspaces therefore need two settings. For a resource in one region, the storage account and the event hub must be in that region. The workspace may be somewhere else. The destination must exist before the setting.
+cards Per resource: Up to 5 settings.; Per setting: One of each type.; Storage and hub: Same region.; Workspace: Any region.
+s Which place for which log | all | law blob hub | f-law f-blob f-hub
+t Choose the workspace when people or alerts query the data. Inside it, a Basic or Auxiliary table lowers the price for data that is read less often. Choose storage with an immutability policy when the requirement says that nobody may change it. Choose the event hub when another product does the analysis. Keep data out of places without a reader.
+cards Alerts needed: Workspace table.; Tamper-proof: Immutable storage.; Outside tool: Event hub.; Rarely read: Auxiliary table.
+s Each log has a reader | all | | all
+t The pharmacies pay workspace prices only for the logs that operations searches. Auditors find seven years of key vault logs in storage that refuses changes. The security company reads the firewall as it happens. Azure Policy gives every new resource the same routes.
+k Search and alert on logs | Log Analytics workspace
+k Nobody may change the logs | immutable storage
+k SIEM outside Azure | Event Hubs
+k Resource logs are missing | add a diagnostic setting
+k Two workspaces, one resource | two settings
+k Keep activity log over 90 days | workspace or storage
+k Settings for all resources | Azure Policy
+r azure/azure-monitor/platform/diagnostic-settings azure/azure-monitor/platform/activity-log azure/azure-monitor/logs/data-platform-logs azure/storage/blobs/immutable-storage-overview azure/governance/policy/concepts/effect-deploy-if-not-exists

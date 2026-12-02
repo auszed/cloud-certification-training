@@ -5,6 +5,7 @@ Usage: uv run --no-project refs.py <file.pj | file.lab>...        check the refs
        uv run --no-project refs.py azure <files or paths>...      the same for Microsoft Learn
 """
 import sys
+import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -22,8 +23,11 @@ def markdown(path):
     return f"https://docs.aws.amazon.com/{md}", md.replace("/", "_")
 
 
-def fetch(path):
+def fetch(path, tries=8):
+    """Check and save one page. A page of Microsoft Learn that is already saved counts as checked, because the site limits requests."""
     url, name = markdown(path)
+    if CLOUD == "azure" and (DOCS / name).exists():
+        return path, 200, name
     req = urllib.request.Request(url, headers={"User-Agent": "linkcheck"})
     try:
         with urllib.request.urlopen(req, timeout=30) as resp:
@@ -33,6 +37,9 @@ def fetch(path):
             (DOCS / name).write_bytes(body)
             return path, resp.status, name
     except urllib.error.HTTPError as e:
+        if e.code == 429 and tries:
+            time.sleep(int(e.headers.get("Retry-After") or 15))
+            return fetch(path, tries - 1)
         return path, e.code, ""
     except urllib.error.URLError as e:
         return path, str(e.reason), ""
@@ -48,7 +55,7 @@ for a in args:
                 paths.update(line.split()[1:])
     else:
         fetched.append(a)
-with ThreadPoolExecutor(6) as pool:
+with ThreadPoolExecutor(2 if CLOUD == "azure" else 6) as pool:
     results = list(pool.map(fetch, sorted(paths) + fetched))
 for p, s, f in results:
     if s != 200:

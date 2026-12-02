@@ -117,7 +117,8 @@ mod tests {
     async fn other_clouds_do_not_get_aws_pages() {
         let (_, _, body) = call(&test_app(), get("/api/content/az-104")).await;
         let c: Value = serde_json::from_slice(&body).unwrap();
-        assert!(c["library"].as_array().unwrap().is_empty());
+        assert!(!c["library"].as_array().unwrap().is_empty());
+        assert!(c["library"].as_array().unwrap().iter().all(|x| x["id"].as_str().unwrap().starts_with("az-")));
         assert!(c["visuals"].as_array().unwrap().is_empty());
     }
 
