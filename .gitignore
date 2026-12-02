@@ -3,3 +3,4 @@ __pycache__/
 screenshots/
 simulation/server/target/
 simulation/data/progress.db
+simulation/video/stills/
