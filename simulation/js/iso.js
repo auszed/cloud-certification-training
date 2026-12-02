@@ -2,11 +2,11 @@
 (function () {
   const NS = 'http://www.w3.org/2000/svg';
   const HX = 34, HY = 17;
-  const FLOW_COLORS = { request: 'var(--d2)', response: 'var(--ok)', private: 'var(--accent)', retrieval: 'var(--d1)', ingest: 'var(--d4)', logs: 'var(--muted)', alert: 'var(--bad)' };
+  const FLOW_COLORS = { request: 'var(--d2)', response: 'var(--ok)', private: 'var(--mark)', retrieval: 'var(--d1)', ingest: 'var(--d4)', logs: 'var(--muted)', alert: 'var(--bad)' };
 
   /** Grid coordinates to screen coordinates (2:1 isometric); z lifts a point up. */
   const pt = (gx, gy, z = 0) => [(gx - gy) * HX, (gx + gy) * HY - z];
-  const tone = t => (t.startsWith('#') ? t : `var(--${t})`);
+  const tone = t => (t.startsWith('#') ? t : `var(--${t === 'accent' ? 'mark' : t})`);
   const mix = (t, other, pct) => `color-mix(in srgb, ${tone(t)} ${pct}%, ${other})`;
 
   function el(tag, attrs = {}, ...kids) {

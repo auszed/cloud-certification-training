@@ -92,8 +92,8 @@ App.pixel = {
       st.colors = {};
       draw(st);
     };
-    /** Color of a CSS variable name such as 'text' or 'accent'. */
-    st.color = name => (st.colors[name] ||= getComputedStyle(document.documentElement).getPropertyValue(`--${name}`).trim());
+    /** Color of a CSS variable name such as 'text'. 'accent' is the fixed --mark: in a drawing it must differ from ok, bad and warn in every cloud. */
+    st.color = name => (st.colors[name] ||= getComputedStyle(document.documentElement).getPropertyValue(`--${name === 'accent' ? 'mark' : name}`).trim());
     st.rect = (x, y, rw, rh, c) => {
       st.ctx.fillStyle = st.color(c);
       st.ctx.fillRect(x * st.unit, y * st.unit, rw * st.unit, rh * st.unit);

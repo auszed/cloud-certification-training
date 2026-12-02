@@ -1,7 +1,7 @@
 /* Concept map: every explainer as a node (written or planned), one lane per domain, edges from `links`. */
 const MAP = { lane: 240, node: 208, nodeH: 60, row: 80, head: 34, pad: 16 };
 const LINK_KINDS = {
-  needs: { label: 'Read first', color: 'var(--accent)' },
+  needs: { label: 'Read first', color: 'var(--mark)' },
   vs: { label: 'Compare with', color: 'var(--warn)' },
   next: { label: 'Read next', color: 'var(--ok)' },
 };
