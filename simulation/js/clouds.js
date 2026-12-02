@@ -5,6 +5,7 @@ App.clouds = [
     summary: 'Cloud, AI, data and security certifications, and hands-on microcredentials.',
     levels: ['Business', 'Foundational', 'Associate', 'Professional', 'Specialty', 'Microcredential'],
     nameParts: /^AWS (Certified )?| Demonstrated$/g,
+    docs: 'https://docs.aws.amazon.com/', training: 'AWS Skill Builder', practice: 'take the AWS Certification Official Practice Exam on Skill Builder',
   },
   {
     id: 'azure', name: 'Azure', fullName: 'Microsoft Azure', sprite: 'tower',
@@ -12,18 +13,21 @@ App.clouds = [
     levels: ['Business', 'Fundamentals', 'Associate', 'Expert', 'Specialty'],
     steps: { foundational: 'Fundamentals', professional: 'Expert or specialty' },
     nameParts: / (Associate|Expert|Specialty)$/g,
+    docs: 'https://learn.microsoft.com/en-us/', training: 'Microsoft Learn', practice: 'take the free practice assessment on Microsoft Learn',
   },
   {
     id: 'gcp', name: 'Google Cloud', fullName: 'Google Cloud', sprite: 'planet',
     summary: 'Cloud, data, AI and security certifications from Google.',
     levels: ['Foundational', 'Associate', 'Professional'],
     nameParts: /^(Associate|Professional) /g,
+    docs: 'https://docs.cloud.google.com/', training: 'Google Skills', practice: 'answer the official sample questions on the exam page',
   },
   {
     id: 'databricks', name: 'Databricks', fullName: 'Databricks', sprite: 'lakehouse',
     summary: 'Data engineering, analytics, machine learning and generative AI on Databricks.',
     levels: ['Associate', 'Professional'],
     nameParts: /^Databricks Certified | (Associate|Professional)$/g,
+    docs: 'https://docs.databricks.com/aws/en/', training: 'Databricks Academy', practice: 'answer the sample questions in the official exam guide',
   },
 ];
 
@@ -34,3 +38,13 @@ App.cloud = () => App.cloudById(App.cloudId);
 
 /** Credentials of one cloud, in catalog order. */
 App.cloudCerts = id => App.certifications.filter(c => c.cloud === id);
+
+/** Product icons of all clouds by id: {cloud, name, category, color}. Each js/<cloud>-icons.js adds its own. */
+App.productIcons = {};
+App.addProductIcons = function (cloud, icons) {
+  for (const [id, icon] of Object.entries(icons)) App.productIcons[id] = { cloud, ...icon };
+};
+App.iconUrl = id => `assets/${App.productIcons[id].cloud}-icons/${id}.svg`;
+
+/** Icon id for a project node: its own, else its library entry's. */
+App.nodeIcon = n => n.icon || App.library[n.service]?.icon || null;

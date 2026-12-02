@@ -24,11 +24,11 @@ App.views.info = function (el) {
         h('h3', null, 'Recommended experience'), list(g.targetCandidate),
         h('h3', null, 'Target roles'), list(g.targetRoles),
         h('h3', null, 'General IT knowledge'), list(g.itKnowledge),
-        h('h3', null, 'AWS knowledge'), list(g.awsKnowledge),
+        h('h3', null, `${App.cloud().name} knowledge`), list(g.cloudKnowledge || g.awsKnowledge),
         h('h3', null, 'Out-of-scope job tasks'), list(g.outOfScopeTasks)),
       section('Short service names (exam Help button)', App.shortNamesTable(), h('p', { class: 'muted small' }, g.shortNamesNote)),
-      section('In-scope AWS services', App.serviceGroups(g.inScope)),
-      h('details', { class: 'card' }, h('summary', null, 'Out-of-scope AWS services'), App.serviceGroups(g.outOfScope)),
+      section(`In-scope ${App.cloud().name} services`, App.serviceGroups(g.inScope)),
+      h('details', { class: 'card' }, h('summary', null, `Out-of-scope ${App.cloud().name} services`), App.serviceGroups(g.outOfScope)),
       section('Official prep plan (online resources)', App.prepChecklist()),
       section('Sources', h('ul', { class: 'clean' }, g.sources.map(s => h('li', null, h('a', { href: s, target: '_blank', rel: 'noopener' }, s))))),
     ),
@@ -102,5 +102,5 @@ App.prepChecklist = function () {
         h('input', { type: 'checkbox', checked: prep[key], onchange: e => { prep[key] = e.target.checked; App.store.save(); } }),
         item));
     }))),
-  h('p', { class: 'muted small' }, 'These official resources are on AWS Skill Builder and need internet. Check them off as you complete them.'));
+  h('p', { class: 'muted small' }, `These official resources are on ${App.cloud().training} and need internet. Check them off as you complete them.`));
 };

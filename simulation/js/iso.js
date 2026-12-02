@@ -70,11 +70,11 @@
     users: (n, t) => { const [x, y] = pt(...n.at); return [-16, 0, 16].flatMap(dx => person(x + dx, y + (dx ? 4 : 0), t)); },
   };
 
-  /** An official AWS icon standing upright on a platform in its AWS category color. */
+  /** A product icon standing upright on a platform in its category color. */
   function iconBlock(n, id) {
     const [x, y] = pt(...n.at), size = 40, top = 8;
     return [
-      ...box(n.at[0], n.at[1], 0.5, top, App.awsIcons[id].color),
+      ...box(n.at[0], n.at[1], 0.5, top, App.productIcons[id].color),
       el('image', { href: App.iconUrl(id), x: x - size / 2, y: y - top - size, width: size, height: size, class: 'iso-icon' }),
     ];
   }

@@ -1,4 +1,4 @@
-/* Projects: AWS solutions told in 7 isometric scenes (scenario to recap). */
+/* Projects: cloud solutions told in 7 isometric scenes (scenario to recap). */
 App.views.projects = function (el, params) {
   const p = App.projects.find(x => x.id === params[0]);
   if (!p) return App.projectIndex(el);
@@ -32,12 +32,12 @@ App.projectScore = function (p) {
 App.allProjects = () => [...App.projects, ...App.projectStubs.map(s => ({ ...s, planned: true }))]
   .sort((a, b) => a.track.localeCompare(b.track) || parseInt(a.tag.split(' ')[1], 10) - parseInt(b.tag.split(' ')[1], 10));
 
-/** AWS icon ids for a card: a stub lists them, a built project takes them from its blocks. */
+/** Icon ids for a card: a stub lists them, a built project takes them from its blocks. */
 const cardIcons = p => (p.planned ? p.icons : [...new Set(p.nodes.map(App.nodeIcon).filter(Boolean))]).slice(0, 5);
 
 function iconRow(p) {
   return App.h('div', { class: 'pj-icons' }, cardIcons(p).map(id =>
-    App.h('img', { src: App.iconUrl(id), alt: App.awsIcons[id].name, title: App.awsIcons[id].name, width: 28, height: 28 })));
+    App.h('img', { src: App.iconUrl(id), alt: App.productIcons[id].name, title: App.productIcons[id].name, width: 28, height: 28 })));
 }
 
 function projectCard(p) {
@@ -87,7 +87,7 @@ App.projectIndex = function (el) {
   };
   App.append(el,
     h('h1', null, 'Projects'),
-    h('p', { class: 'xp-lead' }, 'Build a real AWS solution scene by scene: the customer problem, the services that solve it, how requests flow through them, and when to choose this design.'),
+    h('p', { class: 'xp-lead' }, `Build a real ${App.cloud().name} solution scene by scene: the customer problem, the services that solve it, how requests flow through them, and when to choose this design.`),
     h('p', { class: 'muted small' }, `${App.projects.length} of ${all.length} projects ready, ${done} done. Together they cover all ${Object.keys(App.skills).length} exam skills.`),
     filters, results);
   update();
@@ -211,12 +211,12 @@ function projectPart(n) {
 /** Side panel for the picked block: its role in the project, then its library entry. */
 function nodePanel(p, id, onClose) {
   const h = App.h, n = p.nodes.find(x => x.id === id), e = App.library[n.service];
-  const icon = App.nodeIcon(n), meta = icon && App.awsIcons[icon];
+  const icon = App.nodeIcon(n), meta = icon && App.productIcons[icon];
   const list = (title, items) => items && h('section', null, h('h4', null, title), h('ul', null, items.map(t => h('li', null, App.rich(t)))));
   return h('aside', { class: 'pj-panel', 'aria-label': `${n.label} details` },
-    meta && h('div', { class: 'pj-logo', style: `--aws:${meta.color}` },
+    meta && h('div', { class: 'pj-logo', style: `--cat:${meta.color}` },
       h('img', { src: App.iconUrl(icon), alt: `${meta.name} icon`, width: 56, height: 56 }),
-      h('div', null, h('span', null, meta.category), h('small', null, `AWS icon: ${meta.name}`))),
+      h('div', null, h('span', null, meta.category), h('small', null, `Icon: ${meta.name}`))),
     h('div', { class: 'pj-panel-head' },
       h('div', null,
         !meta && h('span', { class: 'badge' }, e ? e.category : 'In this project'),
@@ -230,7 +230,7 @@ function nodePanel(p, id, onClose) {
       h('section', null, h('h4', null, 'What it is'), h('p', null, App.rich(e.summary))),
       list('Exam tips', e.examTips),
       h('div', { class: 'row' }, h('a', { class: 'btn small primary', href: `#/library/${e.id}` }, 'Open in library'),
-        h('a', { class: 'btn small', href: e.docs, target: '_blank', rel: 'noopener' }, 'AWS docs')),
+        h('a', { class: 'btn small', href: e.docs, target: '_blank', rel: 'noopener' }, `${App.cloud().name} docs`)),
     ]);
 }
 

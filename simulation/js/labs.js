@@ -1,4 +1,4 @@
-/* Labs: a broken AWS system to repair in the browser, for the hands-on microcredentials. */
+/* Labs: a broken cloud system to repair in the browser, for the hands-on microcredentials. */
 
 /** True when the loaded credential is a hands-on microcredential (labs instead of mock exams). */
 App.isMicro = () => App.cert()?.type === 'microcredential';
@@ -137,7 +137,7 @@ function labPage(lab, state, study, onCheck) {
   return root;
 }
 
-/** Steps, checks, cost and cleanup for doing the same work in the learner's own AWS account. */
+/** Steps, checks, cost and cleanup for doing the same work in the learner's own account. */
 function labReal(lab, state) {
   const h = App.h, r = lab.real;
   const ticks = (name, items) => items.map((t, i) => {
@@ -146,7 +146,7 @@ function labReal(lab, state) {
       h('input', { type: 'checkbox', checked: state.real[key], onchange: e => { state.real[key] = e.target.checked; App.store.save(); } }),
       h('span', null, App.rich(t)));
   });
-  return h('details', { class: 'card', style: 'margin-top:18px' }, h('summary', null, 'Do it in your own AWS account (optional)'),
+  return h('details', { class: 'card', style: 'margin-top:18px' }, h('summary', null, `Do it in your own ${App.cloud().name} account (optional)`),
     h('div', { class: 'alert warn small' }, h('strong', null, 'Cost: '), App.rich(r.cost)),
     h('h3', null, 'Build and fix it in the console'), ticks('do', r.steps),
     h('h3', null, 'Check that it works'), ticks('see', r.verify),
@@ -160,15 +160,15 @@ function labNext(lab) {
     h('div', { class: 'row' },
       project && h('a', { class: 'btn small', href: `#/projects/${project.id}` }, 'See the architecture'),
       h('button', { class: 'btn small', onclick: () => App.startPractice(App.filterQuestions({ skill: lab.skill }), 'practice') }, 'Check yourself with questions')),
-    h('ul', { class: 'clean small' }, lab.refs.map(u => h('li', null, h('a', { href: u, target: '_blank', rel: 'noopener' }, u.replace('https://docs.aws.amazon.com/', 'AWS docs: '))))));
+    h('ul', { class: 'clean small' }, lab.refs.map(u => h('li', null, h('a', { href: u, target: '_blank', rel: 'noopener' }, u.replace(App.cloud().docs, `${App.cloud().name} docs: `))))));
 }
 
 App.labIndex = function (el) {
   const h = App.h, labs = App.labsInOrder(), lab = App.guide.lab;
   App.append(el,
     h('h1', null, 'Labs'),
-    h('p', { class: 'xp-lead' }, 'Each lab is a system with something wrong in it. Read the evidence, change the settings that are wrong and check your work, as you do in the AWS console.'),
-    h('p', { class: 'muted small' }, `${labs.filter(l => App.labDone(l.id)).length} of ${labs.length} labs solved. Nothing here touches a real AWS account.`),
+    h('p', { class: 'xp-lead' }, `Each lab is a system with something wrong in it. Read the evidence, change the settings that are wrong and check your work, as you do in the ${App.cloud().name} console.`),
+    h('p', { class: 'muted small' }, `${labs.filter(l => App.labDone(l.id)).length} of ${labs.length} labs solved. Nothing here touches a real ${App.cloud().name} account.`),
     h('div', { class: 'grid wide' }, labs.map(l => h('a', { class: 'card link xp-card', href: `#/labs/${l.id}` },
       h('div', { class: 'row small' }, h('span', { class: 'badge' }, App.labTag(l)), h('span', { class: 'badge' }, `${l.minutes} min`), App.labDone(l.id) && h('span', { class: 'badge ok' }, 'Solved')),
       h('div', { class: 'pj-icons' }, [...new Set(l.resources.map(r => r.icon).filter(Boolean))].slice(0, 5).map(i => h('img', { src: App.iconUrl(i), alt: '', width: 32, height: 32 }))),

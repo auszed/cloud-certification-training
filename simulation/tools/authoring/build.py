@@ -54,7 +54,7 @@ def main():
     failed = 0
     with sync_playwright() as pw:
         page = open_page(pw, cert)
-        ctx = context(cert, set(page.evaluate("Object.keys(App.awsIcons)")))
+        ctx = context(cert, set(page.evaluate("Object.keys(App.productIcons)")))
         for f in files:
             p = pj.parse(f, cert)
             problems = lint(p, ctx)

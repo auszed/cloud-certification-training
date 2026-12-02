@@ -170,7 +170,7 @@ App.examRun = function (el) {
 /** Exam Help: the short service names shown in the real exam. */
 App.examHelp = function () {
   const h = App.h;
-  App.modal('Help: AWS service short names', h('div', null,
+  App.modal(`Help: ${App.cloud().name} service short names`, h('div', null,
     h('p', { class: 'small muted' }, 'The real exam uses these short names. The same list is in its Help feature.'),
     App.shortNamesTable(),
     h('p', { class: 'small muted' }, App.guide.shortNamesNote)));

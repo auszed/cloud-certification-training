@@ -302,7 +302,7 @@ table.dg-compare tr.key td, table.dg-compare tr.key th { font-weight: 700; box-s
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
 .chip { min-height: 38px; padding: 6px 13px; border: 2px solid var(--border); background: var(--surface); font: inherit; font-size: .88rem; color: var(--text); cursor: pointer; }
 .chip:hover { border-color: var(--accent); }
-.chip.sel { border-color: var(--mark); background: var(--mark-soft); box-shadow: 3px 3px 0 var(--mark); }
+.chip.sel { border-color: var(--accent); background: var(--accent-soft); box-shadow: 3px 3px 0 var(--pop); }
 .chip.ok { border-color: var(--ok); background: var(--ok-soft); }
 .chip.bad { border-color: var(--bad); background: var(--bad-soft); }
 .chip.missed { border: 2px dashed var(--ok); }
@@ -553,11 +553,11 @@ a.cm-node:hover, a.cm-node:focus-visible { border-color: var(--accent); box-shad
 .pj-icons { display: flex; gap: 6px; flex-wrap: wrap; }
 .pj-icons img { border-radius: 4px; }
 .xp-card.planned .pj-icons img { opacity: .55; }
-.pj-logo { display: flex; align-items: center; gap: 12px; padding: 10px; margin-bottom: 10px; border-radius: 8px; border-left: 4px solid var(--aws); background: color-mix(in srgb, var(--aws) 12%, transparent); }
+.pj-logo { display: flex; align-items: center; gap: 12px; padding: 10px; margin-bottom: 10px; border-radius: 8px; border-left: 4px solid var(--cat); background: color-mix(in srgb, var(--cat) 12%, transparent); }
 .pj-logo img { border-radius: 6px; flex: none; }
 .pj-logo span, .pj-logo small { display: block; }
 .pj-logo small { color: var(--muted); margin-top: 2px; }
-.pj-logo span { font-size: .75rem; font-weight: 700; color: var(--aws); text-transform: uppercase; letter-spacing: .04em; }
+.pj-logo span { font-size: .75rem; font-weight: 700; color: var(--cat); text-transform: uppercase; letter-spacing: .04em; }
 .iso-node.picked .iso-icon { outline: 2px solid var(--accent); outline-offset: 2px; }
 .lib-logo { display: inline-flex; padding-right: 18px; }
 .py-com { color: var(--muted); font-style: italic; }

@@ -80,7 +80,7 @@ App.explainPage = function (el, e) {
     App.conceptStrip(e),
     App.explainLinks(e),
     h('h2', null, 'References'),
-    h('ul', { class: 'clean refs' }, e.refs.map(u => h('li', null, h('a', { href: u, target: '_blank', rel: 'noopener' }, u.replace('https://docs.aws.amazon.com/', ''))))));
+    h('ul', { class: 'clean refs' }, e.refs.map(u => h('li', null, h('a', { href: u, target: '_blank', rel: 'noopener' }, u.replace(App.cloud().docs, ''))))));
 
   let offset = 0;
   const stops = sections.map((s, si) => {
@@ -117,11 +117,11 @@ App.explainWorkflow = function (e) {
     h('p', { class: 'muted small' }, 'Select a stage to jump to the section that explains it.'));
 };
 
-/** AWS products in this workflow: what each one does here, linked to its library entry. */
+/** Products in this workflow: what each one does here, linked to its library entry. */
 App.explainServices = function (e) {
   const h = App.h;
   return h('section', { class: 'xp-block' },
-    h('h2', null, 'AWS services in this workflow'),
+    h('h2', null, `${App.cloud().name} services in this workflow`),
     h('div', { class: 'grid wide' }, e.services.map(s => {
       const l = App.library[s.id];
       return h('a', { class: 'card link lib-card xp-svc', href: `#/library/${s.id}` },

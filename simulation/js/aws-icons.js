@@ -1,5 +1,5 @@
 /* Official AWS Architecture Icons (release 2026-07-31) used in project diagrams, with each AWS category color. Files in assets/aws-icons/. */
-App.awsIcons = {
+App.addProductIcons('aws', {
   'lambda': { name: 'AWS Lambda', category: 'Compute', color: '#ED7100' },
   'api-gateway': { name: 'Amazon API Gateway', category: 'Networking & Content Delivery', color: '#8C4FFF' },
   'vpc-endpoints': { name: 'VPC endpoints', category: 'Networking & Content Delivery', color: '#8C4FFF' },
@@ -139,8 +139,4 @@ App.awsIcons = {
   'directory-service': { name: 'AWS Directory Service', category: 'Security, Identity & Compliance', color: '#DD344C' },
   'compute-optimizer': { name: 'AWS Compute Optimizer', category: 'Compute', color: '#ED7100' },
   'mq': { name: 'Amazon MQ', category: 'Application Integration', color: '#E7157B' },
-};
-
-/** Icon id for a project node: its own, else its library entry's. */
-App.nodeIcon = n => n.icon || App.library[n.service]?.icon || null;
-App.iconUrl = id => `assets/aws-icons/${id}.svg`;
+});

@@ -36,9 +36,9 @@ App.libraryEntry = function (el, e) {
   App.append(el,
     h('p', { class: 'small' }, h('a', { href: '#/library' }, 'Library'), ` / ${e.category}`),
     h('h1', null, e.name),
-    e.icon && h('div', { class: 'pj-logo lib-logo', style: `--aws:${App.awsIcons[e.icon].color}` },
-      h('img', { src: App.iconUrl(e.icon), alt: `${App.awsIcons[e.icon].name} icon`, width: 56, height: 56 }),
-      h('div', null, h('span', null, App.awsIcons[e.icon].category), h('small', null, `AWS icon: ${App.awsIcons[e.icon].name}`))),
+    e.icon && h('div', { class: 'pj-logo lib-logo', style: `--cat:${App.productIcons[e.icon].color}` },
+      h('img', { src: App.iconUrl(e.icon), alt: `${App.productIcons[e.icon].name} icon`, width: 56, height: 56 }),
+      h('div', null, h('span', null, App.productIcons[e.icon].category), h('small', null, `Icon: ${App.productIcons[e.icon].name}`))),
     h('p', null, App.rich(e.summary)),
     h('div', { class: 'grid two' }, list('Use when', e.useWhen), list('Not when', e.notWhen)),
     h('div', { style: 'margin-top:14px' }, list('Exam tips', e.examTips)),
@@ -49,5 +49,5 @@ App.libraryEntry = function (el, e) {
     essays.length > 0 && h('div', { class: 'chips' }, App.explainerChips(essays)),
     h('div', { class: 'row', style: 'margin-top:12px' },
       questions.length > 0 && h('button', { class: 'btn primary', onclick: () => App.startPractice(questions, 'practice') }, `Practice ${questions.length} question${questions.length > 1 ? 's' : ''} on this topic`),
-      h('a', { class: 'btn', href: e.docs, target: '_blank', rel: 'noopener' }, 'AWS documentation (needs internet)')));
+      h('a', { class: 'btn', href: e.docs, target: '_blank', rel: 'noopener' }, `${App.cloud().name} documentation (needs internet)`)));
 };

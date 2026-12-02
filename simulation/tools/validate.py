@@ -280,13 +280,17 @@ TONES = {"d1", "d2", "d3", "d4", "accent", "bad", "muted"}
 FLOW_KINDS = {"request", "response", "private", "retrieval", "ingest", "logs", "alert"}
 
 
-def aws_icons():
-    """Icon ids registered in js/aws-icons.js that also have a file in assets/aws-icons."""
-    site = ROOT.parent
-    ids = re.findall(r"^  '([a-z0-9-]+)': {", (site / "js" / "aws-icons.js").read_text(encoding="utf-8"), re.M)
-    for i in ids:
-        if not (site / "assets" / "aws-icons" / f"{i}.svg").exists():
-            err("aws-icons", f"missing assets/aws-icons/{i}.svg")
+def product_icons():
+    """Icon ids registered in js/<cloud>-icons.js; each needs a file in assets/<cloud>-icons and an id of its own."""
+    ids = Counter()
+    for f in sorted((ROOT.parent / "js").glob("*-icons.js")):
+        own = re.findall(r"^  '([a-z0-9-]+)': {", f.read_text(encoding="utf-8"), re.M)
+        files = {p.stem for p in (ROOT.parent / "assets" / f.stem).glob("*.svg")}
+        for i in set(own) ^ files:
+            err(f.stem, f"{i} needs both a line in {f.name} and a file in assets/{f.stem}")
+        ids.update(own)
+    for i in [i for i, n in ids.items() if n > 1]:
+        err("icons", f"{i} is used twice")
     return set(ids)
 
 
@@ -529,7 +533,7 @@ def validate_cert(cid, data, strict):
     skills = {s["id"]: {**s, "domain": d["id"]} for d in guide["domains"] for t in d["tasks"] for s in t["skills"]}
     visuals = {v["id"]: v for _, vs in data["addVisuals"] for v in vs}
     library = {e["id"]: e for _, es in data["addLibrary"] for e in es}
-    ctx = {"skills": skills, "visuals": visuals, "library": library, "oos": out_of_scope_patterns(guide), "icons": aws_icons(), "tracks": guide.get("tracks", {})}
+    ctx = {"skills": skills, "visuals": visuals, "library": library, "oos": out_of_scope_patterns(guide), "icons": product_icons(), "tracks": guide.get("tracks", {})}
     for e in library.values():
         if e.get("icon") and e["icon"] not in ctx["icons"]:
             err(f"library {e['id']}", f"unknown icon {e['icon']}")
