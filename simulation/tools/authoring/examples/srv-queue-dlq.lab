@@ -29,7 +29,7 @@ ev Log of alarm-handler during the hand-made test (batch of 10)
 | 09:00:42  m-03 ERROR KeyError: 'room'
 | ... repeats until the messages are 4 days old
 
-res rule eventbridge-rule | temperature-exceptions | EventBridge rule on the bus cold-chain
+res rule eventbridge-rule | temperature-exceptions | EventBridge rule on the Classic bus cold-chain
 set pattern | Event pattern
 o*
 | { "source": ["coldchain.sensor"],
@@ -128,7 +128,7 @@ why `NumberOfMessagesSent` ignores messages that SQS moves to a dead-letter queu
 cost EventBridge, SQS and Lambda cost close to nothing for a few test messages. The CloudWatch alarm is billed while it exists, so delete it at the end.
 do In SQS, create the standard queue `alarm-dlq` with a retention period of 14 days.
 do Create the standard queue `alarm-queue` with a visibility timeout of 180 seconds. Turn on the dead-letter queue, choose `alarm-dlq` and set the maximum receives to 5.
-do In EventBridge, create the event bus `cold-chain` and a rule on it with the event pattern from this lab. Choose `alarm-queue` as the target.
+do In EventBridge, create the event bus `cold-chain`. Choose the type that works with rules, which the console calls Custom Event Bus - Classic. Add a rule on it with the event pattern from this lab. Choose `alarm-queue` as the target.
 do Open the access policy of `alarm-queue` and read the statement that lets `events.amazonaws.com` send. If it's missing, add it with your rule's ARN in the condition.
 do In Lambda, create the Python function `alarm-handler` with a timeout of 30 seconds. Let it raise an error when `room` is missing, catch it per message and return the failed IDs in `batchItemFailures`.
 do Give the function's role `sqs:ReceiveMessage`, `sqs:DeleteMessage` and `sqs:GetQueueAttributes` on `alarm-queue`. Then add the queue as a trigger with batch size 10 and report batch item failures turned on.
