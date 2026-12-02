@@ -36,6 +36,16 @@ C = {
 }
 
 
+def paint(cloud: str):
+    """Take the colors of a cloud from its dark-mode block in style.css, and redraw the background with them."""
+    global BG
+    css = (ROOT / "style.css").read_text(encoding="utf-8")
+    block = re.search(rf"\[data-cloud={cloud}\] {{([^}}]*--line:[^}}]*)}}", css)[1]
+    for name, color in re.findall(r"--([\w-]+): #(\w{6})", block):
+        C[name.replace("-", "_")] = tuple(bytes.fromhex(color))
+    BG = background()
+
+
 @cache
 def font(name: str, size: int) -> ImageFont.FreeTypeFont:
     return ImageFont.truetype(str(FONTS / name), size)
@@ -154,7 +164,7 @@ S: dict = {}
 
 def s_intro(cv, t):
     code = S["code"]
-    cv.text((W // 2, 170), "AWS CERTIFICATION EXPLAINED"[: int(t * 22)], mono(22), "accent", anchor="mm")
+    cv.text((W // 2, 170), f"{S.get('cloud', 'aws').upper()} CERTIFICATION EXPLAINED"[: int(t * 22)], mono(22), "accent", anchor="mm")
     for i, ch in enumerate(code):
         p = prog(t, 0.8 + i * 0.12, 0.5)
         if p > 0:
@@ -224,6 +234,7 @@ PER_DOMAIN = 4.6
 
 def s_domains(cv, t):
     domains = S["domains"]
+    ranges = S.get("ranges") or [f"{w}%" for _, w, _ in domains]  # Microsoft publishes a range per domain
     n, top = len(domains), max(w for _, w, _ in domains)
     row, dy, size = (110, 26, 24) if n <= 4 else (90, 26, 24) if n == 5 else (78, 22, 22)
     bar_y = dy + 38 if n <= 5 else dy + 30
@@ -239,12 +250,12 @@ def s_domains(cv, t):
         bar = int(520 * weight / top * p)
         for x in range(100, 100 + bar, 10):
             cv.rect((x, y + bar_y, min(x + 7, 100 + bar), y + bar_y + 18), "accent" if hi or t <= 3 else "line")
-        cv.text((640, y + bar_y + 9), f"{round(weight * p)}%", mono(26), "text", p, anchor="lm")
+        cv.text((640, y + bar_y + 9), ranges[i] if "ranges" in S else f"{round(weight * p)}%", mono(26), "text", p, anchor="lm")
     if t > 3:
         name, weight, tasks = domains[active]
         p = prog(t, 3 + active * PER_DOMAIN, 0.4)
         cv.panel((760, 170, 1180, 590), "surface", "accent")
-        cv.text((790, 200), f"DOMAIN {active + 1}  -  {weight}%", mono(20), "accent", p)
+        cv.text((790, 200), f"DOMAIN {active + 1}  -  {ranges[active]}", mono(20), "accent", p)
         y = cv.para((790, 240), name, bold(28), 360, "text", p)
         y += 16
         for j, task in enumerate(tasks):
@@ -274,7 +285,7 @@ def s_new(cv, t):
 
 
 def s_format(cv, t):
-    q, u = S["questions"], S["unscored"]
+    q, u = S["questions"], S.get("unscored", 0)
     title(cv, t, "EXAM FORMAT", S["format_sub"])
     filled = int(q * clamp((t - 0.6) / 2.2))
     unscored = {int((k + 0.5) * q / u) for k in range(u)}
@@ -285,8 +296,8 @@ def s_format(cv, t):
     for i in range(filled):
         x, y = 100 + (i % cols) * step, 200 + (i // cols) * step
         cv.rect((x, y, x + size, y + size), "surface2" if dim and i in unscored else "accent")
-    cv.text((100, 420), f"{q} QUESTIONS", mono(30), "text", prog(t, 2.6, 0.5))
-    cv.text((100, 462), f"{S['scored']} scored + {u} unscored (not identified)", sans(24), "muted", prog(t, 4, 0.5))
+    cv.text((100, 420), S.get("questions_label", f"{q} QUESTIONS"), mono(30), "text", prog(t, 2.6, 0.5))
+    cv.text((100, 462), S.get("questions_sub") or f"{S['scored']} scored + {u} unscored (not identified)", sans(24), "muted", prog(t, 4, 0.5))
     cv.text((100, 510), S["minutes_label"], mono(30), "text", prog(t, 5, 0.5))
     types = [("MULTIPLE CHOICE", "1 correct of 4 options", 4, {1}), ("MULTIPLE RESPONSE", "2+ correct of 5+ options; select all of them", 5, {0, 3})]
     for i, (head, body, n, good) in enumerate(types):
@@ -302,39 +313,39 @@ def s_format(cv, t):
             lit = k in good and t > 7.3 + i * 1.5
             cv.rect((x + 24 + k * 60, y + 100, x + 70 + k * 60, y + 136), "ok" if lit else "surface2")
     cv.text((935, 600), "No penalty for guessing: answer every question.", sans(23), "warn", prog(t, 11, 0.6), anchor="mm")
-    caption(cv, t, 16, [(0.5, f"{q} questions. {u} of them are unscored and you cannot tell which."),
+    caption(cv, t, 16, [(0.5, S.get("questions_caption") or f"{q} questions. {u} of them are unscored and you cannot tell which."),
                         (6.5, S.get("types_caption", "Two question types: multiple choice and multiple response.")),
                         (11, "Unanswered questions count as wrong, so never leave one blank.")])
 
 
 def s_score(cv, t):
-    passing = S["pass"]
-    title(cv, t, "SCORING", "Scaled score from 100 to 1,000")
+    passing, low = S["pass"], S.get("min", 100)
+    title(cv, t, "SCORING", f"Scaled score from {low} to 1,000")
     cx, cy, r = 420, 470, 240
     for k in range(0, 181, 6):
-        val = 100 + 900 * k / 180
+        val = low + (1000 - low) * k / 180
         p0 = np.deg2rad(180 - k)
         c = "ok" if val >= passing else "surface2"
         x1, y1 = cx + r * np.cos(p0), cy - r * np.sin(p0)
         x2, y2 = cx + (r - 36) * np.cos(p0), cy - (r - 36) * np.sin(p0)
         cv.d.line((x1, y1, x2, y2), fill=(*C[c], 255), width=10)
-    score = lerp(100, passing, prog(t, 1, 3.5))
-    ang = np.deg2rad(180 - (score - 100) / 900 * 180)
+    score = lerp(low, passing, prog(t, 1, 3.5))
+    ang = np.deg2rad(180 - (score - low) / (1000 - low) * 180)
     cv.d.line((cx, cy, cx + (r - 50) * np.cos(ang), cy - (r - 50) * np.sin(ang)), fill=(*C["text"], 255), width=8)
     cv.rect((cx - 14, cy - 14, cx + 14, cy + 14), "accent")
-    cv.text((cx - r, cy + 30), "100", mono(20), "muted", anchor="mm")
+    cv.text((cx - r, cy + 30), str(low), mono(20), "muted", anchor="mm")
     cv.text((cx + r, cy + 30), "1000", mono(20), "muted", anchor="mm")
     passed = score >= passing - 0.5
     cv.pixel((cx, cy - 130), f"{int(score)}", 8, "ok" if passed else "text", anchor="c")
     cv.text((cx, cy - 160), "PASS" if passed else "", mono(22), "ok", anchor="mm")
-    notes = [f"Minimum passing score: {passing}", "Compensatory: pass the exam overall, not each domain",
+    notes = S.get("score_notes") or [f"Minimum passing score: {passing}", "Compensatory: pass the exam overall, not each domain",
              "Scaled scores keep exam forms of different difficulty fair"]
     for i, n in enumerate(notes):
         p = prog(t, 5 + i * 1.2, 0.5)
         if p > 0:
             cv.panel((760, 200 + i * 125, 1180, 300 + i * 125), "surface", "line", 6)
             cv.para((785, 222 + i * 125), n, sans(24), 375, "text", p)
-    caption(cv, t, 12, [(0.5, "Your result is a scaled score between 100 and 1,000."), (5, f"Score {passing} or more overall and you pass.")])
+    caption(cv, t, 12, [(0.5, f"Your result is a scaled score between {low} and 1,000."), (5, f"Score {passing} or more overall and you pass.")])
 
 
 def s_dates(cv, t):
@@ -363,7 +374,7 @@ def s_dates(cv, t):
 
 def s_outro(cv, t):
     title(cv, t, "PRACTICE HERE", "Everything in this simulator runs offline in your browser")
-    tiles = [("EXAM", "Timed 65-question mock exams"), ("PRACTICE", "Hints, explanations, and a diagram for every miss"),
+    tiles = [("EXAM", f"Timed {S['questions']}-question mock exams"), ("PRACTICE", "Hints, explanations, and a diagram for every miss"),
              ("PROJECTS", S["projects"]), ("LEARN", S["learn"])]
     for i, (head, body) in enumerate(tiles):
         p = prog(t, 0.6 + i * 0.4, 0.5)
@@ -388,6 +399,7 @@ def use(slug: str):
     global SCENES, TOTAL
     S.clear()
     S.update(SPECS[slug])
+    paint(S.get("cloud", "aws"))
     validates = round(0.8 + STEP * len(S["validates"]) + 2.5)
     domains = round(3 + PER_DOMAIN * len(S["domains"]) + 0.6)
     SCENES = [(s_intro, 10), (s_who, 13), (s_validates, validates), (s_domains, domains)]
@@ -406,7 +418,7 @@ def background() -> Image.Image:
     return img
 
 
-BG = background()
+BG: Image.Image
 
 
 def frame(sec: float) -> Image.Image:

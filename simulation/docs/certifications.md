@@ -25,12 +25,12 @@ The simulator code is the same for every exam. A certification is data in `data/
 3. **Shared items.** Diagrams and service pages stored with `cert = ''` (AWS) or the cloud id are loaded for every certification of that cloud, so a new exam reuses them and imports only its own extra diagrams. A certification's own diagram with the same id replaces the shared one.
 4. **Guide.** A `setGuide({...})` file imported with `--cert <id>`. The code reads these fields from it:
    - `exam`, `code`, `previousCode`, `description`, `dates`, `gaDate` (optional)
-   - `formats.standard` and optionally `formats.beta`: `label`, `questions`, `scored`, `unscored`, `minutes`, `simNote`
+   - `formats.standard` and optionally `formats.beta`: `label`, `questions`, `scored`, `unscored`, `minutes`, `simNote`. Where a provider publishes less: `questionsText` (instead of the scored and unscored counts), `facts` (extra lines) and `cases` (case studies per mock exam)
    - `scale`: `{"min": 100, "max": 1000, "pass": 720}`, the score scale and pass mark from the exam guide (results, pass estimate and readiness use it)
-   - `domains`: `id`, `name`, `weight`, and `tasks` with `skills` (`id`, `short`, `text`, `new`)
+   - `domains`: `id`, `name`, `weight` (with `range`, such as "25-30%", when the provider publishes a range; the weight is then its middle), and `tasks` with `skills` (`id`, `short`, `text`, `new`)
    - `tracks`: the project tracks, for example `{"ML": "Machine learning"}`
-5. **Questions and projects.** Same shapes as MLA-C02; see `docs/projects.md` and `docs/explainers.md`. Every question and project names skills from the guide.
-6. **Video.** Add the certification's texts to `tools/video_specs.py` (keyed by URL slug, facts from the exam guide), render with `uv run tools/make_video.py --cert <slug>` (writes `video/<slug>-explainer.mp4` and `.jpg`), and set `video` and `poster` in the catalog row. The Overview page shows it.
+5. **Questions and projects.** Same shapes as MLA-C02; see `docs/projects.md` and `docs/explainers.md`. Questions, service pages, diagrams and case studies are written as `.bank` files (`tools/authoring/BANK.md`), projects as `.pj` files (`tools/authoring/GUIDE.md`). Every question and project names skills from the guide.
+6. **Video.** Add the certification's texts to `tools/video_specs.py` (keyed by URL slug, facts from the exam guide, `cloud` unless it is AWS: the video takes the colors of its cloud from `style.css`), render with `uv run tools/make_video.py --cert <slug>` (writes `video/<slug>-explainer.mp4` and `.jpg`), and set `video` and `poster` in the catalog row. The Overview page shows it.
 
 ## Catalog and role paths
 
@@ -53,7 +53,13 @@ The simulator code is the same for every exam. A certification is data in `data/
 ## Limits today
 
 - Explainer widgets (`js/widgets/`) are loaded for every certification from `index.html`.
-- Question types are single and multi-response. Ordering, matching or case-study types are added only when an exam guide uses them.
+- Question types are single and multi-response. Ordering, matching, drag and drop and hot area topics are asked as choices.
+
+## Case studies
+
+- A case study is an item of the kind `case`: `id`, `title`, `summary` and `sections` (`title`, and `text` or `items`). Its 4 to 6 questions name it in `case`.
+- The scenario is shown as tabs above each of its questions (`js/cases.js`). In a mock exam a case study is one block at the end, and its questions count toward the weights of their domains.
+- Case study questions are practiced from the case study, not from skill or domain practice.
 
 ## Microcredentials
 

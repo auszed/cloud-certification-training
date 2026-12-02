@@ -122,6 +122,7 @@ def use(guide: dict):
     """Select a guide and hand this file's scenes to the shared renderer."""
     S.clear()
     S.update(guide)
+    mv.paint("aws")
     challenges = round(0.8 + STEP * len(guide["domains"][0]["tasks"][0]["skills"]) + 1)
     mv.SCENES = [(s_intro, 8), (s_rules, 12), (s_challenges, challenges), (s_services, 9), (s_outro, 9)]
     mv.TOTAL = sum(d for _, d in mv.SCENES)
