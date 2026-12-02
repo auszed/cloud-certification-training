@@ -44,19 +44,14 @@ App.views.home = function (el) {
   );
 };
 
-/** Open a certification's Today page (the router loads its content), or the picker with null. */
+/** Open a certification's Today page (the router loads its content). */
 App.chooseCert = function (id) {
-  location.hash = id ? `#/${App.slug(App.certById(id))}/home` : '#/';
+  location.hash = `#/${App.slug(App.certById(id))}/home`;
 };
-
-App.views.picker = el => App.certPicker(el);
-
-/** Order of the level groups on the picker. */
-App.CERT_LEVELS = ['Business', 'Foundational', 'Associate', 'Professional', 'Specialty', 'Microcredential'];
 
 /** Own-drawn badge: a hexagon for certifications, a circle for microcredentials, coloured by level. */
 App.certBadge = function (c) {
-  const label = c.name.replace(/^AWS (Certified )?| Demonstrated$/g, '').split(' - ')[0];
+  const label = c.badge || c.name.replace(App.cloudById(c.cloud).nameParts, '').split(' - ')[0];
   return App.h('span', { class: `cert-badge ${c.type} lv-${c.level.toLowerCase()}` }, label);
 };
 
@@ -84,23 +79,51 @@ App.certCard = function (c) {
       ? h('div', { class: 'row', style: 'align-items:center' },
           h('button', { class: 'btn primary', onclick: () => App.chooseCert(c.id) }, `Select ${c.code}`),
           h('span', { class: 'muted small' }, progress || 'Not started'))
-      : h('span', { class: 'badge' }, 'Planned'));
+      : h('div', { class: 'row small' }, h('span', { class: 'badge' }, 'Planned'),
+          h('a', { href: c.page, target: '_blank', rel: 'noopener' }, 'Official page')));
 };
 
-/** Home before a credential is chosen: the catalog grouped by level; choosing a ready one opens its simulator. */
-App.certPicker = function (el) {
-  const h = App.h, ready = App.certifications.filter(c => c.status === 'ready').length;
+/** One card of the cloud menu, in the colors of its cloud. */
+App.cloudCard = function (cloud) {
+  const h = App.h, certs = App.cloudCerts(cloud.id), ready = certs.filter(c => c.status === 'ready');
+  const started = ready.filter(c => App.certProgressText(c.id)).length;
+  return h('a', { class: 'card link accent stack cloud-card', 'data-cloud': cloud.id, href: `#/${cloud.id}` },
+    App.sprite(cloud.sprite, 80),
+    h('h2', { style: 'margin:0' }, cloud.name),
+    h('p', { class: 'small', style: 'margin:0' }, cloud.summary),
+    h('p', { class: 'muted small', style: 'margin:0' }, `${ready.length} of ${certs.length} ready${started ? `, ${started} started` : ''}`),
+    h('span', { class: 'btn primary' }, `Select ${cloud.name}`));
+};
+
+/** First page: choose a cloud. */
+App.views.clouds = function (el) {
+  const h = App.h;
+  App.append(el, h('section', { class: 'dialog stack' },
+    h('span', { class: 'tab' }, 'Select world'),
+    h('span', { class: 'kicker' }, 'Certification Simulation'),
+    h('h1', { style: 'margin:0' }, 'Choose your cloud'),
+    h('p', { class: 'muted', style: 'margin:0' }, 'Each cloud has its own certifications and role paths. You can change it at any time. Your progress in every cloud is kept.')),
+    h('div', { class: 'grid cert-grid' }, App.clouds.map(App.cloudCard)));
+};
+
+/** Certifications of the open cloud, grouped by level; choosing a ready one opens its simulator. */
+App.views.picker = function (el) {
+  const h = App.h, cloud = App.cloud(), certs = App.cloudCerts(cloud.id), ready = certs.filter(c => c.status === 'ready').length;
   App.append(el, h('section', { class: 'dialog stack' },
     h('span', { class: 'tab' }, 'Select player'),
-    h('span', { class: 'kicker' }, 'Certification Simulation'),
+    h('span', { class: 'kicker' }, cloud.fullName),
     h('h1', { style: 'margin:0' }, 'Choose your certification'),
-    h('p', { class: 'muted', style: 'margin:0' }, `${ready} of ${App.certifications.length} credentials are ready. Pick one to open its simulator (today plan, projects, exam, practice).`),
-    h('div', { class: 'row' }, h('a', { class: 'btn', href: '#/roles' }, App.role() ? 'Change my role' : 'Find my path by role'))),
+    h('p', { class: 'muted', style: 'margin:0' }, ready
+      ? `${ready} of ${certs.length} ${cloud.name} credentials are ready. Pick one to open its simulator (today plan, projects, exam, practice).`
+      : `${certs.length} ${cloud.name} certifications are planned. None is ready yet.`),
+    h('div', { class: 'row' },
+      h('a', { class: 'btn', href: `#/${cloud.id}/roles` }, App.role() ? 'Change my role' : 'Find my path by role'),
+      h('a', { class: 'btn ghost', href: '#/' }, 'Change cloud'))),
     App.role() ? h('section', { class: 'stack cert-group' },
       h('h2', { style: 'margin:0' }, `My path: ${App.role().name}`),
       h('div', { class: 'grid cert-grid' }, App.rolePath(App.role()).map(id => App.certCard(App.certById(id))))) : null,
-    App.CERT_LEVELS.map(level => {
-      const list = App.certifications.filter(c => c.level === level);
+    cloud.levels.map(level => {
+      const list = certs.filter(c => c.level === level);
       return list.length ? h('section', { class: 'stack cert-group' },
         h('h2', { style: 'margin:0' }, level === 'Microcredential' ? 'Microcredentials' : level),
         h('div', { class: 'grid cert-grid' }, list.map(App.certCard))) : null;
@@ -113,7 +136,7 @@ App.certBar = function () {
   return h('div', { class: 'cert-menu row' },
     h('span', { class: 'kicker' }, 'Certification'),
     h('strong', null, App.isMicro() ? cert.name : `${cert.code}: ${cert.name}`),
-    h('button', { class: 'btn small ghost', onclick: () => App.chooseCert(null) }, 'Change certification'));
+    h('button', { class: 'btn small ghost', onclick: () => App.go(`#/${cert.cloud}`) }, 'Change certification'));
 };
 
 /** Table of official key dates with a countdown. */

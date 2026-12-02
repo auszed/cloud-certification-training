@@ -10,6 +10,7 @@ App.clouds = [
     id: 'azure', name: 'Azure', fullName: 'Microsoft Azure', sprite: 'tower',
     summary: 'Azure, Fabric, AI and security certifications from Microsoft.',
     levels: ['Business', 'Fundamentals', 'Associate', 'Expert', 'Specialty'],
+    steps: { foundational: 'Fundamentals', professional: 'Expert or specialty' },
     nameParts: / (Associate|Expert|Specialty)$/g,
   },
   {
@@ -19,7 +20,7 @@ App.clouds = [
     nameParts: /^(Associate|Professional) /g,
   },
   {
-    id: 'databricks', name: 'Databricks', fullName: 'Databricks', sprite: 'furnace',
+    id: 'databricks', name: 'Databricks', fullName: 'Databricks', sprite: 'lakehouse',
     summary: 'Data engineering, analytics, machine learning and generative AI on Databricks.',
     levels: ['Associate', 'Professional'],
     nameParts: /^Databricks Certified | (Associate|Professional)$/g,

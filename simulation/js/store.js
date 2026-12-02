@@ -65,12 +65,15 @@ App.store = {
     this.send(this.CERT_KEY, id || null);
   },
 
-  /** The chosen job role id, shared by all credentials. */
-  role() { return localStorage.getItem(this.ROLE_KEY); },
+  /** Storage key of a cloud's role; AWS keeps the key from before there were other clouds. */
+  roleKey(cloud) { return cloud === 'aws' ? this.ROLE_KEY : `${this.ROLE_KEY}.${cloud}`; },
 
-  chooseRole(id) {
-    localStorage.setItem(this.ROLE_KEY, id);
-    this.send(this.ROLE_KEY, id);
+  /** The chosen job role id of a cloud, shared by its credentials. */
+  role(cloud) { return localStorage.getItem(this.roleKey(cloud)); },
+
+  chooseRole(cloud, id) {
+    localStorage.setItem(this.roleKey(cloud), id);
+    this.send(this.roleKey(cloud), id);
   },
 
   save() {
