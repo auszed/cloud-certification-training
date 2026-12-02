@@ -1,0 +1,179 @@
+# Product icons of Azure and Google Cloud: id | file in the official set | product | category
+# Azure: the part after "icon-service-" in Azure_Public_Service_Icons_V25.zip. Google Cloud: the start of the file name in core-products-icons.zip and category-icons.zip.
+# Google draws an own icon only for its main products. Every other product uses the icon of its category.
+
+az-virtual-machines | Virtual-Machine | Azure Virtual Machines | Compute
+az-vm-scale-sets | VM-Scale-Sets | Virtual Machine Scale Sets | Compute
+az-availability-sets | Availability-Sets | Availability sets | Compute
+az-disks | Disks | Azure managed disks | Compute
+az-compute-galleries | Azure-Compute-Galleries | Azure Compute Gallery | Compute
+az-batch | Batch-Accounts | Azure Batch | Compute
+az-functions | Function-Apps | Azure Functions | Compute
+az-app-service | App-Services | Azure App Service | Compute
+az-app-service-plan | App-Service-Plans | App Service plan | Compute
+az-static-web-apps | Static-Apps | Azure Static Web Apps | Compute
+az-virtual-desktop | Azure-Virtual-Desktop | Azure Virtual Desktop | Compute
+az-host-pools | Host-Pools | Host pool | Compute
+az-center-sap | Azure-Center-for-SAP | Azure Center for SAP solutions | Compute
+az-aks | Kubernetes-Services | Azure Kubernetes Service | Containers
+az-container-apps | Worker-Container-App | Azure Container Apps | Containers
+az-container-instances | Container-Instances | Azure Container Instances | Containers
+az-container-registry | Container-Registries | Azure Container Registry | Containers
+az-virtual-network | Virtual-Networks | Azure Virtual Network | Networking
+az-subnet | Subnet | Subnet | Networking
+az-network-interface | Network-Interfaces | Network interface | Networking
+az-nsg | Network-Security-Groups | Network security group | Networking
+az-asg | Application-Security-Groups | Application security group | Networking
+az-load-balancer | Load-Balancers | Azure Load Balancer | Networking
+az-application-gateway | Application-Gateways | Azure Application Gateway | Networking
+az-front-door | Front-Door-and-CDN-Profiles | Azure Front Door | Networking
+az-traffic-manager | Traffic-Manager-Profiles | Azure Traffic Manager | Networking
+az-waf | Web-Application-Firewall-Policies(WAF) | Azure Web Application Firewall | Networking
+az-firewall | Firewalls | Azure Firewall | Networking
+az-firewall-manager | Azure-Firewall-Manager | Azure Firewall Manager | Networking
+az-ddos-protection | DDoS-Protection-Plans | Azure DDoS Protection | Networking
+az-bastion | Bastions | Azure Bastion | Networking
+az-vpn-gateway | Virtual-Network-Gateways | Virtual network gateway | Networking
+az-local-network-gateway | Local-Network-Gateways | Local network gateway | Networking
+az-expressroute | ExpressRoute-Circuits | Azure ExpressRoute | Networking
+az-virtual-wan | Virtual-WANs | Azure Virtual WAN | Networking
+az-route-table | Route-Tables | Route table | Networking
+az-nat-gateway | NAT | Azure NAT Gateway | Networking
+az-public-ip | Public-IP-Addresses | Public IP address | Networking
+az-dns | DNS-Zones | Azure DNS | Networking
+az-dns-private-resolver | DNS-Private-Resolver | Azure DNS Private Resolver | Networking
+az-private-link | Private-Link | Azure Private Link | Networking
+az-private-endpoint | Private-Endpoints | Private endpoint | Networking
+az-network-watcher | Network-Watcher | Azure Network Watcher | Networking
+az-network-manager | Network-Managers | Azure Virtual Network Manager | Networking
+az-storage-account | Storage-Accounts | Storage account | Storage
+az-blob-storage | Blob-Block | Azure Blob Storage | Storage
+az-files | Azure-Fileshares | Azure Files | Storage
+az-file-sync | Storage-Sync-Services | Azure File Sync | Storage
+az-queue-storage | Storage-Queue | Azure Queue Storage | Storage
+az-table-storage | Table | Azure Table Storage | Storage
+az-netapp-files | Azure-NetApp-Files | Azure NetApp Files | Storage
+az-elastic-san | Elastic-SAN | Azure Elastic SAN | Storage
+az-data-box | Data-Box | Azure Data Box | Storage
+az-recovery-services | Recovery-Services-Vaults | Recovery Services vault | Storage
+az-backup-vault | Backup-Vault | Backup vault | Storage
+az-sql-database | SQL-Database | Azure SQL Database | Databases
+az-sql-managed-instance | SQL-Managed-Instance | Azure SQL Managed Instance | Databases
+az-sql-elastic-pool | SQL-Elastic-Pools | SQL elastic pool | Databases
+az-sql-vm | Azure-SQL-VM | SQL Server on Azure Virtual Machines | Databases
+az-cosmos-db | Azure-Cosmos-DB | Azure Cosmos DB | Databases
+az-documentdb | Azure-DocumentDB | Azure DocumentDB | Databases
+az-postgresql | Azure-Database-PostgreSQL-Server | Azure Database for PostgreSQL | Databases
+az-mysql | Azure-Database-MySQL-Server | Azure Database for MySQL | Databases
+az-managed-redis | Azure-Managed-Redis | Azure Managed Redis | Databases
+az-database-migration | Azure-Database-Migration-Services | Azure Database Migration Service | Databases
+az-databricks | Azure-Databricks | Azure Databricks | Analytics
+az-data-factory | Data-Factories | Azure Data Factory | Analytics
+az-synapse | Azure-Synapse-Analytics | Azure Synapse Analytics | Analytics
+az-event-hubs | Event-Hubs | Azure Event Hubs | Analytics
+az-stream-analytics | Stream-Analytics-Jobs | Azure Stream Analytics | Analytics
+az-data-explorer | Azure-Data-Explorer-Clusters | Azure Data Explorer | Analytics
+az-foundry | AI-Foundry | Microsoft Foundry | AI and machine learning
+az-foundry-agents | Foundry-Agent-Service | Foundry Agent Service | AI and machine learning
+az-foundry-models | Foundry-Models | Foundry Models | AI and machine learning
+az-foundry-iq | Azure-AI-Foundry-IQ | Foundry IQ | AI and machine learning
+az-foundry-control-plane | Foundry-Control-Plane | Foundry Control Plane | AI and machine learning
+az-openai | Azure-OpenAI | Azure OpenAI | AI and machine learning
+az-ai-search | Cognitive-Search | Azure AI Search | AI and machine learning
+az-machine-learning | Machine-Learning | Azure Machine Learning | AI and machine learning
+az-content-safety | Content-Safety | Azure AI Content Safety | AI and machine learning
+az-document-intelligence | Form-Recognizers | Azure Document Intelligence | AI and machine learning
+az-language | Language | Azure Language | AI and machine learning
+az-speech | Speech-Services | Azure Speech | AI and machine learning
+az-translator | Translator-Text | Azure Translator | AI and machine learning
+az-vision | Computer-Vision | Azure Vision | AI and machine learning
+az-video-indexer | Azure-Video-Indexer | Azure AI Video Indexer | AI and machine learning
+az-bot-service | Bot-Services | Azure AI Bot Service | AI and machine learning
+az-api-management | API-Management-Services | Azure API Management | Integration
+az-api-center | API-Center | Azure API Center | Integration
+az-event-grid | Event-Grid-Topics | Azure Event Grid | Integration
+az-service-bus | Azure-Service-Bus | Azure Service Bus | Integration
+az-logic-apps | Logic-Apps | Azure Logic Apps | Integration
+az-app-configuration | App-Configuration | Azure App Configuration | Integration
+az-notification-hubs | Notification-Hubs | Azure Notification Hubs | Integration
+az-signalr | SignalR | Azure SignalR Service | Integration
+az-iot-hub | IoT-Hub | Azure IoT Hub | Integration
+az-key-vault | Key-Vaults | Azure Key Vault | Security and identity
+az-defender-cloud | Microsoft-Defender-for-Cloud | Microsoft Defender for Cloud | Security and identity
+az-sentinel | Azure-Sentinel | Microsoft Sentinel | Security and identity
+az-conditional-access | Conditional-Access | Conditional Access | Security and identity
+az-mfa | Multi-Factor-Authentication | Multifactor authentication | Security and identity
+az-managed-identity | Entra-Managed-Identities | Managed identity | Security and identity
+az-app-registration | App-Registrations | App registration | Security and identity
+az-enterprise-app | Enterprise-Applications | Enterprise application | Security and identity
+az-users | Users | Microsoft Entra users | Security and identity
+az-groups | Groups | Microsoft Entra groups | Security and identity
+az-entra-roles | Entra-Identity-Roles-and-Administrators | Microsoft Entra roles | Security and identity
+az-pim | Entra-Privleged-Identity-Management | Privileged Identity Management | Security and identity
+az-identity-governance | Identity-Governance | Microsoft Entra ID Governance | Security and identity
+az-entra-id-protection | Entra-ID-Protection | Microsoft Entra ID Protection | Security and identity
+az-entra-connect | Entra-Connect | Microsoft Entra Connect | Security and identity
+az-entra-domain-services | Entra-Domain-Services | Microsoft Entra Domain Services | Security and identity
+az-external-id | External-Identities | Microsoft Entra External ID | Security and identity
+az-global-secure-access | Entra-Global-Secure-Access | Global Secure Access | Security and identity
+az-monitor | Monitor | Azure Monitor | Management
+az-log-analytics | Log-Analytics-Workspaces | Log Analytics workspace | Management
+az-application-insights | Application-Insights | Application Insights | Management
+az-alerts | Alerts | Azure Monitor alerts | Management
+az-managed-grafana | Azure-Managed-Grafana | Azure Managed Grafana | Management
+az-policy | Policy | Azure Policy | Management
+az-management-groups | Management-Groups | Management group | Management
+az-subscription | Subscriptions | Subscription | Management
+az-resource-group | Resource-Groups | Resource group | Management
+az-cost-management | Cost-Management | Microsoft Cost Management | Management
+az-advisor | Advisor | Azure Advisor | Management
+az-service-health | Service-Health | Azure Service Health | Management
+az-automation | Automation-Accounts | Azure Automation | Management
+az-arc | Azure-Arc | Azure Arc | Management
+az-lighthouse | Azure-Lighthouse | Azure Lighthouse | Management
+az-chaos-studio | Azure-Chaos-Studio | Azure Chaos Studio | Management
+az-migrate | Azure-Migrate | Azure Migrate | Management
+az-devops | Azure-DevOps | Azure DevOps | Developer tools
+az-load-testing | Azure-Load-Testing | Azure Load Testing | Developer tools
+az-dev-box | Microsoft-Dev-Box | Microsoft Dev Box | Developer tools
+az-deployment-environments | Azure-Deployment-Environments | Azure Deployment Environments | Developer tools
+
+gcp-compute-engine | ComputeEngine | Compute Engine | Compute
+gcp-cloud-run | CloudRun | Cloud Run | Compute
+gcp-ai-hypercomputer | AIHypercomputer | AI Hypercomputer | Compute
+gcp-gke | GKE | Google Kubernetes Engine | Containers
+gcp-distributed-cloud | DistributedCloud | Google Distributed Cloud | Hybrid and multicloud
+gcp-cloud-storage | Cloud_Storage | Cloud Storage | Storage
+gcp-hyperdisk | Hyperdisk | Hyperdisk | Storage
+gcp-alloydb | AlloyDB | AlloyDB for PostgreSQL | Databases
+gcp-cloud-sql | CloudSQL | Cloud SQL | Databases
+gcp-spanner | CloudSpanner | Spanner | Databases
+gcp-bigquery | BigQuery | BigQuery | Analytics
+gcp-looker | Looker | Looker | Analytics
+gcp-vertex-ai | VertexAI | Vertex AI | AI and machine learning
+gcp-apigee | Apigee | Apigee | Integration
+gcp-scc | SecurityCommandCenter | Security Command Center | Security and identity
+gcp-secops | SecOps | Google Security Operations | Security and identity
+gcp-threat-intelligence | ThreatIntelligence | Google Threat Intelligence | Security and identity
+gcp-mandiant | Mandiant | Mandiant | Security and identity
+gcp-c-compute | Compute | Compute product | Compute
+gcp-c-serverless | ServerlessComputing | Serverless product | Compute
+gcp-c-containers | Containers | Containers product | Containers
+gcp-c-networking | Networking | Networking product | Networking
+gcp-c-storage | Storage | Storage product | Storage
+gcp-c-databases | Databases | Database product | Databases
+gcp-c-analytics | DataAnalytics | Data analytics product | Analytics
+gcp-c-bi | BusinessIntelligence | Business intelligence product | Analytics
+gcp-c-ai | AIMachineLearning | AI and machine learning product | AI and machine learning
+gcp-c-agents | Agents | Agents product | AI and machine learning
+gcp-c-integration | IntegrationServices | Integration product | Integration
+gcp-c-security | SecurityIdentity | Security and identity product | Security and identity
+gcp-c-management | ManagementTools | Management product | Management
+gcp-c-observability | Observability | Observability product | Management
+gcp-c-operations | Operations | Operations product | Management
+gcp-c-migration | Migration | Migration product | Management
+gcp-c-hybrid | HybridMulticloud | Hybrid and multicloud product | Hybrid and multicloud
+gcp-c-developer | Developer_Tools | Developer tool | Developer tools
+gcp-c-devops | DevOps | DevOps product | Developer tools
+gcp-c-collaboration | Collaboration | Google Workspace product | Collaboration
+gcp-c-web-mobile | WebMobile | Web and mobile product | Developer tools
