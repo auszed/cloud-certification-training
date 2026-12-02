@@ -10,12 +10,12 @@ An offline study and exam simulator for AWS certifications. It runs locally: a s
 | Developer - Associate (DVA-C03) | 288 | 35 |
 | Solutions Architect - Associate (SAA-C03) | 386 | 44 |
 | CloudOps Engineer - Associate (SOA-C03) | 242 | 34 |
-| Data Engineer - Associate (DEA-C01) | 480 | 58 planned |
-| AI Business Strategist (AIB-C01) | 232 | 34 planned |
-| Solutions Architect - Professional (SAP-C03) | 460 | 74 planned |
-| DevOps Engineer - Professional (DOP-C02) | 324 | 56 planned |
-| Generative AI Developer - Professional (AIP-C01) | 392 | 70 planned |
-| Security - Specialty (SCS-C03) | 281 | 50 planned |
+| Data Engineer - Associate (DEA-C01) | 480 | 58 |
+| AI Business Strategist (AIB-C01) | 232 | 34 |
+| Solutions Architect - Professional (SAP-C03) | 460 | 74 |
+| DevOps Engineer - Professional (DOP-C02) | 324 | 56 |
+| Generative AI Developer - Professional (AIP-C01) | 392 | 70 |
+| Security - Specialty (SCS-C03) | 281 | 50 |
 
 Pages:
 - **Overview**: the exam in short, with a 2-minute video
