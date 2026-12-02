@@ -1,7 +1,7 @@
 # /// script
 # requires-python = ">=3.12"
 # ///
-"""Check that every AWS docs link in the content exists (needs internet). Run: uv run tools/check_refs.py
+"""Check that every official link in the content exists (needs internet). Run: uv run tools/check_refs.py
 
 docs.aws.amazon.com answers 200 even for missing .html pages, so each link is checked through its .md twin.
 Some missing pages answer 200 there too, with an HTML error page instead of Markdown.
@@ -17,19 +17,22 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent / "data"
 
 
+HOSTS = r"(?:docs\.)?aws\.amazon\.com|learn\.microsoft\.com|(?:docs\.)?cloud\.google\.com|(?:docs|www)\.databricks\.com"
+
+
 def links():
-    """AWS links in every JSON column of content.db."""
+    """Links to the clouds' sites in every JSON column of content.db."""
     con = sqlite3.connect(f"file:{(ROOT / 'content.db').as_posix()}?mode=ro", uri=True)
     sql = " UNION ALL ".join(f"SELECT json FROM {t}" for t in ["certifications", "roles", "guides", "questions", "items"])
     found = set()
     for (text,) in con.execute(sql):
-        found.update(re.findall(r'"(https://(?:docs\.)?aws\.amazon\.com/[^"#?]+)', text))
+        found.update(re.findall(rf'"(https://(?:{HOSTS})/[^"#?]+)', text))
     return sorted(found)
 
 
 def status(url):
     probe = url[:-5] + ".md" if url.startswith("https://docs.aws.amazon.com/") and url.endswith(".html") else url
-    req = urllib.request.Request(probe, method="GET", headers={"User-Agent": "mla-sim-linkcheck"})
+    req = urllib.request.Request(probe, method="GET", headers={"User-Agent": "linkcheck"})
     try:
         with urllib.request.urlopen(req, timeout=20) as resp:
             missing = probe.endswith(".md") and resp.read(200).lstrip()[:5].lower() == b"<!doc"

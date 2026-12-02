@@ -104,7 +104,11 @@ pub fn catalog(conn: &Connection) -> rusqlite::Result<Value> {
     }))
 }
 
-/// Everything one credential needs: its guide, questions and items, with shared items first.
+/// One kind of item of a credential, after the items its cloud shares: cert '' for AWS, the cloud id for the others.
+const ITEMS_SQL: &str = "SELECT json FROM items WHERE kind = ?1 AND cert IN (?2,
+    (SELECT REPLACE(json_extract(json, '$.cloud'), 'aws', '') FROM certifications WHERE id = ?2)) ORDER BY cert = ?2, pos";
+
+/// Everything one credential needs: its guide, questions and items.
 pub fn content(conn: &Connection, cert: &str) -> rusqlite::Result<Value> {
     let guide: Option<String> = conn
         .query_row("SELECT json FROM guides WHERE cert = ?1", [cert], |r| r.get(0))
@@ -116,8 +120,7 @@ pub fn content(conn: &Connection, cert: &str) -> rusqlite::Result<Value> {
         json_rows(conn, "SELECT json FROM questions WHERE cert = ?1 ORDER BY pos", [cert])?.into(),
     );
     for (kind, key) in KINDS {
-        let sql = "SELECT json FROM items WHERE kind = ?1 AND cert IN ('', ?2) ORDER BY cert <> '', pos";
-        out.insert(key.into(), json_rows(conn, sql, [kind, cert])?.into());
+        out.insert(key.into(), json_rows(conn, ITEMS_SQL, [kind, cert])?.into());
     }
     Ok(Value::Object(out))
 }

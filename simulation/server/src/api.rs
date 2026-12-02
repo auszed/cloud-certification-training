@@ -100,8 +100,8 @@ mod tests {
         let app = test_app();
         let (_, _, body) = call(&app, get("/api/catalog")).await;
         let cat: Value = serde_json::from_slice(&body).unwrap();
-        assert_eq!(cat["certifications"].as_array().unwrap().len(), 22);
-        assert_eq!(cat["roles"].as_array().unwrap().len(), 30);
+        assert_eq!(cat["certifications"].as_array().unwrap().len(), 71);
+        assert_eq!(cat["roles"].as_array().unwrap().len(), 59);
         for (cert, n) in [("mla-c02", 491), ("cloud-practitioner", 352), ("ai-practitioner", 276)] {
             let (status, _, body) = call(&app, get(&format!("/api/content/{cert}"))).await;
             let c: Value = serde_json::from_slice(&body).unwrap();
@@ -109,7 +109,16 @@ mod tests {
             assert_eq!(c["questions"].as_array().unwrap().len(), n, "{cert}");
             assert!(c["guide"].is_object(), "{cert} guide");
             assert!(c["labs"].as_array().unwrap().is_empty(), "{cert} labs");
+            assert!(!c["library"].as_array().unwrap().is_empty(), "{cert} library");
         }
+    }
+
+    #[tokio::test]
+    async fn other_clouds_do_not_get_aws_pages() {
+        let (_, _, body) = call(&test_app(), get("/api/content/az-104")).await;
+        let c: Value = serde_json::from_slice(&body).unwrap();
+        assert!(c["library"].as_array().unwrap().is_empty());
+        assert!(c["visuals"].as_array().unwrap().is_empty());
     }
 
     #[tokio::test]

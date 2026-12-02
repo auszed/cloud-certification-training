@@ -55,14 +55,18 @@ def load_catalog(con):
             "addRoles": [("roles", rows(con, "SELECT json FROM roles ORDER BY pos"))]}
 
 
+# One kind of item of a credential, after the items its cloud shares (the same query as ITEMS_SQL in server/src/db.rs).
+ITEMS_SQL = """SELECT json FROM items WHERE kind = ?1 AND cert IN (?2,
+    (SELECT REPLACE(json_extract(json, '$.cloud'), 'aws', '') FROM certifications WHERE id = ?2)) ORDER BY cert = ?2, pos"""
+
+
 def load_cert(con, cid):
     """Return {function name: [(source, payload)]} for one credential, shared items included, in load order."""
     data = defaultdict(list)
     data["setGuide"].append(("guide", rows(con, "SELECT json FROM guides WHERE cert = ?", cid)[0]))
     data["addQuestions"].append(("questions", rows(con, "SELECT json FROM questions WHERE cert = ? ORDER BY pos", cid)))
     for kind, fn in KINDS.items():
-        sql = "SELECT json FROM items WHERE kind = ? AND cert IN ('', ?) ORDER BY cert <> '', pos"
-        data[fn].append((kind, rows(con, sql, kind, cid)))
+        data[fn].append((kind, rows(con, ITEMS_SQL, kind, cid)))
     return data
 
 
@@ -623,4 +627,5 @@ def validate_cert(cid, data, strict):
           + (f", not covered: {' '.join(missing)}" if missing else ""))
 
 
-main()
+if __name__ == "__main__":
+    main()

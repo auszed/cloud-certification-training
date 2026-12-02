@@ -1,8 +1,12 @@
 """Open the site in headless Chrome from disk and content.db: no server, empty progress."""
 import json
 import mimetypes
+import sys
 
 import pj
+
+sys.path.insert(0, str(pj.SITE / "tools"))
+import validate  # noqa: E402
 
 ITEMS = {"visuals": "visual", "library": "library", "lessons": "lesson", "explainers": "explainer",
          "explainerStubs": "explainer_stub", "projects": "project", "projectStubs": "project_stub", "labs": "lab"}
@@ -13,7 +17,7 @@ def content(cert):
     out = {"guide": json.loads(c.execute("SELECT json FROM guides WHERE cert=?", (cert,)).fetchone()[0]),
            "questions": [json.loads(j) for (j,) in c.execute("SELECT json FROM questions WHERE cert=? ORDER BY pos", (cert,))]}
     for key, kind in ITEMS.items():
-        rows = c.execute("SELECT json FROM items WHERE kind=? AND cert IN ('', ?) ORDER BY cert <> '', pos", (kind, cert))
+        rows = c.execute(validate.ITEMS_SQL, (kind, cert))
         out[key] = [json.loads(j) for (j,) in rows]
     return out
 

@@ -6,7 +6,6 @@ Writes <name>.lab.js, <name>.vis.js and <name>.q.js beside each source.
 import json
 import re
 import sys
-import types
 from pathlib import Path
 
 import pj
@@ -18,10 +17,8 @@ PREFIX = {"mc-serverless": "srv", "mc-application-networking": "net", "mc-incide
           "mc-securing-agent-identities": "sai", "mc-databases-for-agentic-ai": "dba", "mc-data-streaming": "str",
           "mc-data-lakehouse": "lak", "mc-data-visualization": "viz", "mc-mlops": "mlo"}
 
-VALIDATOR = pj.SITE / "tools" / "validate.py"
-validate = types.ModuleType("validate")
-validate.__file__ = str(VALIDATOR)
-exec(compile(VALIDATOR.read_text(encoding="utf-8").rstrip().removesuffix("main()"), str(VALIDATOR), "exec"), validate.__dict__)
+sys.path.insert(0, str(pj.SITE / "tools"))
+import validate  # noqa: E402
 
 TASK = {"fix", "ok", "bad", "hint", "why"}
 REAL = {"do": "steps", "see": "verify", "del": "cleanup"}

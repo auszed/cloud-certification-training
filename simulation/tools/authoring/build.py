@@ -4,7 +4,6 @@ Usage: uv run --no-project --with playwright build.py <cert> <file.pj>... [--sho
 """
 import json
 import sys
-import types
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
@@ -12,11 +11,8 @@ from playwright.sync_api import sync_playwright
 import pj
 from site_page import open_page
 
-# validate.py runs main() on import, so load its functions without that last call.
-VALIDATOR = pj.SITE / "tools" / "validate.py"
-validate = types.ModuleType("validate")
-validate.__file__ = str(VALIDATOR)
-exec(compile(VALIDATOR.read_text(encoding="utf-8").rstrip().removesuffix("main()"), str(VALIDATOR), "exec"), validate.__dict__)
+sys.path.insert(0, str(pj.SITE / "tools"))
+import validate  # noqa: E402
 
 def lint(p, ctx):
     """The site validator's own project rules, plus text lengths, counts and unused blocks."""
