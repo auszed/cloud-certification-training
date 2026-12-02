@@ -1,9 +1,11 @@
 """Planned certifications and role paths of Azure, Google Cloud and Databricks. Rows already in content.db are kept as they are there.
 
 Names, codes and pages were read on the official certification pages on 2026-12-02; summaries and paths are our own words.
-Usage: uv run --no-project clouds.py    import the catalog and the roles into content.db
+Usage: uv run --no-project clouds.py               import the catalog and the roles into content.db
+       uv run --no-project clouds.py ready <id>    release a finished certification (needs its video and a code)
 """
 import json
+import sys
 
 import pj
 from micro import load
@@ -144,6 +146,16 @@ def merged(table, new):
     return kept + [r for r in new if r["id"] not in ids]
 
 
+def release(cid):
+    """Set the row of a certification to ready, with its video."""
+    rows = [json.loads(j) for (j,) in pj.db().execute("SELECT json FROM certifications ORDER BY pos")]
+    row = next(r for r in rows if r["id"] == cid)
+    media = {"video": f"video/{cid}-explainer.mp4", "poster": f"video/{cid}-explainer.jpg"}
+    assert row["code"] and all((pj.SITE / f).is_file() for f in media.values()), media
+    row.update(status="ready", **media)
+    load("", "certifications", "addCertifications", rows)
+
+
 def main():
     certs, paths = planned(), roles()
     unused = {c["id"] for c in certs} - {i for r in paths for s in r["steps"] for i in s["items"]}
@@ -153,4 +165,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    release(sys.argv[2]) if sys.argv[1:2] == ["ready"] else main()

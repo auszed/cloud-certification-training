@@ -7,7 +7,7 @@ You choose a cloud first, then a role or a certification. Each cloud has its own
 | Cloud | Ready | Planned |
 |---|---|---|
 | AWS | 12 certifications, 10 microcredentials | |
-| Azure | | 26 certifications |
+| Azure | 1 certification | 25 certifications |
 | Google Cloud | | 15 certifications |
 | Databricks | | 8 certifications |
 
@@ -42,6 +42,12 @@ The AWS microcredentials are hands-on labs without multiple-choice questions, so
 | Data Lakehouse | 7 | 7 |
 | Data Visualization | 7 | 7 |
 | MLOps | 7 | 7 |
+
+## Azure content
+
+| Certification | Questions | Projects |
+|---|---|---|
+| Azure Solutions Architect Expert (AZ-305) | 270, with 5 case studies | 43 |
 
 ## Pages
 
@@ -96,4 +102,4 @@ cargo test --release --manifest-path server/Cargo.toml
 - `simulation/docs/certifications.md`: clouds, and adding a certification or microcredential
 - `simulation/docs/projects.md`: project format and rules
 - `simulation/docs/explainers.md`: explainer format
-- `simulation/tools/authoring/`: writing guides for projects (`GUIDE.md`) and labs (`LABS.md`), with their tools
+- `simulation/tools/authoring/`: writing guides for projects (`GUIDE.md`), labs (`LABS.md`) and questions (`BANK.md`), with their tools

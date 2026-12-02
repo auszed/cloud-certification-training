@@ -5,10 +5,12 @@
 
 docs.aws.amazon.com answers 200 even for missing .html pages, so each link is checked through its .md twin.
 Some missing pages answer 200 there too, with an HTML error page instead of Markdown.
+Microsoft Learn limits requests (429), so those links wait and try again.
 """
 import json
 import re
 import sqlite3
+import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -30,7 +32,7 @@ def links():
     return sorted(found)
 
 
-def status(url):
+def status(url, tries=8):
     probe = url[:-5] + ".md" if url.startswith("https://docs.aws.amazon.com/") and url.endswith(".html") else url
     req = urllib.request.Request(probe, method="GET", headers={"User-Agent": "linkcheck"})
     try:
@@ -38,6 +40,9 @@ def status(url):
             missing = probe.endswith(".md") and resp.read(200).lstrip()[:5].lower() == b"<!doc"
             return url, "no such page" if missing else resp.status
     except urllib.error.HTTPError as e:
+        if e.code == 429 and tries:
+            time.sleep(int(e.headers.get("Retry-After") or 15))
+            return status(url, tries - 1)
         return url, e.code
     except urllib.error.URLError as e:
         return url, str(e.reason)
