@@ -50,6 +50,7 @@ fn store(tx: &Transaction, cert: &str, name: &str, value: &Value, mut pos: i64) 
         "addProjects" => "project",
         "addProjectStubs" => "project_stub",
         "addLabs" => "lab",
+        "addCases" => "case",
         other => return Err(format!("unknown content function {other}").into()),
     };
     for item in list(value) {

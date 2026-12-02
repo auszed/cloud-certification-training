@@ -144,7 +144,7 @@ App.weakSkillQuestions = function (count) {
   const ranked = App.shuffle(Object.keys(App.skills)).sort((a, b) => score(a) - score(b));
   const skills = [], questions = [];
   for (const id of ranked) {
-    const qs = App.questions.filter(q => q.skill === id);
+    const qs = App.filterQuestions({ skill: id });
     if (!qs.length) continue;
     skills.push(id);
     questions.push(...qs);

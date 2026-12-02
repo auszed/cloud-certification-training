@@ -17,7 +17,7 @@ App.views.overview = function (el) {
     h('div', { class: 'card' }, h('ul', { class: 'clean' }, g.validates.map(v => h('li', null, v)))),
     h('h2', null, 'Format'), App.formatCards(),
     h('h2', null, 'Domains'), h('div', { class: 'card' }, App.domainWeights()),
-    h('h2', null, 'Key dates'), App.datesTable(),
+    g.dates.length > 0 && [h('h2', null, 'Key dates'), App.datesTable()],
     h('p', null, h('a', { class: 'btn', href: App.certHash('info') }, 'All exam facts'), ' ',
       h('a', { class: 'btn primary', href: App.certHash('home') }, 'Start studying')));
 };

@@ -14,7 +14,10 @@ ROOT = Path(__file__).resolve().parent.parent / "data"
 DB = ROOT / "content.db"
 # items.kind in content.db -> the content function the front end calls with that list
 KINDS = {"visual": "addVisuals", "library": "addLibrary", "lesson": "addLessons", "explainer": "addExplainers",
-         "explainer_stub": "addExplainerStubs", "project": "addProjects", "project_stub": "addProjectStubs", "lab": "addLabs"}
+         "explainer_stub": "addExplainerStubs", "project": "addProjects", "project_stub": "addProjectStubs", "lab": "addLabs", "case": "addCases"}
+# Official documentation of each cloud; every fact links there.
+DOCS = {"aws": ("https://docs.aws.amazon.com/",), "azure": ("https://learn.microsoft.com/en-us/",),
+        "gcp": ("https://docs.cloud.google.com/", "https://cloud.google.com/"), "databricks": ("https://docs.databricks.com/",)}
 # Question bank target per domain, by certification; certifications without targets only get the per-skill check.
 TARGETS = {"mla-c02": {1: 120, 2: 104, 3: 104, 4: 104}}
 GUIDE_FIELDS = ["exam", "code", "domains", "formats", "scale", "outOfScope"]
@@ -154,8 +157,10 @@ def check_question(q, ctx):
         if lib not in ctx["library"]:
             err(where, f"unknown library id {lib}")
     for r in q["refs"]:
-        if not r.startswith(("https://docs.aws.amazon.com/", "https://aws.amazon.com/")):
-            warn(where, f"ref not an AWS URL: {r}")
+        if not r.startswith(ctx["docs"] + ("https://aws.amazon.com/",) * (ctx["docs"] == DOCS["aws"])):
+            warn(where, f"ref is not an official URL: {r}")
+    if q.get("case") and q["case"] not in ctx["cases"]:
+        err(where, f"unknown case study {q['case']}")
     correct_text = " ".join(q["options"][i] for i in ans if 0 <= i < n)
     for name, pat in ctx["oos"]:
         if pat.search(correct_text):
@@ -274,8 +279,8 @@ def check_explainer(e, ctx, widgets, sprites):
         if lid not in ctx["library"]:
             err(where, f"unknown library id {lid}")
     for u in e["refs"]:
-        if not u.startswith("https://docs.aws.amazon.com/"):
-            err(where, f"ref is not an AWS docs link: {u}")
+        if not u.startswith(ctx["docs"]):
+            err(where, f"ref is not an official docs link: {u}")
 
 
 SCENE_KINDS = ["scenario", "what", "how", "action", "features", "when", "recap"]
@@ -374,8 +379,22 @@ def check_project(p, ctx, explainers):
         if link.get("to") not in explainers or link.get("kind") not in {"needs", "vs", "next"}:
             err(f"{where} links", f"bad link {link}")
     for u in p.get("refs", []):
-        if not u.startswith("https://docs.aws.amazon.com/"):
-            err(where, f"ref is not an AWS docs link: {u}")
+        if not u.startswith(ctx["docs"]):
+            err(where, f"ref is not an official docs link: {u}")
+
+
+def check_case(c, questions):
+    """A case study: titled sections with content, and 4 to 6 questions."""
+    where = f"case study {c.get('id')}"
+    for field in ["title", "summary", "sections"]:
+        if not c.get(field):
+            err(where, f"missing {field}")
+    for s in c.get("sections", []):
+        if not s.get("title") or not (s.get("text") or s.get("items")):
+            err(where, "every section needs a title and text or items")
+    n = sum(q.get("case") == c["id"] for q in questions)
+    if not 4 <= n <= 6:
+        err(where, f"{n} questions (4-6)")
 
 
 def check_lab(lab, ctx):
@@ -424,7 +443,7 @@ def check_lab(lab, ctx):
 
 def report(questions, ctx, strict, targets):
     by_domain = Counter(ctx["skills"][q["skill"]]["domain"] for q in questions)
-    by_skill = Counter(q["skill"] for q in questions)
+    by_skill = Counter(q["skill"] for q in questions if not q.get("case"))
     print(f"\nQuestions: {len(questions)}  (multi-response {sum(q['type'] == 'multi' for q in questions)})")
     for d in sorted({sk["domain"] for sk in ctx["skills"].values()}):
         print(f"  Domain {d}: {by_domain[d]:4d}" + (f" / {targets[d]}" if d in targets else ""))
@@ -514,13 +533,15 @@ def main():
     only = sys.argv[sys.argv.index("--cert") + 1] if "--cert" in sys.argv else None
     con = connect()
     lists = cert_ids(con)
-    check_catalog(load_catalog(con), lists)
+    catalog = load_catalog(con)
+    check_catalog(catalog, lists)
+    clouds = {c["id"]: c["cloud"] for c in catalog["addCertifications"][0][1]}
     for cid in lists:
         if only and cid != only:
             continue
         CERT = f"[{cid}] "
         print(f"\n== {cid} ==")
-        validate_cert(cid, load_cert(con, cid), strict)
+        validate_cert(cid, load_cert(con, cid), strict, clouds[cid])
         CERT = ""
     for line in warnings + errors:
         print(line)
@@ -528,7 +549,7 @@ def main():
     sys.exit(1 if errors else 0)
 
 
-def validate_cert(cid, data, strict):
+def validate_cert(cid, data, strict, cloud):
     """All content checks for one certification's content."""
     guide = data["setGuide"][0][1]
     for field in MICRO_FIELDS if "lab" in guide else GUIDE_FIELDS:
@@ -537,7 +558,10 @@ def validate_cert(cid, data, strict):
     skills = {s["id"]: {**s, "domain": d["id"]} for d in guide["domains"] for t in d["tasks"] for s in t["skills"]}
     visuals = {v["id"]: v for _, vs in data["addVisuals"] for v in vs}
     library = {e["id"]: e for _, es in data["addLibrary"] for e in es}
-    ctx = {"skills": skills, "visuals": visuals, "library": library, "oos": out_of_scope_patterns(guide), "icons": product_icons(), "tracks": guide.get("tracks", {})}
+    ctx = {"skills": skills, "visuals": visuals, "library": library, "oos": out_of_scope_patterns(guide), "icons": product_icons(), "tracks": guide.get("tracks", {}),
+           "docs": DOCS[cloud], "cases": {c["id"] for _, cs in data["addCases"] for c in cs}}
+    if "scale" in guide and round(sum(d["weight"] for d in guide["domains"]), 3) != 100:
+        err("guide", "domain weights do not add up to 100")
     for e in library.values():
         if e.get("icon") and e["icon"] not in ctx["icons"]:
             err(f"library {e['id']}", f"unknown icon {e['icon']}")
@@ -566,6 +590,8 @@ def validate_cert(cid, data, strict):
         if c > 1:
             err(qid, f"id used {c} times")
     near_duplicates(questions)
+    for c in [c for _, cs in data["addCases"] for c in cs]:
+        check_case(c, questions)
 
     lesson_ids = Counter()
     for f, ls in data["addLessons"]:
@@ -618,6 +644,8 @@ def validate_cert(cid, data, strict):
     missing = sorted(set(skills) - planned, key=lambda s: [int(x) for x in s.split(".")])
 
     report(questions, ctx, strict, TARGETS.get(cid, {}))
+    if ctx["cases"]:
+        print(f"Case studies: {len(ctx['cases'])} ({sum(bool(q.get('case')) for q in questions)} questions)")
     print(f"Visuals: {len(visuals)}  Library: {len(library)}  Lessons: {len(lesson_ids)} "
           f"(exercises {sum(len(l['exercises']) for _, ls in data['addLessons'] for l in ls)})  "
           f"Explainers: {len(explainer_ids) - len(stubs)} + {len(stubs)} planned (steps {sum(len(s['steps']) for _, es in data['addExplainers'] for e in es for s in e['sections'])})  "

@@ -31,7 +31,7 @@ App.views.results = function (el, params) {
       kpi(s.items.filter(r => r.flagged).length, 'Flagged')),
     h('h2', null, 'Performance by domain'),
     App.domainClassTable(s.items),
-    h('p', { class: 'muted small' }, `As on the real score report, a section "Meets competencies" at 70% or more. Scoring is compensatory: only the overall score decides pass or fail. The scaled score is an estimate, because ${App.cloud().name} does not publish its scaling.`),
+    h('p', { class: 'muted small' }, `${App.cloud().report} Only the overall score decides pass or fail. The scaled score is an estimate, because ${App.cloud().name} does not publish its scaling.`),
     App.recommendBlock(s.items.filter(r => !r.ok).map(r => App.byId[r.q].skill)),
     h('h2', null, 'Review your answers'),
     bar, list);
@@ -61,7 +61,7 @@ App.domainClassTable = function (items) {
       const c = rs.filter(r => r.ok).length, p = App.pct(c, rs.length), meets = p >= 70;
       return h('tr', null,
         h('td', null, h('span', { class: `badge d${d.id}` }, `D${d.id}`), ' ', d.name),
-        h('td', null, `${d.weight}%`),
+        h('td', null, App.weightText(d)),
         h('td', null, `${p}% (${c}/${rs.length})`),
         h('td', null, h('span', { class: `badge ${meets ? 'ok' : 'bad'}` }, meets ? 'Meets competencies' : 'Needs improvement')),
         h('td', null, h('div', { class: `bar ${meets ? 'ok' : 'bad'}` }, h('span', { style: `width:${p}%` }))));
@@ -77,6 +77,7 @@ App.examReviewItem = function (s, r, i) {
       h('span', { class: `badge ${r.ok ? 'ok' : 'bad'}` }, `Q${i + 1} ${status}`), ' ',
       r.flagged && h('span', { class: 'badge multi' }, 'Flagged'), ' ',
       App.snippet(q.question, 120)),
+    App.casePanel(q),
     App.questionTags(q),
     h('div', { class: 'q-stem' }, App.rich(q.question)),
     App.optionList(q, order, r.sel, true, () => {}),

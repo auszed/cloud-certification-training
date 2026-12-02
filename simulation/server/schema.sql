@@ -13,7 +13,7 @@ CREATE TABLE questions(
   json TEXT NOT NULL
 );
 CREATE INDEX questions_cert_skill ON questions(cert, skill);
--- kind: visual, library, lesson, explainer, explainer_stub, project, project_stub, lab. Shared by all credentials of a cloud: cert '' for AWS, else the cloud id (azure, gcp, databricks).
+-- kind: visual, library, lesson, explainer, explainer_stub, project, project_stub, lab, case (the scenario of a case study; its questions name it in "case"). Shared by all credentials of a cloud: cert '' for AWS, else the cloud id (azure, gcp, databricks).
 CREATE TABLE items(
   cert TEXT NOT NULL,
   kind TEXT NOT NULL,

@@ -5,6 +5,7 @@ App.clouds = [
     summary: 'Cloud, AI, data and security certifications, and hands-on microcredentials.',
     levels: ['Business', 'Foundational', 'Associate', 'Professional', 'Specialty', 'Microcredential'],
     nameParts: /^AWS (Certified )?| Demonstrated$/g,
+    report: 'As on the real score report, a section "Meets competencies" at 70% or more. Scoring is compensatory.',
     docs: 'https://docs.aws.amazon.com/', training: 'AWS Skill Builder', practice: 'take the AWS Certification Official Practice Exam on Skill Builder',
   },
   {
@@ -13,6 +14,7 @@ App.clouds = [
     levels: ['Business', 'Fundamentals', 'Associate', 'Expert', 'Specialty'],
     steps: { foundational: 'Fundamentals', professional: 'Expert or specialty' },
     nameParts: / (Associate|Expert|Specialty)$/g,
+    report: 'The real score report shows a bar per skill area, without percentages. Here an area "Meets competencies" at 70% or more, which is our own limit.',
     docs: 'https://learn.microsoft.com/en-us/', training: 'Microsoft Learn', practice: 'take the free practice assessment on Microsoft Learn',
   },
   {

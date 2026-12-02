@@ -11,7 +11,10 @@ App.startPractice = function (questions, mode, count, unseenFirst = true) {
   const seen = App.seenIds();
   let list = App.shuffle(questions);
   if (unseenFirst) list = [...list.filter(q => !seen.has(q.id)), ...list.filter(q => seen.has(q.id))];
-  const ids = list.slice(0, count || list.length).map(q => q.id);
+  App.runPractice(list.slice(0, count || list.length).map(q => q.id), mode);
+};
+
+App.runPractice = function (ids, mode) {
   App.store.data.activePractice = { mode, ids, index: 0, results: [], orders: {}, finished: false };
   App.store.save();
   App.go('#/practice/run');
@@ -50,7 +53,7 @@ App.practiceSetup = function (el) {
         h('option', { value: '' }, 'All domains'), g.domains.map(d => h('option', { value: d.id }, `Domain ${d.id}: ${d.name}`))),
       taskSel),
     h('div', { class: 'row' },
-      h('label', { class: 'inline' }, h('input', { type: 'checkbox', onchange: e => { f.newOnly = e.target.checked; update(); } }), `${App.newLabel()} skills only`),
+      App.questions.some(q => q.isNew) && h('label', { class: 'inline' }, h('input', { type: 'checkbox', onchange: e => { f.newOnly = e.target.checked; update(); } }), `${App.newLabel()} skills only`),
       h('label', { class: 'inline' }, h('input', { type: 'checkbox', checked: true, onchange: e => { f.unseenFirst = e.target.checked; } }), 'Unseen questions first'),
       h('label', { class: 'inline' }, 'Questions',
         h('select', { onchange: e => { f.count = Number(e.target.value); } },
@@ -58,7 +61,8 @@ App.practiceSetup = function (el) {
     info,
     h('div', { class: 'row' },
       h('button', { class: 'btn primary', onclick: () => App.startPractice(App.filterQuestions(f), 'practice', f.count, f.unseenFirst) }, 'Start practice'),
-      h('a', { class: 'btn', href: '#/missed' }, `Missed questions (${Object.keys(App.store.data.missed).length})`))));
+      h('a', { class: 'btn', href: '#/missed' }, `Missed questions (${Object.keys(App.store.data.missed).length})`))),
+    App.caseCards());
 };
 
 App.practiceRun = function (el) {
@@ -94,6 +98,7 @@ App.practiceRun = function (el) {
 
   const render = () => {
     App.fill(card, 
+      App.casePanel(q),
       App.questionTags(q),
       h('div', { class: 'q-stem' }, App.rich(q.question)),
       App.optionList(q, order, sel, done, pick),
@@ -178,6 +183,7 @@ App.reviewItem = function (q, sel, order) {
   const h = App.h;
   return h('details', { class: 'card', style: 'margin-bottom:10px' },
     h('summary', null, App.snippet(q.question, 140)),
+    App.casePanel(q),
     App.questionTags(q),
     h('div', { class: 'q-stem' }, App.rich(q.question)),
     App.optionList(q, order, sel, true, () => {}),

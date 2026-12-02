@@ -12,6 +12,7 @@ window.App = {
   projects: [],
   projectStubs: [],
   labs: [],
+  cases: [],
   widgets: {},
   views: {},
   byId: {},
@@ -30,6 +31,7 @@ function addExplainerStubs(list) { App.explainerStubs.push(...list); }
 function addProjects(list) { App.projects.push(...list); }
 function addProjectStubs(list) { App.projectStubs.push(...list); }
 function addLabs(list) { App.labs.push(...list); }
+function addCases(list) { App.cases.push(...list); }
 function addCertifications(list) { App.certifications = list; }
 function addRoles(list) { App.roles = list; }
 
@@ -118,9 +120,12 @@ App.domainName = id => App.guide.domains.find(d => d.id === Number(id)).name;
 
 App.snippet = (text, n) => (text.length > n ? text.slice(0, n - 1) + '...' : text);
 
-/** Questions matching {domain, task, skill, newOnly}; empty fields match everything. */
+/** Share of the exam: the official range such as "25-30%" where the provider publishes one. */
+App.weightText = d => d.range || `${d.weight}%`;
+
+/** Questions matching {domain, task, skill, newOnly}; empty fields match everything. Case study questions stay with their case. */
 App.filterQuestions = function (f) {
-  return App.questions.filter(q =>
+  return App.questions.filter(q => !q.case &&
     (!f.domain || q.domain === Number(f.domain)) &&
     (!f.task || q.task === f.task) &&
     (!f.skill || q.skill === f.skill) &&

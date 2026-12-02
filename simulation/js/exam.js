@@ -8,7 +8,7 @@ App.views.exam = function (el, params) {
 /** Exam forms of the selected certification, from its guide: {standard, beta?}, each with label, count, minutes and note. */
 App.examPresets = () => Object.fromEntries(['standard', 'beta'].filter(k => App.guide.formats[k]).map(k => {
   const f = App.guide.formats[k];
-  return [k, { label: `${k[0].toUpperCase()}${k.slice(1)} exam`, count: f.questions, minutes: f.minutes, note: f.simNote }];
+  return [k, { label: `${k[0].toUpperCase()}${k.slice(1)} exam`, count: f.questions, minutes: f.minutes, cases: f.cases, note: f.simNote }];
 }));
 
 /** Order questions so that skills take turns: one question per skill in each round. */
@@ -20,8 +20,9 @@ function bySkillTurns(pool) {
   return out;
 }
 
-/** Pick question ids by domain weight (largest remainder): unseen questions first, spread evenly over the domain's skills. */
-App.sampleExam = function (count, domainIds) {
+/** Pick question ids by domain weight (largest remainder): unseen questions first, spread evenly over the domain's skills. Case studies come last, each in one piece. */
+App.sampleExam = function (count, domainIds, caseCount = 0) {
+  const block = App.pickCases(caseCount);
   const domains = App.guide.domains.filter(d => domainIds.includes(d.id));
   const total = domains.reduce((s, d) => s + d.weight, 0);
   const quotas = domains.map(d => ({ d, x: (count * d.weight) / total }));
@@ -30,17 +31,18 @@ App.sampleExam = function (count, domainIds) {
   [...quotas].sort((a, b) => (b.x - b.n) - (a.x - a.n)).slice(0, left).forEach(r => { r.n++; });
   const seen = App.seenIds(), picked = [], spare = [];
   quotas.forEach(r => {
-    const pool = App.questions.filter(q => q.domain === r.d.id);
+    r.n -= block.filter(q => q.domain === r.d.id).length;
+    const pool = App.filterQuestions({ domain: r.d.id });
     const ordered = [...bySkillTurns(pool.filter(q => !seen.has(q.id))), ...bySkillTurns(pool.filter(q => seen.has(q.id)))];
     picked.push(...ordered.slice(0, r.n));
     spare.push(...ordered.slice(r.n));
   });
-  picked.push(...App.shuffle(spare).slice(0, count - picked.length));
-  return App.shuffle(picked).map(q => q.id);
+  picked.push(...App.shuffle(spare).slice(0, count - block.length - picked.length));
+  return [...App.shuffle(picked), ...block].map(q => q.id);
 };
 
-App.startExam = function (preset, label, count, minutes, domainIds, showTags) {
-  const ids = App.sampleExam(count, domainIds);
+App.startExam = function (preset, label, count, minutes, domainIds, showTags, caseCount) {
+  const ids = App.sampleExam(count, domainIds, caseCount);
   App.store.data.activeExam = {
     id: `ex-${Date.now()}`, preset, label, ids, showTags,
     orders: Object.fromEntries(ids.map(id => [id, App.shuffle([...App.byId[id].options.keys()])])),
@@ -57,7 +59,7 @@ App.examSetup = function (el) {
   const custom = { count: 30, minutes: 60, domains: [...allDomains] };
   let showTags = true;
   App.append(el, h('h1', null, 'Exam simulation'),
-    h('p', { class: 'muted' }, `Questions are drawn by the official domain weights (${App.guide.domains.map(d => d.weight).join('/')}), unseen questions first and spread over the skills. No feedback until you submit. You can pause and continue later.`));
+    h('p', { class: 'muted' }, `Questions are drawn by the official domain weights (${App.guide.domains.map(d => d.range || d.weight).join('/')}), unseen questions first and spread over the skills. No feedback until you submit. You can pause and continue later.`));
   if (active) {
     App.append(el, h('div', { class: 'alert info row between' },
       h('span', null, `Exam in progress: ${active.label}, ${App.fmtTime(active.remaining)} left.`),
@@ -66,7 +68,7 @@ App.examSetup = function (el) {
         h('button', { class: 'btn danger', onclick: () => { App.store.data.activeExam = null; App.store.save(); App.route(); } }, 'Abandon'))));
   }
   const available = App.questions.length;
-  const start = (preset, p) => App.startExam(preset, p.label, Math.min(p.count, available), p.minutes, allDomains, showTags);
+  const start = (preset, p) => App.startExam(preset, p.label, Math.min(p.count, available), p.minutes, allDomains, showTags, p.cases);
   const presetCard = ([key, p]) => h('div', { class: 'card' }, h('h3', null, p.label),
     h('p', null, h('strong', null, `${p.count} questions, ${p.minutes} minutes`)),
     h('p', { class: 'muted small' }, p.note),
@@ -82,7 +84,7 @@ App.examSetup = function (el) {
           custom.domains = e.target.checked ? [...custom.domains, d.id] : custom.domains.filter(x => x !== d.id);
         } }), `D${d.id}`))),
       h('div', null, h('button', { class: 'btn primary', disabled: !!active, onclick: () => {
-        const pool = App.questions.filter(q => custom.domains.includes(q.domain)).length;
+        const pool = App.filterQuestions({}).filter(q => custom.domains.includes(q.domain)).length;
         App.startExam('custom', 'Custom exam', Math.min(custom.count, pool), custom.minutes, custom.domains, showTags);
       } }, 'Start custom exam')))),
     h('p', null, h('label', { class: 'inline' }, h('input', { type: 'checkbox', checked: true, onchange: e => { showTags = e.target.checked; } }),
@@ -113,6 +115,7 @@ App.examRun = function (el) {
     App.fill(card,
       h('div', { class: 'row between' }, h('strong', null, `Question ${ex.index + 1} of ${ex.ids.length}`),
         cur.type === 'multi' && h('span', { class: 'badge multi' }, `Select ${cur.answer.length}`)),
+      App.casePanel(cur),
       ex.showTags && App.questionTags(cur),
       h('div', { class: 'q-stem' }, App.rich(cur.question)),
       App.optionList(cur, ex.orders[cur.id], ex.answers[ex.index], false, pick),
@@ -155,7 +158,7 @@ App.examRun = function (el) {
   App.append(el,
     h('div', { class: 'exam-bar' },
       h('strong', null, ex.label), timer, flagBtn,
-      h('button', { class: 'btn small', onclick: App.examHelp }, App.icon('help'), 'Help'),
+      App.guide.shortNames && h('button', { class: 'btn small', onclick: App.examHelp }, App.icon('help'), 'Help'),
       h('span', { style: 'flex:1' }),
       h('button', { class: 'btn small', onclick: () => App.go('#/home') }, App.icon('pause'), 'Pause'),
       h('button', { class: 'btn small primary', onclick: App.confirmSubmit }, 'End exam')),

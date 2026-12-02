@@ -9,7 +9,7 @@ sys.path.insert(0, str(pj.SITE / "tools"))
 import validate  # noqa: E402
 
 ITEMS = {"visuals": "visual", "library": "library", "lessons": "lesson", "explainers": "explainer",
-         "explainerStubs": "explainer_stub", "projects": "project", "projectStubs": "project_stub", "labs": "lab"}
+         "explainerStubs": "explainer_stub", "projects": "project", "projectStubs": "project_stub", "labs": "lab", "cases": "case"}
 
 
 def content(cert):

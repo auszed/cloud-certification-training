@@ -10,7 +10,7 @@ App.views.info = function (el) {
     h('p', null, g.description),
     h('div', { class: 'stack' },
       section('What the exam validates', list(g.validates)),
-      section('Key dates', App.datesTable(), g.gaRegistration ? h('p', { class: 'muted small' }, `GA registration: ${g.gaRegistration}.`) : null),
+      g.dates.length > 0 && section('Key dates', App.datesTable(), g.gaRegistration ? h('p', { class: 'muted small' }, `GA registration: ${g.gaRegistration}.`) : null),
       section('Exam formats', App.formatCards()),
       section('Question types and scoring',
         h('div', { class: 'grid wide' }, g.questionTypes.map(t => h('div', null, h('strong', null, t.type), h('p', { class: 'small' }, t.text)))),
@@ -25,10 +25,11 @@ App.views.info = function (el) {
         h('h3', null, 'Target roles'), list(g.targetRoles),
         h('h3', null, 'General IT knowledge'), list(g.itKnowledge),
         h('h3', null, `${App.cloud().name} knowledge`), list(g.cloudKnowledge || g.awsKnowledge),
-        h('h3', null, 'Out-of-scope job tasks'), list(g.outOfScopeTasks)),
-      section('Short service names (exam Help button)', App.shortNamesTable(), h('p', { class: 'muted small' }, g.shortNamesNote)),
-      section(`In-scope ${App.cloud().name} services`, App.serviceGroups(g.inScope)),
-      h('details', { class: 'card' }, h('summary', null, `Out-of-scope ${App.cloud().name} services`), App.serviceGroups(g.outOfScope)),
+        g.outOfScopeTasks && [h('h3', null, 'Out-of-scope job tasks'), list(g.outOfScopeTasks)]),
+      g.shortNames && section('Short service names (exam Help button)', App.shortNamesTable(), h('p', { class: 'muted small' }, g.shortNamesNote)),
+      section(g.inScopeNote ? `${App.cloud().name} services to know` : `In-scope ${App.cloud().name} services`,
+        g.inScopeNote && h('p', { class: 'muted small' }, g.inScopeNote), App.serviceGroups(g.inScope)),
+      Object.keys(g.outOfScope).length > 0 && h('details', { class: 'card' }, h('summary', null, `Out-of-scope ${App.cloud().name} services`), App.serviceGroups(g.outOfScope)),
       section('Official prep plan (online resources)', App.prepChecklist()),
       section('Sources', h('ul', { class: 'clean' }, g.sources.map(s => h('li', null, h('a', { href: s, target: '_blank', rel: 'noopener' }, s))))),
     ),
@@ -46,8 +47,8 @@ App.formatCards = function () {
       h('p', { class: 'muted small' }, f.beta.note)),
     h('div', { class: 'card' }, h('h3', null, f.standard.label),
       h('ul', { class: 'clean' },
-        h('li', null, `${f.standard.questions} questions: ${f.standard.scored} scored + ${f.standard.unscored} unscored (not identified)`),
-        h('li', null, `${f.standard.minutes} minutes`), h('li', null, `Scaled score ${App.guide.scale.min}-${App.guide.scale.max.toLocaleString('en-US')}, pass at ${App.guide.scale.pass}`)),
+        h('li', null, f.standard.questionsText || `${f.standard.questions} questions: ${f.standard.scored} scored + ${f.standard.unscored} unscored (not identified)`),
+        h('li', null, `${f.standard.minutes} minutes`), f.standard.facts?.map(t => h('li', null, t)), h('li', null, `Scaled score ${App.guide.scale.min}-${App.guide.scale.max.toLocaleString('en-US')}, pass at ${App.guide.scale.pass}`)),
       f.standard.minutesNote && h('p', { class: 'muted small' }, f.standard.minutesNote)));
 };
 
@@ -57,7 +58,7 @@ App.domainWeights = function () {
     h('tr', null, h('th', null, 'Domain'), h('th', null, App.guide.code), h('th', { style: 'width:35%' }, ''), prev && h('th', null, App.guide.previousCode)),
     App.guide.domains.map(d => h('tr', null,
       h('td', null, h('span', { class: `badge d${d.id}` }, `D${d.id}`), ' ', d.name),
-      h('td', null, h('strong', null, `${d.weight}%`)),
+      h('td', null, h('strong', null, App.weightText(d))),
       h('td', null, h('div', { class: 'bar' }, h('span', { style: `width:${d.weight * 3}%` }))),
       prev && h('td', { class: 'muted' }, `${d.previousWeight}%`))));
 };
@@ -66,10 +67,10 @@ App.domainWeights = function () {
 App.outline = function () {
   const h = App.h;
   const counts = {};
-  App.questions.forEach(q => { counts[q.skill] = (counts[q.skill] || 0) + 1; });
+  App.filterQuestions({}).forEach(q => { counts[q.skill] = (counts[q.skill] || 0) + 1; });
   const acc = App.stats.group(App.stats.answers(), q => q.skill);
   return h('div', { class: 'stack' }, App.guide.domains.map(d => h('div', null,
-    h('h3', null, h('span', { class: `badge d${d.id}` }, `Domain ${d.id}`), ` ${d.name} (${d.weight}%)`),
+    h('h3', null, h('span', { class: `badge d${d.id}` }, `Domain ${d.id}`), ` ${d.name} (${App.weightText(d)})`),
     d.tasks.map(t => h('div', { style: 'margin: 8px 0 14px' },
       h('strong', null, `Task ${t.id}: ${t.name}`),
       h('table', { class: 'table' }, t.skills.map(s => h('tr', null,

@@ -81,8 +81,9 @@ App.stats = {
     const pctOf = x => `${Math.round(x * 100)}%`;
     if (!sessions.length) tips.push('Take a full Standard exam to get a baseline. Pass probability unlocks after 100 exam questions.');
     const last = sessions[sessions.length - 1];
-    if (last && last.seconds / last.total > 120) {
-      tips.push(`Your pace in the last exam was ${App.fmtTime(last.seconds / last.total)} per question. The real exam gives you 2:00 (130 minutes for 65). Flag hard questions and come back to them.`);
+    const real = App.guide.formats?.standard, pace = real && (real.minutes * 60) / real.questions;
+    if (last && last.seconds / last.total > pace) {
+      tips.push(`Your pace in the last exam was ${App.fmtTime(last.seconds / last.total)} per question. The exam gives you ${App.fmtTime(pace)} (${real.minutes} minutes for ${real.questions}). Flag hard questions and come back to them.`);
     }
     const multi = all.filter(a => App.byId[a.q].type === 'multi'), single = all.filter(a => App.byId[a.q].type === 'single');
     if (multi.length >= 10 && acc(multi) < acc(single) - 0.15) {

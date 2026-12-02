@@ -15,7 +15,7 @@ App.projectStatus = function (p) {
 };
 
 /** Bank questions on the skills this project teaches. */
-App.projectQuestions = p => App.questions.filter(q => p.skills.includes(q.skill));
+App.projectQuestions = p => App.filterQuestions({}).filter(q => p.skills.includes(q.skill));
 
 /** Start a 5-question check on the project's skills. */
 App.projectCheck = p => App.startPractice(App.projectQuestions(p), 'practice', 5);

@@ -5,7 +5,7 @@ use serde_json::{Map, Value, json};
 use std::path::Path;
 
 /// Item kinds stored in the `items` table, with the key the front end expects in the content payload.
-pub const KINDS: [(&str, &str); 8] = [
+pub const KINDS: [(&str, &str); 9] = [
     ("visual", "visuals"),
     ("library", "library"),
     ("lesson", "lessons"),
@@ -14,6 +14,7 @@ pub const KINDS: [(&str, &str); 8] = [
     ("project", "projects"),
     ("project_stub", "projectStubs"),
     ("lab", "labs"),
+    ("case", "cases"),
 ];
 
 pub fn content_path(root: &Path) -> std::path::PathBuf {

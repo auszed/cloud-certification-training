@@ -180,6 +180,9 @@ table.table th { color: var(--muted); font: 700 .72rem/1.4 var(--mono); text-tra
 
 /* Questions */
 .q-stem { font-size: 1.04rem; line-height: 1.6; margin: 4px 0 14px; white-space: pre-line; }
+.case { margin-bottom: 18px; padding: 14px; background: var(--surface2); border-left: 6px solid var(--accent); }
+.case-body { max-height: 340px; overflow: auto; }
+.case-body p { margin: 0 0 10px; }
 /* Answer options: menu items; the selected one gets a pixel cursor in the left gutter. */
 .options { display: flex; flex-direction: column; gap: 14px; padding-left: 20px; }
 .option {
