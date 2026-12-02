@@ -19,7 +19,7 @@ min    15-25
 story  the customer, what the system does, what is wrong, what the learner must reach. 50-110 words.
 ev     title of one piece of evidence            (2-4: logs, metrics, an event, a policy, a query result)
 | text of the evidence, line by line
-res    id [icon] | name | what it is              (2-6 resources; icon = file name in simulation/assets/aws-icons/)
+res    id [icon] | name | what it is              (2-6 resources; icon = file name in simulation/assets/<cloud>-icons/)
 set    id | label                                 (one right option)
 multi  id | label                                 (a list; every right option must be ticked)
 o      an option          o*  the current one     o!  the right one     o*!  current and already right

@@ -34,7 +34,7 @@ Scenes in order: 1 scenario (the problem, before), 2 what (the idea, explained),
 Scene 1 usually shows only the old part; a flow is allowed only when all its nodes are shown. A focus list that is empty leaves everything bright.
 
 - shape: users cube slab cylinder disc shield stack globe. tone: d1 d2 d3 d4 accent bad muted. flow kind: request response private retrieval ingest logs alert (alert = red: failures, alarms).
-- icon: an id from `simulation/assets/aws-icons/` (file name without .svg). People, partners and on-premises things have no icon. If a service has no icon, use its parent's or none.
+- icon: an id from `simulation/assets/<cloud>-icons/` of the credential's cloud (file name without .svg). People, partners and on-premises things have no icon. If a service has no icon, use its parent's or none.
 - info: what the service or block is, true in general, from the docs. here: what it does for this customer.
 - 7 to 11 nodes, usually 8 or 9.
 
