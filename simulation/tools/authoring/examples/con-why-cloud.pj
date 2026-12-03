@@ -1,0 +1,46 @@
+area Cloud computing
+title Rent servers for the morning they are needed
+sub A music festival sells its tickets on two servers in an office cupboard. On the morning of the sale they were overloaded for three hours, and for the rest of the year they are almost idle. The team moves the shop to Azure, rents twelve servers for one morning, and keeps two.
+chips Infrastructure you rent | More or fewer machines | What you use | Shop, data and accounts
+zone az d2 1.0,-1.7 13.3,1.8 | AZURE, RENTED
+n fans users muted a1 | Festival fans | one busy morning | Demand is the amount of work that arrives. It is rarely the same every day. | Forty thousand fans want tickets within a few hours in March.
+n own cube bad b2 | Cupboard servers | bought, two pieces | Servers on premises belong to the company that uses them. It pays for them before the first use and repairs them too. | Two servers, bought four years ago, were meant to last for every sale.
+n order slab bad 6.6,-5.4 | Hardware order | ten weeks to wait | New hardware has to be chosen, paid, delivered and installed before it helps. | The offer for ten more servers arrived after the tickets were sold.
+n lb disc d1 a2 az-load-balancer | Load balancer | spreads the visitors | A load balancer has one address and sends each visitor to one of the machines behind it. | Fans always open the same address, with two machines behind it or twelve.
+n vms stack accent a3 az-vm-scale-sets | Rented servers | 2 to 12 machines | A scale set is a group of equal virtual machines. Machines can be added and removed, and you pay only while they exist. | Two machines run all year, and ten more join for the sale.
+n db cylinder d3 a4 az-sql-database | Ticket database | Azure SQL Database | A database service that Microsoft runs and updates. The customer looks after the data and who may read it. | It holds the orders, and every machine of the shop uses it.
+n rule slab d4 b4 az-monitor | Scaling rule | looks at the load | Autoscale adds machines when a measured value is high and removes them when it is low. | When the processors are busy, more machines start without a person.
+n bill disc d2 c5 az-cost-management | Monthly bill | follows the use | Microsoft Cost Management shows what each Azure resource costs. | March is higher than April, because April needs fewer machines.
+f f-own request fans own
+f f-order ingest order own
+f f-in request fans lb vms db
+f f-rule private rule vms
+f f-bill logs db bill
+s Too small for one morning | fans own order | own | f-own f-order
+t The ticket shop ran on two servers that the festival had bought. They were far too large for a normal Tuesday and far too small for the first morning of the sale. The page stayed white for three hours. More servers would have helped, but the delivery takes ten weeks, and afterwards they would stand in the cupboard.
+co own | Problems | Paid before use; Idle all year; Too small in March; Ten weeks for more
+s Rent it over the internet | fans lb vms db rule bill | vms | f-in
+t Cloud computing means that a provider delivers servers, storage, databases and other services over the internet. The hardware stands in the provider's data centers. You ask for a machine and it is there in minutes. When you no longer need it, you give it back. Nobody has to order, carry, cool or repair anything.
+cards On demand: Ready in minutes.; No purchase: The provider owns it.; Over the internet: From any place.; Give back: When the work is done.
+s The shop moves to Azure | all | lb vms db bill | f-in f-rule f-bill
+t The team puts the shop on a group of equal virtual machines. A load balancer gives the group one address. The orders live in a database service that Microsoft keeps up to date. The cupboard servers stay for one more month as a safety net and are then switched off. The first bill shows only what was used.
+notes lb: One address for all fans.; vms: Two on a normal day.; db: Updated by Microsoft.; bill: No payment at the start.
+s The sale opens at nine | all | fans vms rule | f-in f-rule
+t The team knows the hour, so twelve machines are ready at 8:30. At 9:00 the fans arrive, and the load balancer spreads them over all twelve. By noon the first 31,000 tickets are sold and the load drops. The rule removes one machine after the other, and at 16:00 two are left. The ten others cost nothing more.
+co vms | One morning | 08:30 twelve ready; 09:00 sale opens; 12:00 load drops; 16:00 two remain
+s A purchase or a running cost | all | own bill | f-own f-bill
+t Buying servers is capital expenditure, CapEx for short: money spent at the start on things you own. Cloud services are operational expenditure, OpEx: money spent over time for a service. In the consumption-based model the cost follows the use. You don't pay for capacity that you might need one day, and nobody has to guess the size years before.
+cards CapEx: Buy at the start.; OpEx: Pay over time.; Consumption: Pay for the use.; No guessing: Change the size later.
+s When renting is worth it | all | vms own | f-in f-own
+t Renting fits when demand goes up and down, when a project is new and nobody knows its size, or when there is no money for a purchase. With your own hardware you keep full control, and you also keep the work and the risk that it stands idle. A machine that runs all year can get a discount for a commitment of one or three years.
+cards Ups and downs: Cloud.; New idea: Cloud, start small.; Full control: Own hardware.; Always the same: Cloud with commitment.
+s Pay for the morning | all | | all
+t The next sale worked from the first minute. The festival rented twelve machines for one day and two for the rest of the year, instead of buying twelve. The team no longer repairs hardware, but it still looks after the shop, the customer data and the accounts. These stay its own task in every cloud.
+k Cloud computing | services over the internet
+k Pay for what you use | consumption-based
+k Buy servers at the start | CapEx
+k Monthly cloud bill | OpEx
+k Demand goes up | add machines
+k Demand goes down | give them back
+k Always your task | data and accounts
+r training/modules/describe-cloud-compute/3-what-cloud-compute training/modules/describe-cloud-compute/6-describe-consumption-based-model azure/virtual-machine-scale-sets/overview azure/cost-management-billing/costs/overview-cost-management

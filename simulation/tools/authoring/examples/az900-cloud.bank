@@ -1,0 +1,312 @@
+# AZ-900 task 1.1: cloud computing. Format: BANK.md
+svc az-reservations az-cost-management | Reservations, savings plans and Spot | Management
+sum Three ways to pay less than the normal pay-as-you-go price. Two of them need a promise for one or three years, and the third uses capacity that Azure can take back.
+use The same size of machine runs day and night in one region (reservation)
+use Spending on compute is steady, but services, sizes or regions change (savings plan)
+use Work can be stopped and started again, such as batch jobs and tests (Spot virtual machines)
+not Nobody knows yet how much will be used (stay with pay-as-you-go)
+not You already own Windows Server licenses with Software Assurance and want to use them (that is Azure Hybrid Benefit)
+tip Reservations and savings plans change only the bill. The resources keep running in the same way
+tip A reservation promises a product, a savings plan promises an amount of money per hour
+tip Spot virtual machines have no service-level agreement (SLA) and can be removed with 30 seconds of notice
+rel az-cost-management az-virtual-machines
+doc azure/cost-management-billing/reservations/save-compute-costs-reservations
+
+vis az900-own-or-rent | Own data center or cloud | You pay | More capacity | Work that stays with you
+vc own | Own data center | Before you use it: rooms, servers, network | Order hardware and wait for it | Everything, also power, cooling and repairs
+vc cloud | Cloud | While you use it | Add it in minutes, give it back later | Your data, your accounts and what you run
+vn The cloud is computing power, storage and software that you rent over the internet.
+
+vis az900-responsibility | Who is responsible | Data, accounts and settings | Application | Operating system | Servers and buildings
+vc onprem | On premises | You | You | You | You
+vc iaas | IaaS | You | You | You | Microsoft
+vc paas | PaaS | You | Shared | Microsoft | Microsoft
+vc saas | SaaS | You | Shared | Microsoft | Microsoft
+vn The first row never changes. Data, accounts and settings stay with you in every model.
+
+vis az900-cloud-models | Cloud models | Who uses the hardware | Strong point | Price of it
+vc public | Public cloud | Many customers, separated from each other | No hardware to buy, capacity in minutes | No full control over hardware and security
+vc private | Private cloud | One organization only | Full control over resources and security | You buy and maintain hardware
+vc hybrid | Hybrid cloud | Both, connected with each other | You decide where each application runs | Two environments to run and connect
+vc multi | Multicloud | Many customers, at two or more providers | Use the best of each provider | Skills and security for every provider
+vn A private cloud can stand in your own building or in a data center of another company.
+
+vis az900-pricing | Ways to pay for compute | You promise | Fits | Watch for
+vc payg | Pay-as-you-go | Nothing | New, short or unknown work | Normal price, no discount
+vc reserved | Reservation | One product for 1 or 3 years | A machine that never changes and never stops | You pay also when you don't use it
+vc plan | Savings plan | An amount per hour for 1 or 3 years | Steady spending on changing services | The unused part of an hour is lost
+vc spot | Spot | Nothing | Jobs that can stop and start again | Azure can take the machine back
+vn First remove what you don't need, then choose a discount for the rest.
+
+vis az900-serverless | How much is done for you | You look after | It scales | With no work to do
+vc vm | Virtual machine | Operating system, patches, application | When you add machines or set rules | You pay while it runs
+vc app | Web app on App Service | Your code and the size of the plan | With the plan, by hand or by rules | You pay for the plan
+vc serverless | Serverless | Your code or workflow | By itself, with every event | It can go down to zero
+vn Serverless still uses servers. You just don't see, size or patch them.
+
+skill 1.1.1 az900-own-or-rent
+q A new employee asks what cloud computing is. Which answer is right?
+a - | Programs that work only while a computer has no internet connection | cloud services reach you over the internet.
+a! cloud | Computing services such as servers, storage and databases, delivered over the internet | this is the general meaning of cloud computing.
+a own | A room in your own building with servers that you bought and repair | that is a data center on premises.
+a - | A backup copy of all company files on a disk in another city | a copy of files is one possible use and not the meaning of the term.
+h Think of what is delivered, and by which way.
+e Cloud computing means that a provider delivers computing services over the internet. You use servers, storage, databases, networks or software without owning the hardware.
+qr training/modules/describe-cloud-compute/3-what-cloud-compute
+q A toy shop needs ten more servers for six weeks before the holidays. Its own server room is full, and new hardware takes three months to arrive. Why does the cloud help?
+a cloud | Cloud servers never need an operating system. | a virtual machine in the cloud has an operating system too.
+a cloud | The shop can order its own hardware faster through a cloud provider. | the provider rents out capacity and doesn't sell hardware to the shop.
+a! cloud | The shop can add capacity at once and give it back after six weeks. | capacity is rented on demand, so nothing has to be bought or built.
+a own | The shop can build a second server room with cloud tools. | a second room would cost months and money for a need of six weeks.
+h How long does the need last?
+e The cloud replaces the purchase of hardware with capacity on demand. You add servers when demand rises and remove them when it drops.
+qr training/modules/describe-cloud-compute/3-what-cloud-compute training/modules/describe-cloud-compute/6-describe-consumption-based-model
+q A company moves its servers from its basement to the cloud. Which TWO tasks does it no longer have? (Select TWO.)
+a! own | Replacing a broken power supply in a server | the hardware belongs to the cloud provider, who repairs it.
+a cloud | Deciding which employees may read customer data | access to your data is always your own decision.
+a! own | Cooling the room in which the servers stand | power and cooling of the data center are the provider's work.
+a cloud | Removing the account of an employee who has left | accounts stay with the company.
+a cloud | Choosing which data is stored | the company is always responsible for its data.
+h Two of these tasks belong to a building.
+e A cloud provider runs the buildings, the power, the cooling and the physical servers. Your data and your accounts stay your responsibility.
+qr training/modules/describe-cloud-compute/4-describe-shared-responsibility-model azure/security/fundamentals/shared-responsibility
+q A game company in Brazil wants players in Japan to have a fast connection. It has no office in Asia. Which property of the cloud solves this?
+a cloud | The provider changes the game so that it needs no connection. | a provider runs infrastructure and doesn't rewrite your application.
+a own | Servers in Brazil get faster when more players join. | more players make servers busier, and the distance stays the same.
+a cloud | All cloud servers in the world share one copy of the data. | you choose where your servers and your data are.
+a! cloud | The company can rent servers in a data center near the players. | providers have data centers around the world, and you choose where to run.
+h The problem is the distance.
+e Cloud platforms have data centers in many parts of the world. A company can place its services close to its users without building anything there.
+l az-availability-zones
+qr training/modules/describe-cloud-compute/3-what-cloud-compute azure/reliability/regions-overview
+
+skill 1.1.2 az900-responsibility
+q A clinic runs its booking program on a virtual machine in Azure. A security update for the operating system of this machine is published. Who has to take care that it is installed?
+a! iaas | The clinic, because the operating system of a virtual machine is the customer's part | a virtual machine is infrastructure as a service (IaaS), and you look after everything from the operating system up.
+a paas | Microsoft, because it patches every operating system that runs in its data centers | Microsoft does this for platform and software services, not inside your virtual machine.
+a saas | The company that wrote the booking program | it delivers the program and doesn't run the clinic's machine.
+a onprem | Nobody, because machines in the cloud are replaced every night | a virtual machine keeps running with its old software until somebody updates it.
+h A virtual machine is the cloud service with the most work for you.
+e With IaaS, Microsoft runs the buildings, the network and the physical servers. The customer is responsible for the operating system, its updates and everything that runs on it.
+l az-virtual-machines
+qr azure/security/fundamentals/shared-responsibility training/modules/describe-cloud-compute/4-describe-shared-responsibility-model
+q Which part always belongs to the customer, whether the service is IaaS, PaaS or SaaS?
+a iaas | The operating system | Microsoft runs it in platform and software services.
+a onprem | The physical network | Microsoft runs it in every cloud service.
+a! saas | The information and data | you own your data in every model and decide how it is protected.
+a iaas | The physical hosts | Microsoft runs them in every cloud service.
+h Who would you not want to read it?
+e In every model you are responsible for your data, for your accounts and for the devices that connect. Buildings, physical network and physical servers always belong to the provider.
+qr azure/security/fundamentals/shared-responsibility
+q A company stores its orders in Azure SQL Database, a platform service. Which task stays with the company?
+a paas | Installing patches for the database engine | Microsoft patches the engine of a platform service.
+a iaas | Updating the operating system under the database | the company never sees this operating system.
+a onprem | Replacing a failed disk in the server | physical hardware is Microsoft's part in every cloud service.
+a! paas | Deciding who may read the orders | identities and access to your data always stay with you.
+h Think of data and people.
+e With platform as a service (PaaS), Microsoft looks after the hardware, the operating system and the database software. The customer looks after the data, its settings and the access to it.
+l az-sql-database
+qr azure/security/fundamentals/shared-responsibility training/modules/describe-cloud-compute/4-describe-shared-responsibility-model
+q A firm uses Microsoft 365 for mail. An attacker signs in with a stolen password of an employee. Which TWO protections were the firm's own task? (Select TWO.)
+a saas | Guarding the doors of the data center | physical security is Microsoft's part.
+a! saas | Asking for a second proof of identity at sign-in | the customer configures how its accounts sign in.
+a paas | Patching the mail servers | in software as a service (SaaS), Microsoft runs and patches the servers.
+a! saas | Removing accounts that nobody needs any more | creating and removing accounts stays with the customer.
+a iaas | Separating the customers from each other on the physical servers | the provider does this in the layer below the service.
+h The attack used an account.
+e Even with SaaS, the customer manages the users, their access and their devices. Weak sign-in rules are not repaired by the provider.
+l az-entra-id
+qr azure/security/fundamentals/shared-responsibility
+
+skill 1.1.3 az900-cloud-models
+q A ministry has its own cloud platform. Only this ministry uses the hardware, which stands in the data center of another company. Which cloud model is this?
+a public | Public cloud, because another company owns the building | the owner of the building doesn't matter. Anyone can buy services in a public cloud.
+a! private | Private cloud, because one organization alone uses it | a private cloud can be in your own building or hosted by a third party.
+a hybrid | Hybrid cloud, because two organizations are involved | hybrid means that a private and a public cloud are connected.
+a multi | Multicloud, because the hardware is in another place | multicloud means services of two or more public cloud providers.
+h Ask who uses the hardware, and not where it is.
+e A private cloud is used by a single organization. It can be on site or in a data center of somebody else.
+qr training/modules/describe-cloud-compute/5-define-cloud-models
+q What makes a cloud hybrid?
+a! hybrid | Private and public cloud are connected and used together | this connection lets you decide where each application runs.
+a multi | Two public cloud providers are used at the same time | that is multicloud.
+a public | Both Windows and Linux servers run in the same cloud | the operating systems say nothing about the cloud model.
+a private | One organization uses two data centers that it owns | without a public cloud this is still a private environment.
+h It is a mix of two of the other models.
+e In a hybrid cloud, public and private clouds are connected. Some systems stay in the private part, and others use the public cloud.
+qr training/modules/describe-cloud-compute/5-define-cloud-models
+q Which TWO statements are true for a public cloud? (Select TWO.)
+a private | Only one organization can use the hardware. | this describes a private cloud.
+a! public | You buy no hardware when you need more capacity. | the provider owns the hardware, and you pay for the use.
+a private | You have full control over the physical servers. | in a public cloud the physical servers belong to the provider.
+a! public | Anyone who wants to buy its services can use it. | this general availability is the main difference from a private cloud.
+a hybrid | It needs a connection to a data center of your own. | that connection is part of a hybrid cloud.
+h Think of the provider's side: who owns, and who may buy?
+e A public cloud is built and run by a provider and is open to every customer. There is no purchase of hardware, but also no full control over it.
+qr training/modules/describe-cloud-compute/5-define-cloud-models
+q A travel agency runs its website in Azure and its data analysis at another public cloud provider. What is this called?
+a private | Private cloud | both providers sell their services to everybody.
+a hybrid | Hybrid cloud | a hybrid cloud needs a private part, and this agency has none.
+a public | Serverless computing | this word describes how code runs and not how many providers there are.
+a! multi | Multicloud | the agency uses two public cloud providers and has to manage resources and security in both.
+h Count the providers.
+e Multicloud means that an organization uses services of two or more public cloud providers.
+qr training/modules/describe-cloud-compute/5-define-cloud-models
+
+skill 1.1.4 az900-cloud-models
+q A start-up of four people wants to publish an app next month. It has little money, no servers and no special rules for its data. Which cloud model fits?
+a private | Private cloud in a rented room | the start-up would have to buy and maintain hardware first.
+a hybrid | Hybrid cloud with a small server at the office | a second environment brings work and costs that no requirement asks for.
+a! public | Public cloud | there is nothing to buy, and the app can start small and grow.
+a private | Private cloud that a hosting company runs | dedicated hardware costs more than a small shared use.
+h What can it do without buying anything?
+e The public cloud fits when you want to start fast, without money for hardware, and no rule demands your own environment.
+qr training/modules/describe-cloud-compute/5-define-cloud-models
+q The law of a country says that a lottery must keep its draw system on hardware that nobody else uses, under the lottery's full control. The company runs nothing else. Which model fits?
+a public | Public cloud with strong passwords | customers share the hardware, and they don't control it.
+a! private | Private cloud | it gives one organization its own hardware and full control.
+a multi | Multicloud with two providers | two public clouds give no more control than one.
+a public | Public cloud in a region near the lottery | the place changes, but the hardware is still shared and controlled by the provider.
+h Two words in the law decide: nobody else, and full control.
+e A private cloud is the choice when an organization needs complete control over resources and security. It pays for that with hardware and maintenance.
+qr training/modules/describe-cloud-compute/5-define-cloud-models
+q A tax software company has modern servers in its own data center, which are enough for ten months of the year. In March and April it needs three times more capacity. Which model uses the servers it has and covers the peak?
+a private | Private cloud with three times more servers | most of the new servers would stand idle for ten months.
+a public | Public cloud for everything, starting this month | the servers that the company has already paid for would no longer be used.
+a multi | Multicloud with two providers | two public clouds don't use the company's own servers either.
+a! hybrid | Hybrid cloud that adds public cloud capacity in March and April | the private part carries the normal load, and the public part the peak.
+h The own servers stay useful. Only the peak is missing.
+e A hybrid cloud lets a private environment use public cloud resources for temporary demand. The company pays for the extra capacity only while it needs it.
+qr training/modules/describe-cloud-compute/5-define-cloud-models
+q Which TWO situations are good reasons for a hybrid cloud? (Select TWO.)
+a! hybrid | A machine in a factory needs its control program nearby, but the reports can run in the cloud. | each part runs in the place that fits it.
+a public | A new web shop has no servers and wants none. | this fits a public cloud alone.
+a! hybrid | Patient files must stay in the hospital, but the public website needs to grow quickly. | the rule keeps one part private, and the other part uses the public cloud.
+a private | Every system must run on hardware that only one company uses. | then nothing may run in a public cloud.
+a multi | A team wants to compare the services of two public providers. | this is multicloud.
+h In both cases one part must stay and one part can go.
+e A hybrid cloud fits when systems have different needs. You decide for every application whether it runs in the private or in the public part.
+qr training/modules/describe-cloud-compute/5-define-cloud-models
+
+skill 1.1.5 az900-own-or-rent
+q A bakery chain buys six servers for 48,000 euros before its new web shop opens. What kind of cost is this?
+a cloud | Operational expenditure (OpEx) | that would be a running cost, such as a monthly cloud bill.
+a! own | Capital expenditure (CapEx) | it is money spent at the beginning on things that the company owns.
+a cloud | A consumption-based cost | the price doesn't depend on how much the servers are used.
+a - | A marketing cost, because the web shop is new | the purchase of servers is spending on infrastructure.
+h The money is gone before the first order arrives.
+e CapEx is spending at the start on physical things such as servers and buildings. OpEx is spending on services over time. Cloud services count as OpEx, because you pay while you use them.
+qr training/modules/describe-cloud-compute/6-describe-consumption-based-model
+q How is a virtual machine billed in the consumption-based model?
+a own | One payment at the start covers all later use. | that is how you pay for hardware that you buy.
+a - | Every customer pays the same amount each month. | the bill depends on the use, so it differs.
+a own | You pay for the largest number of machines that you might need at any time. | you pay for what you use, and not for capacity that you might need.
+a! cloud | You pay for what you use and can stop paying when you release it. | the cost follows the use, without a payment at the start.
+h The name of the model says it.
+e In the consumption-based model you pay for the resources that you use. You can add them when demand rises and release them when it drops.
+l az-virtual-machines
+qr training/modules/describe-cloud-compute/6-describe-consumption-based-model
+q A school platform bought servers for the busiest day of the year. They are almost idle during the holidays. Which TWO benefits would the consumption-based model bring? (Select TWO.)
+a! cloud | No money is spent on capacity that stands idle. | resources are released when nobody needs them.
+a own | The servers become the property of the school. | in the cloud the hardware stays with the provider.
+a - | The bill is exactly the same every month. | the bill follows the use, so it changes.
+a! cloud | More resources can be added on the busiest day. | you pay for them only on that day.
+a - | The school no longer has to protect its data. | data stays the customer's responsibility.
+h One benefit concerns quiet days, the other one busy days.
+e With your own hardware you pay for the peak all year. In the consumption-based model capacity and costs follow the real demand.
+qr training/modules/describe-cloud-compute/6-describe-consumption-based-model
+q The finance director of a museum says: "I want IT to be a running cost, like electricity, and no large payment every five years." Which plan does this?
+a! cloud | Move the systems to a public cloud and pay for their use every month | cloud services are paid over time, which makes them an operational cost.
+a own | Buy larger servers so that they last for seven years | the large payment stays and only comes less often.
+a own | Build a private cloud in the cellar of the museum | hardware for a private cloud has to be bought first.
+a own | Buy the servers now and the software next year | this is still a payment at the start, only in two parts.
+h Which plan has no purchase?
+e Cloud spending is an operational expense. There is no purchase at the start, and the cost rises and falls with the use.
+qr training/modules/describe-cloud-compute/6-describe-consumption-based-model
+
+skill 1.1.6 az900-pricing
+q A database server runs day and night. Its size and region will stay the same for three years. Which option usually gives the largest discount without the risk that the server is stopped?
+a payg | Pay-as-you-go | this is the normal price without a discount.
+a spot | A Spot virtual machine | it can be cheap, but Azure can take it back at any time.
+a! reserved | A reservation for three years | stable use of one product is what reservations are made for.
+a plan | A savings plan for three years | it also gives a discount, but a fully used reservation can save more when nothing changes.
+h Nothing about this server changes.
+e Reservations fit resources that run all the time and don't change. When fully used, they can save more than a savings plan, which costs a little of the discount in exchange for flexibility.
+l az-reservations
+qr azure/cost-management-billing/savings-plan/decide-between-savings-plan-reservation azure/cost-management-billing/reservations/save-compute-costs-reservations
+q A film studio renders scenes at night. A job that is stopped simply starts again later, and the price matters most. Which option fits?
+a reserved | A reservation for one year | the studio would also pay for the hours of the day in which nothing runs.
+a! spot | Spot virtual machines | they use spare capacity of Azure at a low price, and the jobs can handle an interruption.
+a payg | Pay-as-you-go virtual machines | they would work, but at the normal price.
+a plan | A savings plan for compute | it needs a promise per hour for a year or more, and rendering runs only at night.
+h What is special about these jobs?
+e Spot virtual machines use capacity that Azure doesn't need at the moment. Azure can take them back with 30 seconds of notice, so they fit only work that can be interrupted.
+l az-reservations az-virtual-machines
+qr azure/virtual-machines/spot-vms
+q A company spends about the same on compute every hour. But its teams often change between virtual machines, App Service and Container Apps, and between regions. Which discount fits?
+a reserved | A reservation for one size of virtual machine | it applies only to the chosen product, and the teams keep changing.
+a spot | Spot prices for everything | web applications would be stopped whenever Azure needs the capacity.
+a payg | Pay-as-you-go with a monthly budget | a budget warns about costs and gives no discount.
+a! plan | A savings plan for compute | you promise an amount per hour, and it applies across services and regions.
+h The amount stays the same, the things it is spent on do not.
+e With a savings plan you commit to a fixed amount of money per hour for one or three years. The discount applies to every eligible compute service in all regions.
+l az-reservations
+qr azure/cost-management-billing/savings-plan/savings-plan-compute-overview azure/cost-management-billing/savings-plan/decide-between-savings-plan-reservation
+q A team tests an idea for two weeks. Nobody knows how much compute it needs or whether the idea lives on. Which pricing model is the safest choice?
+a! payg | Pay-as-you-go | there is no promise, and the costs end when the test ends.
+a reserved | A reservation for one year | the team would pay for a year and needs two weeks.
+a plan | A savings plan for three years | it is also a promise for years, and nobody knows the amount.
+a reserved | Buying servers and selling them later | this is a purchase and the opposite of a cloud price.
+h Two weeks, and everything is open.
+e Pay-as-you-go has no commitment. It is the right start while the use is unknown. Discounts with a promise come later, when the use is steady.
+l az-reservations
+qr training/modules/describe-cost-management-azure/7a-describe-cost-optimization-options training/modules/describe-cloud-compute/6-describe-consumption-based-model
+q Which TWO sentences about reservations and savings plans are true? (Select TWO.)
+a spot | Azure can stop your virtual machine at any time because of them. | this is true for Spot virtual machines.
+a! reserved | Both need a commitment for one or three years. | the promise is the reason for the lower price.
+a payg | Both are free to cancel after the first hour. | without a promise you would be on pay-as-you-go.
+a! plan | Both change the bill and not the way your resources run. | they are discounts that apply to matching use by themselves.
+a spot | Both are only for work that can be interrupted. | they are made for steady use.
+h They are discounts, not machines.
+e Reservations and savings plans are billing discounts in exchange for a promise of one or three years. They don't start, stop or change any resource.
+l az-reservations
+qr azure/cost-management-billing/savings-plan/savings-plan-compute-overview azure/cost-management-billing/reservations/save-compute-costs-reservations
+
+skill 1.1.7 az900-serverless
+q What does serverless mean?
+a serverless | The code runs without any servers. | there are still servers, but the provider looks after them.
+a vm | The servers stand in your own building and are never patched. | that is the opposite of a managed service.
+a! serverless | The provider manages the servers, and you bring only code or a workflow. | you don't size, start or patch the servers behind the service.
+a app | You rent a fixed number of servers for a year. | serverless services scale with the work and need no fixed number.
+h The word is not meant literally.
+e With serverless services the provider creates, scales and maintains the servers. You see only your code and its results.
+l az-functions
+qr azure/azure-functions/functions-overview training/modules/describe-azure-compute-networking-services/6-functions
+q A photo club has a website. Whenever a member uploads a picture, a short program must make a small copy of it. On some days there are 2,000 uploads, on others none. Which service needs the least work and money?
+a vm | A virtual machine that checks for new pictures every minute | it costs money on days without uploads too, and somebody has to patch it.
+a! serverless | Azure Functions | it runs the code when a file arrives, scales with the uploads, and can go down to zero.
+a vm | A Virtual Machine Scale Set with two machines | at least these machines would run all the time.
+a app | A web app on App Service that runs the program all day | the plan is paid for also on quiet days.
+h Think of days without any upload.
+e Azure Functions runs small pieces of code when an event happens, such as a new file in Blob Storage. On the recommended Flex Consumption plan you pay for what runs.
+l az-functions
+qr azure/azure-functions/functions-overview azure/azure-functions/flex-consumption-plan
+q An office worker without programming skills wants to automate a task: when a form arrives by email, save the file and send a message to the team. Which serverless service fits?
+a serverless | Azure Functions | it is serverless too, but somebody has to write code.
+a vm | Azure Virtual Machines | a machine would have to be set up and maintained for a small task.
+a! serverless | Azure Logic Apps | you build the workflow in a visual designer from ready-made connectors.
+a app | Azure App Service | it hosts web applications that somebody has to program.
+h One of the serverless services works with a designer.
+e Azure Logic Apps automates workflows with little or no code. It has more than 1,400 ready-made connectors to other systems.
+l az-logic-apps
+qr azure/logic-apps/logic-apps-overview
+q Which TWO properties are typical of serverless computing? (Select TWO.)
+a vm | You choose the updates of the operating system. | the provider looks after the operating system.
+a! serverless | Capacity grows and shrinks by itself with the number of events. | scaling is part of the service.
+a app | You pay for a fixed number of machines. | the cost follows the work that is done.
+a! serverless | Code starts because something happens, for example a message or a timer. | serverless code is usually event-driven.
+a vm | It runs only in your own data center. | it is a service that a cloud provider runs.
+h Think of events and of scale.
+e Serverless services react to events, scale by themselves and take away the work with servers. You pay for the use.
+l az-functions
+qr azure/azure-functions/functions-overview azure/azure-functions/functions-scale

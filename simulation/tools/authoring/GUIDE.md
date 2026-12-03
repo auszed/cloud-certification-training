@@ -1,7 +1,7 @@
 # Writing a project (.pj)
 
 A project teaches one or more exam skills as a story about one fictional customer, told in 7 scenes on an isometric diagram.
-Read two finished examples first: `examples/cost-aware-processing.pj` and `examples/pick-transform-service.pj`. For Azure also read `examples/gov-log-routing.pj`.
+Read two finished examples first: `examples/cost-aware-processing.pj` and `examples/pick-transform-service.pj`. For Azure also read `examples/gov-log-routing.pj`. For a Fundamentals exam read `examples/con-why-cloud.pj` first: it explains what things are and when to use them, with few blocks, short sentences and no configuration details.
 
 All commands run in `simulation/tools/authoring/`. Sources go in `work/<folder>/` (git-ignored). `docs/` is a git-ignored cache of docs pages as .md; `refs.py` fills it. Pages of Microsoft Learn are saved as `az_<path with _>.md` and fetched with `refs.py azure <paths>`; the site limits requests, so look in `docs/` first and fetch few pages, in one call.
 

@@ -1,7 +1,7 @@
 # Writing questions (.bank)
 
 A `.bank` file holds service pages, comparison diagrams, questions and case studies of one part of an exam. `bank.py` compiles and checks it.
-Read `examples/az305-logging.bank` first. It is the standard for length, tone and difficulty.
+Read `examples/az305-logging.bank` first. It is the standard for length, tone and difficulty. For a Fundamentals exam read `examples/az900-cloud.bank` instead.
 
 All commands run in `simulation/tools/authoring/`. Sources go in `work/<cert>/` (git-ignored). Microsoft Learn pages are saved in `docs/` as `az_<path>.md`.
 
@@ -38,6 +38,7 @@ No `|` inside texts. `inline code` in backticks.
 ## Questions
 - Single: 4 options, 1 right. Multiple response: 5 options, 2 right (or 6 and 3), and the text ends with "(Select TWO.)" or "(Select THREE.)". About 1 in 5 is multiple response.
 - Architect level: a short situation of a fictional company with 2 or 3 requirements, and one option that meets all of them with the least cost or effort. The wrong options are real services that fail one named requirement. No trivia about menu names.
+- Fundamentals level: ask what a thing is, what it is for, and which of four things fits a small everyday situation with one or two requirements. One or two sentences per question. No configuration details, no limits or sizes unless the exam's learning modules name them. A beginner must be able to learn the topic from the notes and the explanation alone.
 - Every wrong note says which requirement the option misses. The explanation teaches the rule behind the choice in 1 to 3 sentences.
 - Vary the situation, the asked service and the position of the right option. In a file, the right option may be the longest in at most 40% of the single questions, and the shortest in at most 40%.
 - Order-of-steps and drag-and-drop topics are asked as choices.

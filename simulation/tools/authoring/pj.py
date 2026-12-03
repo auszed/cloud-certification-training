@@ -13,7 +13,7 @@ CHIPS = ["Service model", "Scaling", "You pay for", "You manage"]
 DOCS = {"aws": "https://docs.aws.amazon.com/", "azure": "https://learn.microsoft.com/en-us/",
         "gcp": "https://docs.cloud.google.com/", "databricks": "https://docs.databricks.com/"}
 LEVEL = {"ai-business-strategist": ("Business", 10), "data-engineer-associate": ("Associate", 12), "security-specialty": ("Specialty", 14),
-         "az-305": ("Expert", 14)}
+         "az-305": ("Expert", 14), "az-900": ("Fundamentals", 10)}
 
 
 def db():
