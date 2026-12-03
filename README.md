@@ -7,7 +7,7 @@ You choose a cloud first, then a role or a certification. Each cloud has its own
 | Cloud | Ready | Planned |
 |---|---|---|
 | AWS | 12 certifications, 10 microcredentials | |
-| Azure | 1 certification | 25 certifications |
+| Azure | 2 certifications | 24 certifications |
 | Google Cloud | | 15 certifications |
 | Databricks | | 8 certifications |
 
@@ -47,6 +47,7 @@ The AWS microcredentials are hands-on labs without multiple-choice questions, so
 
 | Certification | Questions | Projects |
 |---|---|---|
+| Azure Fundamentals (AZ-900) | 277 | 32 |
 | Azure Solutions Architect Expert (AZ-305) | 270, with 5 case studies | 43 |
 
 ## Pages

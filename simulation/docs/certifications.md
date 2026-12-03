@@ -34,7 +34,7 @@ The simulator code is the same for every exam. A certification is data in `data/
 
 ## Catalog and role paths
 
-- The `certifications` table lists 71 credentials: 22 of AWS (12 certifications, 10 microcredentials), 26 of Azure (AZ-305 is ready), 15 of Google Cloud and 8 of Databricks. Advanced Networking - Specialty (ANS-C01) was removed on 2026-12-01: AWS retires it after 2026-12-31 with no successor. Each has `type` (`certification` or `microcredential`) and `status` (`ready` or `planned`); only `ready` ones can be opened and need a `code`. Planned ones need a `page`, the official exam page.
+- The `certifications` table lists 71 credentials: 22 of AWS (12 certifications, 10 microcredentials), 26 of Azure (AZ-900 and AZ-305 are ready), 15 of Google Cloud and 8 of Databricks. Advanced Networking - Specialty (ANS-C01) was removed on 2026-12-01: AWS retires it after 2026-12-31 with no successor. Each has `type` (`certification` or `microcredential`) and `status` (`ready` or `planned`); only `ready` ones can be opened and need a `code`. Planned ones need a `page`, the official exam page.
 - The `roles` table holds 59 job roles (30 AWS, 13 Azure, 11 Google Cloud, 5 Databricks), each with up to 5 steps of credential ids (business, foundational, associate, microcredential, professional, deepDive). The AWS paths follow the role picker on the AWS Skill Builder certification page as read in November 2026; the paths of the other clouds and all descriptions are our own. The validator checks that every id exists in the catalog.
 - The chosen role is saved per cloud, under `examSim.role` (AWS) or `examSim.role.<cloud>`. Page: `#/<cloud>/roles` (`js/roles.js`).
 
