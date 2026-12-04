@@ -1,0 +1,206 @@
+data-firehose|Delivers streaming data into storage, warehouses and search with no servers to manage.
+glue|Serverless service that discovers, prepares and moves data for analytics.
+glue-crawler|Scans a data store and writes its table definitions into the Data Catalog.
+glue-data-catalog|Central metadata store of tables and schemas for your data lake.
+lake-formation|Sets up a data lake and controls access to it down to rows and columns.
+opensearch|Managed search and log analytics engine.
+redshift|Managed data warehouse for SQL analytics over very large datasets.
+emr|Managed clusters for Spark, Hive and other big data frameworks.
+msk|Managed Apache Kafka for streaming data between applications.
+eventbridge-rule|Matches incoming events and routes them to one or more targets.
+sqs|Message queue that decouples components so work is processed later.
+appflow|Moves data between SaaS applications and AWS without code.
+mwaa|Managed Apache Airflow for scheduling data workflows.
+mq|Managed message broker for ActiveMQ and RabbitMQ applications.
+bedrock|Gives access to foundation models through one API to build generative AI applications.
+sagemaker|Builds, trains and deploys machine learning models.
+sagemaker-model|A trained model packaged for hosting on SageMaker AI.
+sagemaker-notebook|Managed Jupyter notebook for exploring data and building models.
+sagemaker-train|Runs a training job on managed instances and stores the model artifact.
+sagemaker-shadow|Sends a copy of live traffic to a new model variant to compare it safely.
+nova|Amazon's family of foundation models, available through Bedrock.
+agentcore|Runs and operates AI agents securely at scale.
+translate|Translates text between languages.
+polly|Turns text into natural-sounding speech.
+lex|Builds chatbots with voice and text.
+personalize|Creates real-time recommendations from your users' activity.
+amazon-q|Generative AI assistant for work and for building on AWS.
+quick|Business intelligence dashboards and AI assistants over your data.
+connect|Cloud contact center for customer service.
+ses|Sends and receives email at scale.
+savings-plans|Lower prices in exchange for a one or three year usage commitment.
+cur|Most detailed export of your AWS costs and usage.
+ec2|Resizable virtual servers that you manage yourself.
+auto-scaling|Adds or removes EC2 instances to follow demand.
+elastic-beanstalk|Deploys a web application and manages the servers, scaling and load balancing for you.
+image-builder|Automates building and patching of machine images.
+batch|Runs batch computing jobs on managed compute.
+outposts|AWS infrastructure and services installed in your own data center.
+wavelength|AWS compute inside 5G networks for very low latency to mobile devices.
+compute-optimizer|Recommends better-sized compute resources from usage history.
+ecs|Runs and scales Docker containers on AWS.
+eks|Managed Kubernetes control plane for running containers.
+fargate|Serverless compute for containers, with no servers to manage.
+support|Plans that give access to AWS technical support and guidance.
+aurora|MySQL and PostgreSQL compatible relational database built for the cloud.
+dynamodb-table|A DynamoDB table that stores items by key.
+neptune|Managed graph database for highly connected data.
+elasticache|Managed in-memory cache for fast repeated reads.
+dms|Migrates databases to AWS with little downtime.
+documentdb|Managed document database compatible with MongoDB workloads.
+keyspaces|Managed database compatible with Apache Cassandra.
+x-ray|Traces requests through your application to find errors and slow steps.
+codedeploy|Automates code deployments to servers, containers and functions.
+cdk|Defines cloud infrastructure in a programming language.
+codeartifact|Stores and shares software packages.
+cloudshell|Browser-based shell that is already signed in to your account.
+workspaces|Managed virtual desktops for your users.
+amplify|Builds and hosts full-stack web and mobile applications.
+marketplace|Catalog for finding, buying and deploying third-party software.
+iot-core|Connects devices to the cloud and routes their messages.
+cloudwatch|Collects metrics, logs and events to monitor resources and applications.
+cloudwatch-alarm|Watches a metric and acts when it crosses a threshold.
+cloudwatch-logs|Stores, searches and monitors log files.
+organizations|Manages many AWS accounts centrally, with policies and consolidated billing.
+trusted-advisor|Checks your account against best practices for cost, security and resilience.
+health-dashboard|Shows AWS service events that affect your resources.
+cloudformation|Creates and updates infrastructure from templates.
+appconfig|Deploys application configuration and feature flags safely.
+systems-manager|Operates and patches servers at scale.
+control-tower|Sets up and governs a secure multi-account environment.
+datasync|Moves large amounts of data between on-premises storage and AWS.
+transfer-family|Managed SFTP, FTPS and FTP file transfers into S3 or EFS.
+data-transfer-terminal|Physical location where you bring storage devices to upload data to AWS quickly.
+application-migration-service|Moves servers to AWS by replicating them and cutting over.
+vpc-endpoints|Private connection from a VPC to AWS services without the internet.
+vpc|Your own isolated virtual network in AWS.
+nat-gateway|Lets private subnets reach the internet while blocking inbound connections.
+route-53|Managed DNS that routes users to your application by domain name.
+cloudfront|Content delivery network that caches content at edge locations near users.
+elb|Distributes incoming traffic across targets in several zones.
+direct-connect|Dedicated private network link from your data center to AWS.
+privatelink|Exposes a service privately to other VPCs without the internet.
+transit-gateway|Hub that connects many VPCs and on-premises networks.
+global-accelerator|Routes users over the AWS global network to the nearest healthy endpoint.
+site-to-site-vpn|Encrypted tunnel between your network and a VPC.
+client-vpn|Managed VPN for individual users to reach AWS and on-premises networks.
+iam|Controls who can access which AWS resources.
+artifact|Self-service access to AWS compliance reports and agreements.
+shield|Protection against DDoS attacks.
+waf|Web application firewall that filters malicious HTTP requests.
+guardduty|Threat detection that watches accounts, workloads and data for malicious activity.
+iam-identity-center|Single sign-on for your workforce across accounts and applications.
+secrets-manager|Stores, rotates and retrieves secrets such as database passwords.
+cognito|Sign-up, sign-in and access control for web and mobile users.
+acm|Provisions and renews TLS certificates.
+private-ca|Managed private certificate authority.
+network-firewall|Managed network firewall for VPC traffic.
+firewall-manager|Central management of firewall rules across accounts.
+security-hub|Aggregates security findings and checks against standards.
+detective|Investigates the root cause of security findings.
+cloudhsm|Dedicated hardware security modules for your encryption keys.
+ram|Shares resources across AWS accounts.
+directory-service|Managed Microsoft Active Directory in AWS.
+s3|Object storage for files, backups and static website assets.
+s3-bucket|A container for objects stored in Amazon S3.
+ebs|Block storage volumes for EC2 instances.
+efs|Elastic shared file system for Linux workloads.
+storage-gateway|Connects on-premises applications to cloud storage.
+backup|Central, policy-based backups across AWS services.
+fsx|Managed file systems such as Windows File Server, Lustre, NetApp ONTAP and OpenZFS.
+s3-glacier|Low-cost archive storage classes for rarely accessed data.
+az-foundry|Platform for building, deploying and managing AI applications and agents.
+az-foundry-agents|Hosts and orchestrates AI agents with tools and knowledge.
+az-foundry-models|Catalog of foundation models you can deploy and call.
+az-foundry-iq|Knowledge layer that grounds agents in your enterprise data.
+az-foundry-control-plane|Central governance, security and observability for your AI agents.
+az-openai|OpenAI models hosted in Azure with enterprise controls.
+az-ai-search|Search and retrieval service for full-text, vector and hybrid queries.
+az-machine-learning|Builds, trains and deploys machine learning models.
+az-content-safety|Detects harmful content in text and images.
+az-document-intelligence|Extracts text, tables and fields from documents.
+az-language|Analyzes text for sentiment, entities and key phrases.
+az-speech|Speech to text, text to speech and speech translation.
+az-translator|Translates text and documents between languages.
+az-vision|Analyzes images to read text and detect objects.
+az-video-indexer|Extracts insights from video and audio.
+az-bot-service|Builds and connects conversational bots to channels.
+az-fabric-data-factory|Data integration pipelines and dataflows inside Microsoft Fabric.
+az-fabric-data-warehouse|SQL data warehouse inside Microsoft Fabric.
+az-fabric-lakehouse|Stores files and tables together in OneLake for analytics.
+az-fabric-real-time|Ingests and analyzes streaming events in Microsoft Fabric.
+az-compute-galleries|Stores and shares virtual machine images and versions.
+az-app-service-plan|The compute resources and pricing tier that run App Service apps.
+az-host-pools|A group of session host virtual machines in Azure Virtual Desktop.
+az-center-sap|Deploys and manages SAP systems on Azure.
+az-documentdb|Managed document database compatible with MongoDB.
+az-load-testing|Generates high-scale load to test application performance.
+az-dev-box|Ready-to-code cloud workstations for developers.
+az-deployment-environments|Self-service, templated environments for development teams.
+az-api-center|Central inventory of all the APIs in your organization.
+az-notification-hubs|Sends push notifications to mobile devices at scale.
+az-signalr|Adds real-time messaging to web applications.
+az-iot-hub|Connects, monitors and manages IoT devices.
+az-subscription|Billing and access boundary that contains your resources.
+az-automation|Automates operational tasks with runbooks.
+az-subnet|A range of IP addresses inside a virtual network.
+az-network-interface|Connects a virtual machine to a virtual network.
+az-asg|Groups virtual machines so network rules can target them by name.
+az-firewall-manager|Central policy and route management for Azure firewalls.
+az-local-network-gateway|Represents your on-premises VPN device in Azure.
+az-route-table|Custom routes that control where subnet traffic goes.
+az-public-ip|An internet-reachable IP address for a resource.
+az-enterprise-app|The instance of an application in your tenant, used for sign-in and access.
+az-users|User accounts in Microsoft Entra ID.
+az-groups|Collections of users for assigning access.
+az-entra-internet-access|Secure web gateway for internet and SaaS traffic.
+az-entra-workload-id|Identities for applications and services.
+az-global-secure-access|Microsoft's security service edge that secures access to apps and the internet.
+gcp-vertex-ai|Platform for building, deploying and scaling machine learning models and AI applications.
+gcp-bigquery|Serverless data warehouse for SQL analytics.
+gcp-looker|Business intelligence and data modeling platform.
+gcp-compute-engine|Virtual machines that you manage yourself.
+gcp-cloud-run|Runs containers and functions serverlessly, scaling to zero.
+gcp-ai-hypercomputer|Integrated infrastructure of accelerators and software for AI workloads.
+gcp-gke|Managed Kubernetes for running containers.
+gcp-alloydb|PostgreSQL-compatible database for demanding workloads.
+gcp-cloud-sql|Managed MySQL, PostgreSQL and SQL Server databases.
+gcp-spanner|Globally distributed relational database with strong consistency.
+gcp-distributed-cloud|Google Cloud services running in your data center or at the edge.
+gcp-apigee|API management platform for publishing and securing APIs.
+gcp-scc|Finds misconfigurations, vulnerabilities and threats across Google Cloud.
+gcp-secops|Security operations platform for detection, investigation and response.
+gcp-threat-intelligence|Intelligence about threat actors and their techniques.
+gcp-mandiant|Incident response and security consulting services.
+gcp-cloud-storage|Object storage for files, backups and static website assets.
+gcp-hyperdisk|High-performance block storage for virtual machines.
+dbx-model-serving|Deploys models and agents as scalable API endpoints.
+dbx-feature-store|Stores and serves machine learning features, governed by Unity Catalog.
+dbx-vector-search|Similarity search index over embeddings.
+dbx-agent|An AI agent built and tuned on your data with Agent Bricks.
+dbx-ai-gateway|Governs and monitors access to AI models and endpoints.
+dbx-dashboard|Interactive dashboards with AI-assisted authoring.
+dbx-genie|Lets users ask questions about data in natural language.
+dbx-compute|A cluster of machines that runs notebooks and jobs.
+dbx-serverless|Compute that Databricks manages and starts instantly.
+dbx-sql-warehouse|Compute for running SQL queries and dashboards.
+dbx-spark|Distributed engine for large-scale data processing.
+dbx-photon|Vectorized query engine that speeds up SQL and DataFrame workloads.
+dbx-auto-loader|Incrementally ingests new files from cloud storage.
+dbx-lakeflow-connect|Managed connectors that ingest data from databases and applications.
+dbx-pipeline|Declarative pipelines for batch and streaming transformations.
+dbx-jobs|Orchestrates and schedules workflows.
+dbx-streaming|Spark engine for processing data streams.
+dbx-lakebase|Managed PostgreSQL database for transactional workloads.
+dbx-notebook|Interactive document for code, results and notes.
+dbx-git-folder|Syncs workspace files with a Git repository.
+dbx-bundle|Packages jobs, pipelines and code for deployment through CI/CD.
+dbx-apps|Hosts data and AI applications inside Databricks.
+dbx-unity-catalog|Central governance for data and AI assets: access, lineage and discovery.
+dbx-delta-sharing|Open protocol for sharing data across organizations.
+dbx-marketplace|Exchange for data products, models and solutions.
+dbx-secrets|Stores credentials for use in notebooks and jobs.
+dbx-workspace|The environment where teams access Databricks assets.
+dbx-delta-table|Table format with ACID transactions on a data lake.
+dbx-iceberg-table|Open table format for large analytic datasets.
+dbx-volume|Governed storage for files that are not tables.

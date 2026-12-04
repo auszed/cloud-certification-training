@@ -1,10 +1,10 @@
-/* Hash router: #/ is the cloud menu, #/<cloud> its certifications, #/<cloud>/roles its role paths, #/<slug>/<view>/<params> a certification page. */
+/* Hash router: #/ is the cloud menu, #/builder the Architecture Builder, #/<cloud> its certifications, #/<cloud>/roles its role paths, #/<slug>/<view>/<params> a certification page. */
 
 /** The menu item that stays active on pages that have no menu item of their own. */
 const NAV_PARENT = { plan: 'home', missed: 'practice', results: 'dashboard', lessons: 'reference', lesson: 'reference', explain: 'reference', library: 'reference', info: 'reference', roles: 'reference' };
 
 /** Pages that belong to no certification. */
-App.OPEN_VIEWS = ['clouds', 'picker', 'roles'];
+App.OPEN_VIEWS = ['clouds', 'picker', 'roles', 'builder'];
 
 /** URL slug of a credential: its exam code or short name in lower case, or its id while it has no code. */
 App.slug = c => (c.code || c.id).toLowerCase().replaceAll(' ', '-');
@@ -22,6 +22,10 @@ App.resolveHash = function () {
   const cert = App.cert();
   App.cloudId = null;
   if (!parts.length) return ['clouds'];
+  if (parts[0] === 'builder') {
+    App.cloudId = 'builder'; // not a cloud: it only selects the gray colors
+    return ['builder'];
+  }
   if (App.cloudById(parts[0])) {
     App.cloudId = parts[0];
     return [parts[1] === 'roles' ? 'roles' : 'picker'];

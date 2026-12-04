@@ -103,7 +103,7 @@ App.views.clouds = function (el) {
     h('span', { class: 'kicker' }, 'Certification Simulation'),
     h('h1', { style: 'margin:0' }, 'Choose your cloud'),
     h('p', { class: 'muted', style: 'margin:0' }, 'Each cloud has its own certifications and role paths. You can change it at any time. Your progress in every cloud is kept.')),
-    h('div', { class: 'grid cert-grid' }, App.clouds.map(App.cloudCard)));
+    h('div', { class: 'grid cert-grid' }, App.clouds.map(App.cloudCard), App.builderCard()));
 };
 
 /** Certifications of the open cloud, grouped by level; choosing a ready one opens its simulator. */

@@ -59,6 +59,7 @@ The AWS microcredentials are hands-on labs without multiple-choice questions, so
 - **Labs** (microcredentials): repair tasks with checks, hints and a timed run
 - **Projects**: guided architecture scenarios in seven animated scenes, each ending with a short check
 - **Progress** and **Reference**
+- **Architecture Builder** (on the cloud menu): drop products of any cloud on a board and connect the ones that work together
 
 All content is original. Facts come from the official documentation, and every project links its sources. Product icons belong to their owners; the Databricks icons are our own drawings.
 
