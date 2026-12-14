@@ -65,7 +65,7 @@ All content is original. Facts come from the official documentation, and every p
 
 ## Run
 
-The simulator runs in the browser or as an installed desktop app. Both use the same site and the same Rust server code. You need [Rust](https://rustup.rs) (on Windows, with the MSVC toolchain).
+The simulator runs in the browser or as an installed desktop app. Both use the same site and the same Rust server code. On Windows the browser version runs without Rust. Everything else needs [Rust](https://rustup.rs) (on Windows, with the MSVC toolchain).
 
 | Platform | How | Status |
 |---|---|---|
@@ -77,13 +77,27 @@ The simulator runs in the browser or as an installed desktop app. Both use the s
 
 ### In the browser
 
-From `simulation/`:
+**Windows** (no Rust needed, it uses the prebuilt `simulation/bin/windows/sim.exe`):
+
+```
+simulation\start.cmd
+```
+
+**Linux / macOS** (builds the server with Rust on first run):
+
+```
+simulation/start.sh
+```
+
+Then open http://localhost:8000 and pick a cloud and a certification. Each one has its own address, for example http://localhost:8000/#/mla-c02/overview. The server listens on 127.0.0.1 only. Stop it with Ctrl+C. To use another port, add `--port 8080`. Both scripts work from any folder.
+
+To build the server yourself instead, from `simulation/`:
 
 ```
 cargo run --release --manifest-path server/Cargo.toml -- serve
 ```
 
-Then open http://localhost:8000 and pick a cloud and a certification. Each one has its own address, for example http://localhost:8000/#/mla-c02/overview. The server listens on 127.0.0.1 only. Stop it with Ctrl+C. To use another port, add `--port 8080`.
+After changing the Rust code in `simulation/server/`, refresh the prebuilt exe: `cargo build --release --manifest-path server/Cargo.toml`, then copy `server/target/release/sim.exe` to `bin/windows/sim.exe`. Content changes don't need this.
 
 ### As a desktop app
 
