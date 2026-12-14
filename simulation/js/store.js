@@ -49,8 +49,9 @@ App.store = {
     }
   },
 
-  /** Write one key to progress.db (null deletes it). Writes run in order and survive a page reload. */
+  /** Write one key to progress.db (null deletes it). Writes run in order and survive a page reload. Offline pages keep progress in the browser only. */
   send(key, value) {
+    if (App.offline) return;
     const opts = value == null ? { method: 'DELETE' } : { method: 'PUT', body: value };
     opts.keepalive = (value || '').length < 60000;
     this.queue = (this.queue || Promise.resolve())
