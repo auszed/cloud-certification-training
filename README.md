@@ -1,6 +1,6 @@
 # Certification Simulation
 
-An offline study and exam simulator for cloud certifications. It runs locally: a small Rust server serves the site and its content from SQLite.
+An offline study and exam simulator for cloud certifications. It runs locally, in the browser or as a desktop app: a small Rust server serves the site and its content from SQLite.
 
 You choose a cloud first, then a role or a certification. Each cloud has its own colors.
 
@@ -65,18 +65,62 @@ All content is original. Facts come from the official documentation, and every p
 
 ## Run
 
-You need Rust with the MSVC toolchain. From `simulation/`:
+The simulator runs in the browser or as an installed desktop app. Both use the same site and the same Rust server code. You need [Rust](https://rustup.rs) (on Windows, with the MSVC toolchain).
+
+| Platform | How | Status |
+|---|---|---|
+| Browser | `sim serve` | Ready |
+| Windows | Tauri app, `.exe` installer | Ready |
+| Linux | Tauri app, `.deb` / `.AppImage` | Builds with the same code, not tested yet |
+| macOS | Tauri app, `.app` / `.dmg` | Builds with the same code, not tested yet |
+| Android, iOS | Tauri mobile | Not set up yet |
+
+### In the browser
+
+From `simulation/`:
 
 ```
 cargo run --release --manifest-path server/Cargo.toml -- serve
 ```
 
-Then open http://localhost:8000 and pick a cloud and a certification. Each one has its own address, for example http://localhost:8000/#/mla-c02/overview. The server listens on 127.0.0.1 only. Stop it with Ctrl+C.
+Then open http://localhost:8000 and pick a cloud and a certification. Each one has its own address, for example http://localhost:8000/#/mla-c02/overview. The server listens on 127.0.0.1 only. Stop it with Ctrl+C. To use another port, add `--port 8080`.
+
+### As a desktop app
+
+The app is in `simulation/src-tauri/`. It starts the same server inside the app on a free local port and opens a window on it. Install the Tauri CLI once:
+
+```
+cargo install tauri-cli --version "^2" --locked
+```
+
+**Windows.** WebView2 is part of Windows 10 and 11. From `simulation/src-tauri/`:
+
+```
+cargo tauri build
+```
+
+This writes the installer to `src-tauri/target/release/bundle/nsis/Certification Simulation_0.1.0_x64-setup.exe`. Run it, then start "Certification Simulation" from the Start menu.
+
+**Linux** (Debian/Ubuntu). Install the system libraries, then build on the Linux machine itself:
+
+```
+sudo apt install libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
+cargo tauri build --bundles deb,appimage
+```
+
+You'll find the packages in `src-tauri/target/release/bundle/deb/` and `bundle/appimage/`. Install the `.deb` with `sudo apt install ./<file>.deb`, or make the `.AppImage` executable and run it.
+
+**macOS.** Install the Xcode command line tools (`xcode-select --install`), then run `cargo tauri build --bundles app,dmg` on the Mac.
+
+Each platform has to be built on that platform. While you work on the site, run `cargo tauri dev` from `src-tauri/` to open the app without installing it.
+
+**Android and iOS** are not set up yet. Android needs Android Studio (SDK, NDK, JDK) and then `cargo tauri android init`. iOS needs a Mac with Xcode and then `cargo tauri ios init`.
 
 ## Data
 
-- `simulation/data/content.db`: all questions, guides, visuals and projects. It is committed to git.
-- `simulation/data/progress.db`: your answers and settings. It is never committed. A copy is also kept in the browser.
+- `simulation/data/content.db`: all questions, guides, visuals and projects. It is committed to git. The desktop app bundles a copy.
+- `simulation/data/progress.db`: your answers and settings in the browser version. It is never committed. A copy is also kept in the browser.
+- The desktop app keeps its own progress in its app data folder (on Windows, `%APPDATA%\com.certsim.desktop\progress.db`), separate from the browser version.
 
 ## Add content
 

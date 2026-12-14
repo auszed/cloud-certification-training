@@ -5,10 +5,7 @@
 //!   sim stats                          row counts per credential and kind
 //!   sim serve [--port 8000]            serve the site and the API on 127.0.0.1
 
-mod api;
-mod db;
-mod import;
-
+use sim::{api, db, import};
 use std::error::Error;
 use std::path::Path;
 

@@ -25,9 +25,14 @@ pub fn open_content(root: &Path) -> rusqlite::Result<Connection> {
     Connection::open(content_path(root))
 }
 
-/// Open progress.db, creating its single table on first use.
+/// Open `root/data/progress.db`, creating its single table on first use.
 pub fn open_progress(root: &Path) -> rusqlite::Result<Connection> {
-    let conn = Connection::open(root.join("data").join("progress.db"))?;
+    open_progress_file(&root.join("data").join("progress.db"))
+}
+
+/// Open a progress database at any path, creating its single table on first use.
+pub fn open_progress_file(path: &Path) -> rusqlite::Result<Connection> {
+    let conn = Connection::open(path)?;
     init_progress(&conn)?;
     Ok(conn)
 }
