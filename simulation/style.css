@@ -677,3 +677,11 @@ body.micro .nav a[data-view=exam], body:not(.micro) .nav a[data-view=labs] { dis
 @keyframes bld-flow { to { stroke-dashoffset: -16; } }
 @media (prefers-reduced-motion: reduce) { .bld-edge { animation: none; } }
 @media (max-width: 860px) { .bld { grid-template-columns: minmax(0, 1fr); } .bld-list { max-height: 50vh; } }
+
+/* Code drills */
+.code-snippet { font-family: var(--mono); font-size: .9rem; line-height: 1.55; background: var(--surface2); border: 1px solid var(--border); padding: 12px 14px; overflow-x: auto; white-space: pre; margin: 12px 0; }
+.code-blank { display: inline-block; min-width: 4ch; padding: 0 4px; border: 2px dashed var(--accent); background: var(--accent-soft); }
+.code-blank.ok { border-style: solid; border-color: var(--ok); background: var(--ok-soft); }
+.code-blank.bad { border-style: solid; border-color: var(--bad); background: var(--bad-soft); text-decoration: line-through; }
+.code-fix { color: var(--ok); text-decoration: none; display: inline-block; }
+.code-card .option span:last-child { font-family: var(--mono); }

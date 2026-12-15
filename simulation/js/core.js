@@ -13,6 +13,7 @@ window.App = {
   projectStubs: [],
   labs: [],
   cases: [],
+  codeDrills: [],
   widgets: {},
   views: {},
   byId: {},
@@ -32,6 +33,7 @@ function addProjects(list) { App.projects.push(...list); }
 function addProjectStubs(list) { App.projectStubs.push(...list); }
 function addLabs(list) { App.labs.push(...list); }
 function addCases(list) { App.cases.push(...list); }
+function addCodeDrills(list) { App.codeDrills.push(...list); }
 function addCertifications(list) { App.certifications = list; }
 function addRoles(list) { App.roles = list; }
 

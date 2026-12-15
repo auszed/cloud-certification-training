@@ -55,6 +55,7 @@ The AWS microcredentials are hands-on labs without multiple-choice questions, so
 - **Overview**: the exam in short, with a 2-minute video
 - **Today**: a daily plan built from your exam date
 - **Practice**: questions by domain and skill, with explanations
+- **Code** (MLA-C02): fill the blank in real SageMaker, boto3, AWS CLI and ML library code, with what each component does
 - **Exam**: timed mock exams with review
 - **Labs** (microcredentials): repair tasks with checks, hints and a timed run
 - **Projects**: guided architecture scenarios in seven animated scenes, each ending with a short check
@@ -179,4 +180,4 @@ cargo test --release --manifest-path server/Cargo.toml
 - `simulation/docs/certifications.md`: clouds, and adding a certification or microcredential
 - `simulation/docs/projects.md`: project format and rules
 - `simulation/docs/explainers.md`: explainer format
-- `simulation/tools/authoring/`: writing guides for projects (`GUIDE.md`), labs (`LABS.md`) and questions (`BANK.md`), with their tools
+- `simulation/tools/authoring/`: writing guides for projects (`GUIDE.md`), labs (`LABS.md`), questions (`BANK.md`) and code drills (`CODE.md`), with their tools

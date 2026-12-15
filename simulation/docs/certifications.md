@@ -61,6 +61,12 @@ The simulator code is the same for every exam. A certification is data in `data/
 - The scenario is shown as tabs above each of its questions (`js/cases.js`). In a mock exam a case study is one block at the end, and its questions count toward the weights of their domains.
 - Case study questions are practiced from the case study, not from skill or domain practice.
 
+## Code drills
+
+- A code drill is an item of the kind `code` (`addCodeDrills`): a snippet with one `____` and 4 choices, shown on the Code page (`js/code.js`). It has the fields of a single question (`options`, `answer`, `optionNotes`, `explanation`, `refs`) plus `kind`, `lang`, `component`, `title` and `code`.
+- Results go to `code` in the saved progress, apart from the exam answers, so they don't change readiness or Progress.
+- `verify` proves the right answer against the current libraries and AWS APIs (`tools/authoring/codecheck.py`). Writing guide: `tools/authoring/CODE.md`.
+
 ## Microcredentials
 
 A microcredential is a hands-on lab without multiple-choice questions, so it has labs instead of mock exams (`js/labs.js`, `js/labinfo.js`):

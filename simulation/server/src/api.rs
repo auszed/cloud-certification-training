@@ -111,6 +111,7 @@ mod tests {
             assert!(c["guide"].is_object(), "{cert} guide");
             assert!(c["labs"].as_array().unwrap().is_empty(), "{cert} labs");
             assert!(!c["library"].as_array().unwrap().is_empty(), "{cert} library");
+            assert_eq!(c["codeDrills"].as_array().unwrap().is_empty(), cert != "mla-c02", "{cert} code drills");
         }
     }
 

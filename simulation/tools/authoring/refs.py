@@ -1,9 +1,10 @@
 """Check the docs links of .pj, .lab and .bank files through their Markdown versions, and save each page for grep.
 
-Usage: uv run --no-project refs.py <file.pj | file.lab>...        check the refs of projects and labs
+Usage: uv run --no-project refs.py <file.pj | file.lab | code.js>...  check the refs of projects, labs and code drills
        uv run --no-project refs.py glue/latest/dg/x.html ...      fetch pages by path
        uv run --no-project refs.py azure <files or paths>...      the same for Microsoft Learn
 """
+import re
 import sys
 import time
 import urllib.error
@@ -53,6 +54,8 @@ for a in args:
         for line in Path(a).read_text(encoding="utf-8").splitlines():
             if line.startswith(("r ", "qr ", "doc ")):
                 paths.update(line.split()[1:])
+    elif a.endswith(".js"):  # code drills: the AWS docs links in their refs
+        paths.update(re.findall(r'"https://docs\.aws\.amazon\.com/([^"#]+)', Path(a).read_text(encoding="utf-8")))
     else:
         fetched.append(a)
 with ThreadPoolExecutor(2 if CLOUD == "azure" else 6) as pool:

@@ -2,6 +2,7 @@
 # requires-python = ">=3.12"
 # ///
 """Validate simulator content per certification, plus the catalog and roles. Run: uv run tools/validate.py [--cert <id>] [--strict]"""
+import ast
 import difflib
 import json
 import re
@@ -14,7 +15,8 @@ ROOT = Path(__file__).resolve().parent.parent / "data"
 DB = ROOT / "content.db"
 # items.kind in content.db -> the content function the front end calls with that list
 KINDS = {"visual": "addVisuals", "library": "addLibrary", "lesson": "addLessons", "explainer": "addExplainers",
-         "explainer_stub": "addExplainerStubs", "project": "addProjects", "project_stub": "addProjectStubs", "lab": "addLabs", "case": "addCases"}
+         "explainer_stub": "addExplainerStubs", "project": "addProjects", "project_stub": "addProjectStubs", "lab": "addLabs", "case": "addCases",
+         "code": "addCodeDrills"}
 # Official documentation of each cloud; every fact links there.
 DOCS = {"aws": ("https://docs.aws.amazon.com/",), "azure": ("https://learn.microsoft.com/en-us/",),
         "gcp": ("https://docs.cloud.google.com/", "https://cloud.google.com/"), "databricks": ("https://docs.databricks.com/",)}
@@ -170,6 +172,45 @@ def check_question(q, ctx):
     for kw in REMOVED_KEYWORDS:
         if kw.lower() in correct_text.lower():
             warn(where, f"removed topic in correct answer: {kw}")
+
+
+CODE_KINDS = {"sdk", "boto3", "cli", "ml"}
+CODE_LANGS = {"python", "bash", "json"}
+
+
+def check_code_drill(d, ctx):
+    """A code drill: one ____ in the code, 4 options with notes, and the filled-in code parses."""
+    where = d.get("id", "?")
+    for field in ["id", "skill", "kind", "lang", "component", "title", "code", "type", "options", "answer", "optionNotes", "explanation", "refs", "verify"]:
+        if field not in d:
+            return err(where, f"missing {field}")
+    if d["skill"] not in ctx["skills"]:
+        err(where, f"unknown skill {d['skill']}")
+    if d["kind"] not in CODE_KINDS or d["lang"] not in CODE_LANGS:
+        err(where, f"kind or lang invalid: {d['kind']}/{d['lang']}")
+    if d["code"].count("____") != 1:
+        return err(where, "code needs exactly one ____")
+    opts, ans = d["options"], d["answer"]
+    if d["type"] != "single" or len(opts) != 4 or len(ans) != 1 or not 0 <= ans[0] < 4:
+        return err(where, "needs type single, 4 options and 1 answer")
+    if len(set(o.strip() for o in opts)) != 4:
+        err(where, "duplicate options")
+    notes = d["optionNotes"]
+    if len(notes) != 4 or any(not n.startswith("Correct:" if i == ans[0] else "Wrong:") for i, n in enumerate(notes)):
+        err(where, "optionNotes need 4 notes, Correct: for the answer and Wrong: for the others")
+    if not d["refs"]:
+        err(where, "no refs")
+    for lib in d.get("library", []):
+        if lib not in ctx["library"]:
+            err(where, f"unknown library id {lib}")
+    filled = d["code"].replace("____", opts[ans[0]])
+    try:
+        if d["lang"] == "python":
+            ast.parse(filled)
+        elif d["lang"] == "json":
+            json.loads(filled)
+    except (SyntaxError, ValueError) as e:
+        err(where, f"{d['lang']} does not parse with the answer filled in: {e}")
 
 
 def check_exercise(where, ex):
@@ -639,6 +680,12 @@ def validate_cert(cid, data, strict, cloud):
     if "lab" in guide:
         for sk in set(skills) - {x["skill"] for x in labs}:
             warn(f"skill {sk}", "has no lab")
+    drills = [d for _, ds in data["addCodeDrills"] for d in ds]
+    for d in drills:
+        check_code_drill(d, ctx)
+    for did, c in Counter(d["id"] for d in drills).items():
+        if c > 1:
+            err(did, f"code drill id used {c} times")
     built = {sk for p in projects for sk in p.get("skills", [])}
     planned = built | {sk for s in project_stubs for sk in s.get("skills", [])}
     missing = sorted(set(skills) - planned, key=lambda s: [int(x) for x in s.split(".")])
@@ -650,7 +697,8 @@ def validate_cert(cid, data, strict, cloud):
           f"(exercises {sum(len(l['exercises']) for _, ls in data['addLessons'] for l in ls)})  "
           f"Explainers: {len(explainer_ids) - len(stubs)} + {len(stubs)} planned (steps {sum(len(s['steps']) for _, es in data['addExplainers'] for e in es for s in e['sections'])})  "
           f"Projects: {len(projects)} + {len(project_stubs)} planned"
-          + (f"  Labs: {len(labs)} (tasks {sum(len(x['tasks']) for x in labs)})" if labs else ""))
+          + (f"  Labs: {len(labs)} (tasks {sum(len(x['tasks']) for x in labs)})" if labs else "")
+          + (f"  Code drills: {len(drills)}" if drills else ""))
     print(f"Project skills: built {len(built)}/{len(skills)}, with planned {len(planned)}/{len(skills)}"
           + (f", not covered: {' '.join(missing)}" if missing else ""))
 

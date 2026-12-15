@@ -49,6 +49,7 @@ App.offline = location.protocol === 'file:';
       addProjectStubs(c.projectStubs);
       addLabs(c.labs || []); // a server started before labs or cases existed doesn't send these keys
       addCases(c.cases || []);
+      addCodeDrills(c.codeDrills || []);
     }
   } catch (e) {
     App.loadErrors.push(e.message);
