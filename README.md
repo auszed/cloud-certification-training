@@ -71,6 +71,7 @@ The simulator runs in the browser or as an installed desktop app. Both use the s
 |---|---|---|
 | Browser, no install | open `simulation/index.html` | Ready |
 | Browser, with server | `simulation\start.cmd` or `start.sh` | Ready |
+| Browser, with Docker | `docker compose up --build` | Ready |
 | Windows | Tauri app, `.exe` installer | Ready |
 | Linux | Tauri app, `.deb` / `.AppImage` | Builds with the same code, not tested yet |
 | macOS | Tauri app, `.app` / `.dmg` | Builds with the same code, not tested yet |
@@ -103,6 +104,16 @@ cargo run --release --manifest-path server/Cargo.toml -- serve
 ```
 
 After changing the content database by hand, run `sim export` to refresh `data/offline/` (`import` does it by itself). After changing the Rust code in `simulation/server/`, refresh the prebuilt exe: `cargo build --release --manifest-path server/Cargo.toml`, then copy `server/target/release/sim.exe` to `bin/windows/sim.exe`. Content changes don't need this.
+
+### With Docker
+
+One container runs the Rust server, which serves both the API (SQLite) and the site. No Rust is needed on the host. From the repo root:
+
+```
+docker compose up --build
+```
+
+Then open http://localhost:8000. Stop it with `docker compose down`. Progress is kept in the Docker volume `cert-sim_progress`, so it survives restarts and rebuilds. It is separate from the browser version's `data/progress.db`. After pulling new content or code, run `docker compose up --build` again.
 
 ### As a desktop app
 

@@ -1,0 +1,8 @@
+tools/
+docs/
+bin/
+src-tauri/
+server/target/
+data/offline/
+data/progress.db
+video/stills/

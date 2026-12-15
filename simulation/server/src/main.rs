@@ -4,11 +4,20 @@
 //!   sim import --cert <id> <file.js>.. add or update generated content files, then export
 //!   sim export                         write data/offline/ so index.html opens without the server
 //!   sim stats                          row counts per credential and kind
-//!   sim serve [--port 8000]            serve the site and the API on 127.0.0.1
+//!   sim serve [--port 8000] [--host 127.0.0.1] [--progress data/progress.db]
+//!                                      serve the site and the API
 
 use sim::{api, db, export, import};
 use std::error::Error;
 use std::path::Path;
+
+const USAGE: &str =
+    "usage: sim import --cert <id> <file.js>... | export | stats | serve [--port 8000] [--host 127.0.0.1] [--progress data/progress.db]";
+
+/// The value after `name` in the arguments, if given.
+fn flag<'a>(args: &'a [String], name: &str) -> Option<&'a str> {
+    args.iter().position(|a| a == name).and_then(|i| args.get(i + 1)).map(String::as_str)
+}
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn Error>> {
@@ -26,13 +35,12 @@ async fn main() -> Result<(), Box<dyn Error>> {
             }
         }
         Some("serve") => {
-            let port = match args.get(1).map(String::as_str) {
-                Some("--port") => args[2].parse()?,
-                _ => 8000,
-            };
-            api::serve(root, port).await?;
+            let port = flag(&args, "--port").unwrap_or("8000").parse()?;
+            let host = flag(&args, "--host").unwrap_or("127.0.0.1");
+            let progress = flag(&args, "--progress").unwrap_or("data/progress.db");
+            api::serve(root, host, port, Path::new(progress)).await?;
         }
-        _ => eprintln!("usage: sim import --cert <id> <file.js>... | export | stats | serve [--port 8000]"),
+        _ => eprintln!("{USAGE}"),
     }
     Ok(())
 }

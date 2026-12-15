@@ -59,10 +59,11 @@ pub fn app(root: &Path, content_db: Connection, progress_db: Connection) -> Rout
         .layer(SetResponseHeaderLayer::overriding(header::CACHE_CONTROL, HeaderValue::from_static("no-store")))
 }
 
-pub async fn serve(root: &Path, port: u16) -> Result<(), Box<dyn std::error::Error>> {
-    let app = app(root, db::open_content(root)?, db::open_progress(root)?);
-    let listener = tokio::net::TcpListener::bind(("127.0.0.1", port)).await?;
-    println!("Serving on http://localhost:{port}");
+/// Serve the site and API on `host:port`, saving progress to `progress`.
+pub async fn serve(root: &Path, host: &str, port: u16, progress: &Path) -> Result<(), Box<dyn std::error::Error>> {
+    let app = app(root, db::open_content(root)?, db::open_progress_file(progress)?);
+    let listener = tokio::net::TcpListener::bind((host, port)).await?;
+    println!("Serving on http://localhost:{port} (listening on {host})");
     axum::serve(listener, app).await?;
     Ok(())
 }

@@ -1,0 +1,13 @@
+# Start the simulator: docker compose up --build, then open http://localhost:8000
+name: cert-sim
+services:
+  sim:
+    build: ./simulation
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - progress:/progress
+    restart: unless-stopped
+
+volumes:
+  progress:
