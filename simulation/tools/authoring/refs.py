@@ -54,8 +54,9 @@ for a in args:
         for line in Path(a).read_text(encoding="utf-8").splitlines():
             if line.startswith(("r ", "qr ", "doc ")):
                 paths.update(line.split()[1:])
-    elif a.endswith(".js"):  # code drills: the AWS docs links in their refs
-        paths.update(re.findall(r'"https://docs\.aws\.amazon\.com/([^"#]+)', Path(a).read_text(encoding="utf-8")))
+    elif a.endswith(".js"):  # code drills: the docs links in their refs
+        site = r"learn\.microsoft\.com/en-us" if CLOUD == "azure" else r"docs\.aws\.amazon\.com"
+        paths.update(re.findall(rf'"https://{site}/([^"#?]+)', Path(a).read_text(encoding="utf-8")))
     else:
         fetched.append(a)
 with ThreadPoolExecutor(2 if CLOUD == "azure" else 6) as pool:

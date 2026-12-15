@@ -1,12 +1,13 @@
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["sagemaker", "six", "boto3", "scikit-learn", "xgboost", "pandas", "torch"]  # sagemaker-core imports six without declaring it
+# dependencies = ["sagemaker", "six", "boto3", "scikit-learn", "xgboost", "pandas", "torch", "cfn-lint", "aws-sam-translator"]  # sagemaker-core imports six without declaring it
 # ///
-"""Prove that the right answer of every code drill exists in the current libraries and AWS APIs.
+"""Prove that the right answer of every code drill exists in the current libraries, AWS APIs and templates.
 
 Usage: uv run codecheck.py work/<cert>/code-*.js
        uv run codecheck.py --show sagemaker.train:ModelTrainer      list the current parameters or attributes of a name
        uv run codecheck.py --show api:sagemaker:CreateEndpointConfig list the request members of an operation
+       uv run codecheck.py --show cfn:AWS::Lambda::Function         list the properties of a resource type (add (A.B) to go deeper)
 
 Each drill has a `verify` list. One entry is one of:
   py:<module>:<Name.attr>            the attribute exists, for example py:sagemaker.train:ModelTrainer.train
@@ -14,6 +15,9 @@ Each drill has a `verify` list. One entry is one of:
   api:<service>:<Operation>          a boto3/CLI operation exists, for example api:sagemaker:CreateTrainingJob
   api:<service>:<Operation>(<A.B>)   its request has that member, nested through structures and lists
   iam:<service>:<Action>             an IAM action that matches an API operation of the service
+  cfn:<Type>                         a CloudFormation or SAM resource type exists, for example cfn:AWS::S3::Bucket
+  cfn:<Type>(<A.B>)                  it has that property, nested through objects and lists (SAM types: top level only)
+  doc:<text>                         the exact text is in the saved docs page of one of the drill's refs (run refs.py first)
 """
 import importlib
 import inspect
@@ -24,10 +28,15 @@ import warnings
 from pathlib import Path
 
 import botocore.session
+import cfnlint
 
 warnings.filterwarnings("ignore")
 SESSION = botocore.session.get_session()
+DOCS = Path(__file__).parent / "docs"
 ENTRY = re.compile(r"^(py|api|iam):([\w.\-]+):([\w.]+)(?:\(([\w.]+)\))?$")
+CFN = re.compile(r"^cfn:([\w:]+?)(?:\(([\w.]+)\))?$")
+SCHEMAS = Path(cfnlint.__file__).parent / "data" / "schemas"
+HASHES = json.loads((SCHEMAS / "providers" / "us-east-1.json").read_text())
 
 
 def attr(module, path):
@@ -58,8 +67,59 @@ def member(shape, path):
     return True
 
 
-def check(entry):
+def cfn_properties(rtype, path=""):
+    """Property names of a resource type at A.B, or None when the type or path does not exist."""
+    if rtype.startswith("AWS::Serverless::"):
+        if path:
+            return None
+        module = importlib.import_module("samtranslator.internal.schema_source.aws_serverless_" + rtype.split("::")[2].lower())
+        return {f.alias or name for name, f in module.Properties.__fields__.items()}
+    if rtype not in HASHES:
+        return None
+    schema = json.loads((SCHEMAS / "resources" / f"{HASHES[rtype]}.json").read_text())
+
+    def resolve(node):
+        while "$ref" in node or "items" in node:
+            node = schema["definitions"][node["$ref"].split("/")[-1]] if "$ref" in node else node["items"]
+        return node
+
+    node = schema
+    for part in path.split(".") if path else []:
+        props = resolve(node).get("properties", {})
+        if part not in props:
+            return None
+        node = props[part]
+    return set(resolve(node).get("properties", {}))
+
+
+def saved_page(url):
+    """Saved Markdown copy of a docs page, named the way refs.py names it."""
+    page = url.split("#")[0]
+    if "learn.microsoft.com/en-us/" in page:
+        return DOCS / f"az_{page.split('/en-us/')[1].strip('/').replace('/', '_')}.md"
+    path = page.split("docs.aws.amazon.com/")[-1].removesuffix(".html") + ".md"
+    return DOCS / path.replace("/", "_")
+
+
+def check_doc(text, refs):
+    pages = [saved_page(r) for r in refs if "docs.aws.amazon.com/" in r or "learn.microsoft.com/" in r]
+    saved = [p for p in pages if p.exists()]
+    if not saved:
+        return "no saved docs page for the refs: run refs.py on the file first"
+    return None if any(text in p.read_text(encoding="utf-8") for p in saved) else "text not in the saved refs pages"
+
+
+def check(entry, refs=()):
     """None when the entry holds, else the reason it fails."""
+    if entry.startswith("doc:"):
+        return check_doc(entry[4:], refs)
+    if c := CFN.match(entry):
+        rtype, path = c.groups()
+        if path:
+            parent, _, last = path.rpartition(".")
+            props = cfn_properties(rtype, parent)
+            return None if props and last in props else f"no property {path}"
+        return None if cfn_properties(rtype) is not None else f"no resource type {rtype}"
     m = ENTRY.match(entry)
     if not m:
         return "bad verify syntax"
@@ -85,6 +145,10 @@ def drills(path):
 
 def show(target):
     """Print what a name offers today, so drills are written against the current API."""
+    if c := CFN.match(target):
+        rtype, path = c.groups()
+        print(f"{target} properties: {', '.join(sorted(cfn_properties(rtype, path or '') or []))}")
+        return
     if target.startswith("api:"):
         _, service, op = target.split(":")
         shape = SESSION.get_service_model(service).operation_model(op).input_shape
@@ -107,7 +171,7 @@ def main():
                 failed += 1
                 print(f"{d['id']}: no verify entries")
             for entry in d.get("verify", []):
-                reason = check(entry)
+                reason = check(entry, d.get("refs", []))
                 if reason:
                     failed += 1
                     print(f"{d['id']}: {entry} -> {reason}")

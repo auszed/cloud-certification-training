@@ -1,5 +1,6 @@
 # /// script
 # requires-python = ">=3.12"
+# dependencies = ["pyyaml"]
 # ///
 """Validate simulator content per certification, plus the catalog and roles. Run: uv run tools/validate.py [--cert <id>] [--strict]"""
 import ast
@@ -10,6 +11,8 @@ import sqlite3
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
+
+import yaml
 
 ROOT = Path(__file__).resolve().parent.parent / "data"
 DB = ROOT / "content.db"
@@ -174,8 +177,15 @@ def check_question(q, ctx):
             warn(where, f"removed topic in correct answer: {kw}")
 
 
-CODE_KINDS = {"sdk", "boto3", "cli", "ml"}
-CODE_LANGS = {"python", "bash", "json"}
+CODE_KINDS = {"sdk", "boto3", "azsdk", "cli", "iac", "config", "query", "app", "ml"}
+CODE_LANGS = {"python", "bash", "powershell", "json", "yaml", "sql", "kql", "bicep", "javascript", "typescript", "dockerfile", "text"}
+
+
+class TemplateLoader(yaml.SafeLoader):
+    """YAML loader that accepts CloudFormation short forms such as !Ref and !Sub."""
+
+
+TemplateLoader.add_multi_constructor("!", lambda loader, suffix, node: None)
 
 
 def check_code_drill(d, ctx):
@@ -209,7 +219,9 @@ def check_code_drill(d, ctx):
             ast.parse(filled)
         elif d["lang"] == "json":
             json.loads(filled)
-    except (SyntaxError, ValueError) as e:
+        elif d["lang"] == "yaml":
+            yaml.load(filled, Loader=TemplateLoader)
+    except (SyntaxError, ValueError, yaml.YAMLError) as e:
         err(where, f"{d['lang']} does not parse with the answer filled in: {e}")
 
 

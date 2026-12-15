@@ -1,6 +1,9 @@
 /* Code drills: fill the one blank in a code snippet from 4 choices, then read what the component does.
    Results are kept in store.data.code and stay out of the exam statistics. */
-App.CODE_KINDS = { sdk: 'SageMaker Python SDK', boto3: 'boto3', cli: 'AWS CLI and JSON', ml: 'ML libraries' };
+App.CODE_KINDS = {
+  sdk: 'SageMaker Python SDK', boto3: 'boto3', azsdk: 'Azure SDK for Python', cli: 'CLI and JSON policies',
+  iac: 'Infrastructure as code', config: 'Config files', query: 'Queries', app: 'Application code', ml: 'ML libraries',
+};
 
 App.views.code = function (el, params) {
   if (params[0] === 'run') return App.codeRun(el);
@@ -48,7 +51,7 @@ App.codeSetup = function (el) {
   update();
   App.append(el,
     h('h1', null, 'Code'),
-    h('p', null, 'Fill the blank in real AWS and ML code. After each answer you see what the component does and why the other choices are wrong.'),
+    h('p', null, 'Fill the blank in real cloud code. After each answer you see what the component does and why the other choices are wrong.'),
     h('div', { class: 'kpis' },
       h('div', { class: 'kpi' }, h('div', { class: 'value' }, App.codeDrills.length), h('div', { class: 'label' }, 'drills')),
       h('div', { class: 'kpi' }, h('div', { class: 'value' }, tried.length), h('div', { class: 'label' }, 'tried')),
@@ -56,7 +59,7 @@ App.codeSetup = function (el) {
     h('div', { class: 'card' },
       h('div', { class: 'row' },
         select('domain', [['', 'All domains'], ...App.guide.domains.map(d => [d.id, `Domain ${d.id}: ${d.name}`])]),
-        select('kind', [['', 'All code kinds'], ...Object.entries(App.CODE_KINDS)]),
+        select('kind', [['', 'All code kinds'], ...Object.entries(App.CODE_KINDS).filter(([k]) => App.codeDrills.some(d => d.kind === k))]),
         select('count', [[20, '20 drills'], [10, '10 drills'], [50, '50 drills'], [0, 'All matching']])),
       h('div', { class: 'row', style: 'margin-top:10px' }, check('missed', 'Missed only'), check('unseenFirst', 'Unseen first')),
       info,
