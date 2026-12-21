@@ -55,7 +55,7 @@ The AWS microcredentials are hands-on labs without multiple-choice questions, so
 - **Overview**: the exam in short, with a 2-minute video
 - **Today**: a daily plan built from your exam date
 - **Practice**: questions by domain and skill, with explanations
-- **Code**: fill the blank in real cloud code (SDKs, CLI, policies, templates, config files, queries), with what each component does. Ready: MLA-C02, Developer Associate; the other certifications follow
+- **Code**: fill the blank in real cloud code (SDKs, CLI, policies, templates, config files, queries), with what each component does. Ready: MLA-C02, Developer Associate, Data Engineer Associate; the other certifications follow
 - **Exam**: timed mock exams with review
 - **Labs** (microcredentials): repair tasks with checks, hints and a timed run
 - **Projects**: guided architecture scenarios in seven animated scenes, each ending with a short check
