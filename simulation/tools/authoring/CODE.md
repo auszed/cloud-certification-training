@@ -63,7 +63,7 @@ Prefer `py:`, `api:` and `cfn:` when they fit; they prove more than `doc:`.
 ## The blank
 - It is the name the component is known by: a method, class, parameter, CLI flag, template property, JSON or YAML key, IAM action, SQL function, or a value whose choice is the lesson (an instance type, a content type, a storage class). Never a variable name, a string you made up, or punctuation.
 - The 4 options are real names of the same library or service, or of a neighbouring one that a learner could confuse (DynamoDB `put_item` next to Feature Store `put_record`). Never invented names. Each must be plausible in the blank's place.
-- Vary the position of the right option: in a file, each index holds the answer 20-30% of the time.
+- Vary the position of the right option: over a domain's drills, each index holds the answer 20-30% of the time. Size task files by their skills, not to fit this rule.
 - Don't let length give the answer away: the right option may be the longest in at most a third of the drills. Make the wrong options as specific as the right one.
 
 ## Notes and explanation
