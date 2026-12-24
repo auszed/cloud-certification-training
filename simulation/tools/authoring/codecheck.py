@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["sagemaker", "six", "boto3", "scikit-learn", "xgboost", "pandas", "torch", "cfn-lint", "aws-sam-translator"]  # sagemaker-core imports six without declaring it
+# dependencies = ["sagemaker", "six", "boto3", "scikit-learn", "xgboost", "pandas", "torch", "cfn-lint", "aws-sam-translator", "azure-identity", "azure-storage-blob", "azure-storage-file-datalake", "azure-keyvault-secrets", "azure-keyvault-keys", "azure-cosmos", "azure-monitor-query", "azure-servicebus", "azure-eventhub", "azure-mgmt-resource", "azure-mgmt-storage", "azure-mgmt-compute", "azure-mgmt-network", "azure-mgmt-sql", "azure-mgmt-monitor", "azure-mgmt-authorization", "azure-mgmt-recoveryservicesbackup", "azure-mgmt-cosmosdb", "azure-mgmt-keyvault"]  # sagemaker-core imports six without declaring it
 # ///
 """Prove that the right answer of every code drill exists in the current libraries, AWS APIs and templates.
 
@@ -42,13 +42,18 @@ HASHES = json.loads((SCHEMAS / "providers" / "us-east-1.json").read_text())
 def attr(module, path):
     obj = importlib.import_module(module)
     for part in path.split("."):
-        obj = getattr(obj, part)
+        try:
+            obj = getattr(obj, part)
+        except AttributeError:
+            obj = inspect.getattr_static(obj, part)  # Azure model fields are descriptors that fail on class access
     return obj
 
 
 def params(obj):
     """Parameter names of a function or class, including the fields of pydantic models."""
     names = set(getattr(obj, "model_fields", {}))
+    for cls in getattr(obj, "__mro__", ()):
+        names |= {k for k, v in vars(cls).items() if type(v).__name__ == "_RestField"}  # Azure SDK model fields
     try:
         names |= set(inspect.signature(obj).parameters)
     except (TypeError, ValueError):
