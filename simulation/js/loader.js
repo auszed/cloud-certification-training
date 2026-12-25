@@ -1,6 +1,6 @@
 /* Load saved progress, the catalog and the selected certification's content, then start the app.
-   From the local server they come from SQLite; opened straight from disk (file://) they come from data/offline/. */
-App.offline = location.protocol === 'file:';
+   From the local server they come from SQLite; opened straight from disk (file://) or on GitHub Pages they come from data/offline/. */
+App.offline = location.protocol === 'file:' || location.hostname.endsWith('github.io');
 
 (async function () {
   /** One payload from the server API, or from its exported script when offline. */
