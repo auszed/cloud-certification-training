@@ -2,7 +2,7 @@
 
 An offline study and exam simulator for cloud certifications. It runs locally, in the browser or as a desktop app: a small Rust server serves the site and its content from SQLite.
 
-Online version: https://auszed.github.io/cloud-certification-training/ (progress is saved in your browser).
+Online version: https://auszed.github.io/cloud-certification-training/ (progress is saved in your browser). Page views there are counted anonymously with GoatCounter, without cookies.
 
 You choose a cloud first, then a role or a certification. Each cloud has its own colors.
 
