@@ -105,7 +105,7 @@ App.stats = {
     if (missed > 30) tips.push(`You have ${missed} missed questions waiting. Clear some of them before you take new ones.`);
     const pass = this.passProbability();
     const recent = sessions.slice(-2);
-    if (!pass.locked && pass.prob >= 0.8 && recent.length === 2 && recent.every(s => App.scaledScore(s.correct / s.total) >= App.guide.scale.pass)) {
+    if (!pass.locked && pass.prob >= 0.8 && recent.length === 2 && recent.every(s => App.scaledScore(s.correct / s.total) >= App.scale().pass)) {
       tips.push(`You look ready. Before you book, ${App.cloud().practice} to confirm.`);
     }
     return tips;

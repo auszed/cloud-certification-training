@@ -3,6 +3,7 @@
 Usage: uv run --no-project refs.py <file.pj | file.lab | code.js>...  check the refs of projects, labs and code drills
        uv run --no-project refs.py glue/latest/dg/x.html ...      fetch pages by path
        uv run --no-project refs.py azure <files or paths>...      the same for Microsoft Learn
+       uv run --no-project refs.py gcp <files or paths>...        the same for Google Cloud (docs.cloud.google.com)
 """
 import re
 import sys
@@ -20,6 +21,8 @@ def markdown(path):
     page = path.split("#")[0]
     if CLOUD == "azure":
         return f"https://learn.microsoft.com/en-us/{page}?accept=text/markdown", f"az_{page.strip('/').replace('/', '_')}.md"
+    if CLOUD == "gcp":
+        return f"https://docs.cloud.google.com/{page.strip('/')}.md", f"gcp_{page.strip('/').replace('/', '_')}.md"
     md = page.removesuffix(".html") + ".md"
     return f"https://docs.aws.amazon.com/{md}", md.replace("/", "_")
 
@@ -47,7 +50,7 @@ def fetch(path, tries=8):
 
 
 args = sys.argv[1:]
-CLOUD = args.pop(0) if args[0] == "azure" else "aws"
+CLOUD = args.pop(0) if args[0] in ("azure", "gcp") else "aws"
 paths, fetched = set(), []
 for a in args:
     if a.endswith((".pj", ".lab", ".bank")):
@@ -55,7 +58,7 @@ for a in args:
             if line.startswith(("r ", "qr ", "doc ")):
                 paths.update(line.split()[1:])
     elif a.endswith(".js"):  # code drills: the docs links in their refs
-        site = r"learn\.microsoft\.com/en-us" if CLOUD == "azure" else r"docs\.aws\.amazon\.com"
+        site = {"azure": r"learn\.microsoft\.com/en-us", "gcp": r"docs\.cloud\.google\.com"}.get(CLOUD, r"docs\.aws\.amazon\.com")
         paths.update(re.findall(rf'"https://{site}/([^"#?]+)', Path(a).read_text(encoding="utf-8")))
     else:
         fetched.append(a)

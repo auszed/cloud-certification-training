@@ -25,7 +25,7 @@ DOCS = {"aws": ("https://docs.aws.amazon.com/",), "azure": ("https://learn.micro
         "gcp": ("https://docs.cloud.google.com/", "https://cloud.google.com/"), "databricks": ("https://docs.databricks.com/",)}
 # Question bank target per domain, by certification; certifications without targets only get the per-skill check.
 TARGETS = {"mla-c02": {1: 120, 2: 104, 3: 104, 4: 104}}
-GUIDE_FIELDS = ["exam", "code", "domains", "formats", "scale", "outOfScope"]
+GUIDE_FIELDS = ["exam", "code", "domains", "formats", "outOfScope"]
 MICRO_FIELDS = ["exam", "code", "domains", "lab", "outOfScope"]  # hands-on microcredentials have a lab instead of an exam
 MIN_PER_SKILL = 4
 REMOVED_KEYWORDS = ["SageMaker Neo", "bring your own container", "BYOC"]
@@ -613,7 +613,9 @@ def validate_cert(cid, data, strict, cloud):
     library = {e["id"]: e for _, es in data["addLibrary"] for e in es}
     ctx = {"skills": skills, "visuals": visuals, "library": library, "oos": out_of_scope_patterns(guide), "icons": product_icons(), "tracks": guide.get("tracks", {}),
            "docs": DOCS[cloud], "cases": {c["id"] for _, cs in data["addCases"] for c in cs}}
-    if "scale" in guide and round(sum(d["weight"] for d in guide["domains"]), 3) != 100:
+    if "lab" not in guide and ("scale" in guide) == ("target" in guide):
+        err("guide", "needs either scale (published by the provider) or target (our own practice target)")
+    if "lab" not in guide and round(sum(d["weight"] for d in guide["domains"]), 3) != 100:
         err("guide", "domain weights do not add up to 100")
     for e in library.values():
         if e.get("icon") and e["icon"] not in ctx["icons"]:

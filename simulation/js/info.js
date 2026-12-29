@@ -48,7 +48,8 @@ App.formatCards = function () {
     h('div', { class: 'card' }, h('h3', null, f.standard.label),
       h('ul', { class: 'clean' },
         h('li', null, f.standard.questionsText || `${f.standard.questions} questions: ${f.standard.scored} scored + ${f.standard.unscored} unscored (not identified)`),
-        h('li', null, `${f.standard.minutes} minutes`), f.standard.facts?.map(t => h('li', null, t)), h('li', null, `Scaled score ${App.guide.scale.min}-${App.guide.scale.max.toLocaleString('en-US')}, pass at ${App.guide.scale.pass}`)),
+        h('li', null, `${f.standard.minutes} minutes`), f.standard.facts?.map(t => h('li', null, t)), h('li', null, App.guide.scale ? `Scaled score ${App.guide.scale.min}-${App.guide.scale.max.toLocaleString('en-US')}, pass at ${App.guide.scale.pass}`
+          : `${App.cloud().company} does not publish a pass mark. Practice target here: ${App.guide.target}% (our own)`)),
       f.standard.minutesNote && h('p', { class: 'muted small' }, f.standard.minutesNote)));
 };
 

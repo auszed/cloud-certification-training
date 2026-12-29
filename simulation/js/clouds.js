@@ -24,6 +24,7 @@ App.clouds = [
     levels: ['Foundational', 'Associate', 'Professional'],
     steps: { professional: 'Professional' },
     nameParts: /^(Associate|Professional) /g,
+    report: 'Here a domain "Meets competencies" at 70% or more, which is our own limit.',
     docs: 'https://docs.cloud.google.com/', training: 'Google Skills', practice: 'answer the official sample questions on the exam page',
   },
   {
