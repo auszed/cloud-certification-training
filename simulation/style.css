@@ -677,6 +677,7 @@ body.micro .nav a[data-view=exam], body:not(.micro) .nav a[data-view=labs] { dis
 @keyframes bld-flow { to { stroke-dashoffset: -16; } }
 @media (prefers-reduced-motion: reduce) { .bld-edge { animation: none; } }
 @media (max-width: 860px) { .bld { grid-template-columns: minmax(0, 1fr); } .bld-list { max-height: 50vh; } }
+@media (max-width: 700px) { .bld-svg { min-width: 0; } } /* touch-action: none blocks swiping the board sideways, so fit it to the screen */
 
 /* Code drills */
 .code-snippet { font-family: var(--mono); font-size: .9rem; line-height: 1.55; background: var(--surface2); border: 1px solid var(--border); padding: 12px 14px; overflow-x: auto; white-space: pre; margin: 12px 0; }
