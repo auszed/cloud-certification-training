@@ -60,7 +60,7 @@ Code drills are ready for every credential in this table.
 
 | Certification | Questions | Projects |
 |---|---|---|
-| Machine Learning Engineer - Associate (MLA-C02) | 491 | 51 |
+| Machine Learning Engineer - Associate (MLA-C02) | 516 | 51 |
 | Cloud Practitioner (CLF-C02) | 352 | 26 |
 | AI Practitioner (AIF-C01) | 276 | 24 |
 | Developer - Associate (DVA-C03) | 288 | 35 |
