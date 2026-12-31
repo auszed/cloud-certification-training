@@ -19,7 +19,7 @@ area   short topic name
 title  optional; replaces the planned title
 sub    the customer, what went wrong (concrete), what the team does. 45-65 words.
 chips  service model | scaling | you pay for | you manage        (2-5 words each)
-zone   id tone x0,y0 x1,y1 | LABEL                                (dashed area; 1 or 2 of them)
+zone   id tone a2 a3 | LABEL                                      (dashed area from one grid cell to another, 1 or 2 of them; points x0,y0 x1,y1 work too)
 n      id shape tone place [icon] | Label | sub label | info | here
 f      id kind node node node ...                                 (arrows; every node must be in at least one flow)
 s      Title | shown nodes or all | focused nodes | flows or all  (exactly 7, in order)

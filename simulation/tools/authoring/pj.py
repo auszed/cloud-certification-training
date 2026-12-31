@@ -13,7 +13,7 @@ CHIPS = ["Service model", "Scaling", "You pay for", "You manage"]
 DOCS = {"aws": "https://docs.aws.amazon.com/", "azure": "https://learn.microsoft.com/en-us/",
         "gcp": "https://docs.cloud.google.com/", "databricks": "https://docs.databricks.com/"}
 LEVEL = {"ai-business-strategist": ("Business", 10), "data-engineer-associate": ("Associate", 12), "security-specialty": ("Specialty", 14),
-         "az-305": ("Expert", 14), "az-900": ("Fundamentals", 10),
+         "az-305": ("Expert", 14), "az-900": ("Fundamentals", 10), "az-104": ("Associate", 12),
          "gcp-cloud-digital-leader": ("Foundational", 10)}
 
 
@@ -33,6 +33,15 @@ def stubs(cert):
 
 def place(s):
     return [COLS[int(s[1]) - 1], ROWS[s[0]]] if re.fullmatch(r"[abc][1-5]", s) else [float(v) for v in s.split(",")]
+
+
+def zone_box(a, b):
+    """Corners of a zone: two grid cells such as a2 b3 (with room around the blocks), or two points."""
+    (x0, y0), (x1, y1) = sorted([place(a), place(b)])
+    if "," in a:
+        return {"from": [x0, y0], "to": [x1, y1]}
+    y0, y1 = sorted([y0, y1])
+    return {"from": [round(x0 - 1.8, 1), round(y0 - 1.8, 1)], "to": [round(x1 + 1.7, 1), round(y1 + 1.8, 1)]}
 
 
 def cells(s):
@@ -76,7 +85,7 @@ def apply(p, key, rest):
     elif key == "zone":
         head, label = cells(rest)
         zid, tone, a, b = head.split()
-        p["zones"].append({"id": zid, "label": label, "from": [float(v) for v in a.split(",")], "to": [float(v) for v in b.split(",")], "tone": tone, "labelAt": 0.5})
+        p["zones"].append({"id": zid, "label": label, **zone_box(a, b), "tone": tone, "labelAt": 0.5})
     elif key == "n":
         head, *text = cells(rest)
         nid, shape, tone, at, *icon = head.split()

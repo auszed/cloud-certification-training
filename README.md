@@ -49,7 +49,7 @@ flowchart LR
 | Cloud | Ready | Planned |
 |---|---|---|
 | AWS | 12 certifications, 10 microcredentials | |
-| Azure | 2 certifications | 24 certifications |
+| Azure | 3 certifications | 23 certifications |
 | Google Cloud | | 15 certifications |
 | Databricks | | 8 certifications |
 
@@ -96,11 +96,12 @@ AWS microcredentials are hands-on exams with no multiple-choice questions, so he
 </details>
 
 <details>
-<summary><b>Azure certifications</b>: 547 questions, 75 projects</summary>
+<summary><b>Azure certifications</b>: 905 questions, 125 projects</summary>
 
 | Certification | Questions | Projects |
 |---|---|---|
 | Azure Fundamentals (AZ-900) | 277 | 32 |
+| Azure Administrator Associate (AZ-104) | 358, with 5 case studies | 50 |
 | Azure Solutions Architect Expert (AZ-305) | 270, with 5 case studies | 43 |
 
 </details>

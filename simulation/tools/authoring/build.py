@@ -21,6 +21,9 @@ def lint(p, ctx):
     used = {n for f in p["flows"] for n in f["path"]}
     out = [e.removeprefix("ERROR ") for e in validate.errors]
     out += [f"node {n['id']} is in no flow" for n in p["nodes"] if n["id"] not in used]
+    for z in p["zones"]:
+        if not any(z["from"][0] <= n["at"][0] <= z["to"][0] and z["from"][1] <= n["at"][1] <= z["to"][1] for n in p["nodes"]):
+            out.append(f"zone {z['id']} surrounds no node")
     for s in p["scenes"]:
         words = len(s["caption"].split())
         if not 35 <= words <= 85:
