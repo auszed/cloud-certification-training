@@ -100,8 +100,7 @@ App.codeRun = function (el) {
   const submit = () => {
     if (done || !sel.length) return;
     done = true;
-    const ok = App.isCorrect(d, sel), res = App.codeResults();
-    res[d.id] = { ok, n: (res[d.id]?.n || 0) + 1, t: Date.now() };
+    const ok = App.recordCode(d, sel);
     s.results.push({ id: d.id, ok, sel });
     App.store.save();
     render();
@@ -158,4 +157,72 @@ App.codeSummary = function (el, s) {
         App.codeBlock(d, r.sel[0], true),
         App.feedback(d, r.sel, s.orders[r.id]));
     }));
+};
+
+/** API operations proven by the drills' `verify` entries: {operation: {service: [drills]}}. Direct API calls come before IAM actions. */
+App.codeIndex = function () {
+  const index = {};
+  for (const source of ['api', 'iam']) {
+    for (const d of App.codeDrills) {
+      for (const v of d.verify) {
+        const [, kind, service, op] = v.match(/^(\w+):([\w-]+):(\w+)/) || [];
+        if (kind !== source) continue;
+        const drills = ((index[op] ||= {})[service] ||= []);
+        if (!drills.includes(d)) drills.push(d);
+      }
+    }
+  }
+  return index;
+};
+
+/** True when text names the operation. One-word names are also English words, so they need "API", "operation" or "call" after them. */
+App.namesMethod = (text, op) =>
+  new RegExp(/[a-z][A-Z]/.test(op) ? `\\b${op}\\b` : `\\b${op}\`? (API|operation|call)\\b`).test(text);
+
+/** The best drill for each method and service named in a question: [{op, drill}]. */
+App.codeFor = function (q) {
+  const text = [q.question, ...q.options, ...(q.optionNotes || []), q.explanation].join('\n');
+  const plain = s => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const found = [];
+  for (const [op, services] of Object.entries(App.codeIndex())) {
+    if (!App.namesMethod(text, op)) continue;
+    const score = d => 2 * (plain(d.options[d.answer[0]]) === plain(op)) + (d.skill === q.skill);
+    for (const drills of Object.values(services)) {
+      const drill = drills.reduce((best, d) => (score(d) > score(best) ? d : best));
+      if (!found.some(f => f.op === op && f.drill === drill)) found.push({ op, drill });
+    }
+  }
+  return found;
+};
+
+/** The code of every method named in a question, open after a wrong answer. */
+App.codeRow = function (q, open) {
+  const h = App.h;
+  return App.codeFor(q).map(({ op, drill }) => {
+    const body = h('div');
+    App.fill(body,
+      App.codeBlock(drill, drill.answer[0], true),
+      h('p', { class: 'small' }, App.rich(drill.explanation)),
+      h('button', { class: 'btn small', onclick: () => App.codePractice(body, drill) }, 'Practice this code'));
+    return h('details', { class: 'code-row', open },
+      h('summary', null, 'Code: ', h('code', null, op), ` - ${drill.component}`), body);
+  });
+};
+
+/** One drill answered in place, without starting a Code session. */
+App.codePractice = function (el, d) {
+  const h = App.h, order = App.shuffle([...d.options.keys()]);
+  const render = picked => App.fill(el,
+    App.codeBlock(d, picked, picked != null),
+    App.optionList(d, order, picked == null ? [] : [picked], picked != null, i => { App.recordCode(d, [i]); render(i); }),
+    picked != null && App.feedback(d, [picked], order));
+  render();
+};
+
+/** Save the result of one drill; returns whether it was right. */
+App.recordCode = function (d, sel) {
+  const ok = App.isCorrect(d, sel), res = App.codeResults();
+  res[d.id] = { ok, n: (res[d.id]?.n || 0) + 1, t: Date.now() };
+  App.store.save();
+  return ok;
 };

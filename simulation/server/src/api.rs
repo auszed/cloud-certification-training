@@ -103,7 +103,7 @@ mod tests {
         let cat: Value = serde_json::from_slice(&body).unwrap();
         assert_eq!(cat["certifications"].as_array().unwrap().len(), 71);
         assert_eq!(cat["roles"].as_array().unwrap().len(), 59);
-        for (cert, n) in [("mla-c02", 491), ("cloud-practitioner", 352), ("ai-practitioner", 276)] {
+        for (cert, n) in [("mla-c02", 589), ("cloud-practitioner", 352), ("ai-practitioner", 276)] {
             let (status, _, body) = call(&app, get(&format!("/api/content/{cert}"))).await;
             let c: Value = serde_json::from_slice(&body).unwrap();
             assert_eq!(status, StatusCode::OK);

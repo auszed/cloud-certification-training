@@ -14,6 +14,7 @@ All commands run in `simulation/tools/authoring/`. Write drills to `work/<cert>/
 2. Write the file.
 3. `uv run --no-project refs.py work/<cert>/code-<part>.js` (put `azure` before the file for Microsoft Learn refs) must report 0 broken. It also saves the ref pages that `doc:` checks read.
 4. `uv run codecheck.py work/<cert>/code-<part>.js` must print `0 failed checks`.
+5. After the import and export, `uv run codecheck.py --missing <cert>` lists the AWS operations that questions name but no drill verifies. An answer shows the code of each method it names, found through `verify`, so aim for 0.
 
 ## Format
 ```

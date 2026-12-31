@@ -8,6 +8,7 @@ Usage: uv run codecheck.py work/<cert>/code-*.js
        uv run codecheck.py --show sagemaker.train:ModelTrainer      list the current parameters or attributes of a name
        uv run codecheck.py --show api:sagemaker:CreateEndpointConfig list the request members of an operation
        uv run codecheck.py --show cfn:AWS::Lambda::Function         list the properties of a resource type (add (A.B) to go deeper)
+       uv run codecheck.py --missing <cert>                         list the API operations that questions name and no drill verifies
 
 Each drill has a `verify` list. One entry is one of:
   py:<module>:<Name.attr>            the attribute exists, for example py:sagemaker.train:ModelTrainer.train
@@ -33,6 +34,7 @@ import cfnlint
 warnings.filterwarnings("ignore")
 SESSION = botocore.session.get_session()
 DOCS = Path(__file__).parent / "docs"
+OFFLINE = Path(__file__).parents[2] / "data" / "offline"
 ENTRY = re.compile(r"^(py|api|iam):([\w.\-]+):([\w.]+)(?:\(([\w.]+)\))?$")
 CFN = re.compile(r"^cfn:([\w:]+?)(?:\(([\w.]+)\))?$")
 SCHEMAS = Path(cfnlint.__file__).parent / "data" / "schemas"
@@ -165,9 +167,29 @@ def show(target):
     print(f"{target} attributes: {', '.join(n for n in dir(obj) if not n.startswith('_'))}")
 
 
+def missing(cert):
+    """Print the API operations that the exported questions name but no drill verifies, so the answer can't show their code."""
+    content = drills(OFFLINE / f"content-{cert}.js")
+    verified = {m.group(3) for d in content["codeDrills"] for v in d["verify"] if (m := ENTRY.match(v)) and m.group(1) != "py"}
+    named = {}
+    for q in content["questions"]:
+        text = " ".join([q["question"], *q["options"], *q.get("optionNotes", []), q["explanation"]])
+        for word in set(re.findall(r"\b[A-Z][a-z]+(?:[A-Z]\w*)\b|\b[A-Z][a-z]+(?=`? (?:API|operation|call)\b)", text)) - verified:
+            named.setdefault(word, []).append(q["id"])
+    services = {}
+    for service in SESSION.get_available_services():
+        for op in named.keys() & set(SESSION.get_service_model(service).operation_names):
+            services.setdefault(op, []).append(service)
+    for op in sorted(services):
+        print(f"{op} ({', '.join(services[op][:6])}): {' '.join(named[op])}")
+    print(f"{len(services)} operations without code")
+
+
 def main():
     if sys.argv[1] == "--show":
         return show(sys.argv[2])
+    if sys.argv[1] == "--missing":
+        return missing(sys.argv[2])
     failed = total = 0
     for path in sys.argv[1:]:
         for d in drills(path):

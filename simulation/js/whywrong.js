@@ -8,6 +8,7 @@ App.feedback = function (q, sel, order) {
     h('div', { class: `verdict ${ok ? 'ok' : 'bad'}` }, App.icon(ok ? 'check' : 'cross'), ok ? 'Correct' : 'Incorrect'),
     ok ? null : App.whyWrong(q, sel, order),
     h('div', { class: 'explain' }, h('strong', null, 'Explanation. '), App.rich(q.explanation)),
+    !q.code && App.codeRow(q, !ok),
     ok && spec && h('details', null, h('summary', { class: 'small' }, 'Show the diagram'),
       App.diagram.render(spec, App.answerMarks(q, sel, order))),
     ok && App.studyLinks(q),

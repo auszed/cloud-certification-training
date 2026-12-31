@@ -10,6 +10,7 @@ All commands run in `simulation/tools/authoring/`. Sources go in `work/<cert>/` 
 2. Write the `.bank` file with the Write tool (not a heredoc: apostrophes break it).
 3. `uv run --no-project bank.py <cert> work/<cert>/a.bank work/<cert>/b.bank` must print `clean` for each file.
 4. `uv run --no-project refs.py azure work/<cert>/a.bank ...` must report 0 broken.
+5. AWS questions: after the import and export, `uv run codecheck.py --missing <cert>` must list no operations. Write a code drill (`CODE.md`) for each one it finds, because the answer shows the code of the methods it names.
 
 ## Format: one item per line
 ```

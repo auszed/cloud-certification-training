@@ -65,6 +65,7 @@ The simulator code is the same for every exam. A certification is data in `data/
 
 - A code drill is an item of the kind `code` (`addCodeDrills`): a snippet with one `____` and 4 choices, shown on the Code page (`js/code.js`). It has the fields of a single question (`options`, `answer`, `optionNotes`, `explanation`, `refs`) plus `kind`, `lang`, `component`, `title` and `code`.
 - Results go to `code` in the saved progress, apart from the exam answers, so they don't change readiness or Progress.
+- After an answer, a question shows the code of every API method it names (`App.codeRow`). The method is matched with the `api:` and `iam:` entries in `verify`.
 - `verify` proves the right answer against the current libraries and AWS APIs (`tools/authoring/codecheck.py`). Writing guide: `tools/authoring/CODE.md`.
 
 ## Microcredentials

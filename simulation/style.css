@@ -681,6 +681,8 @@ body.micro .nav a[data-view=exam], body:not(.micro) .nav a[data-view=labs] { dis
 
 /* Code drills */
 .code-snippet { font-family: var(--mono); font-size: .9rem; line-height: 1.55; background: var(--surface2); border: 1px solid var(--border); padding: 12px 14px; overflow-x: auto; white-space: pre; margin: 12px 0; }
+.code-row { margin: 10px 0; }
+.code-row > summary { cursor: pointer; overflow-wrap: anywhere; }
 .code-blank { display: inline-block; min-width: 4ch; padding: 0 4px; border: 2px dashed var(--accent); background: var(--accent-soft); }
 .code-blank.ok { border-style: solid; border-color: var(--ok); background: var(--ok-soft); }
 .code-blank.bad { border-style: solid; border-color: var(--bad); background: var(--bad-soft); text-decoration: line-through; }
