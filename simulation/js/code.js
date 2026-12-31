@@ -159,17 +159,19 @@ App.codeSummary = function (el, s) {
     }));
 };
 
-/** API operations proven by the drills' `verify` entries: {operation: {service: [drills]}}. Direct API calls come before IAM actions. */
+/** Lower-case letters and digits only, so GetObject, get_object and get-object are the same. */
+App.plainName = s => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+
+/** API operations that the drills prove in `verify` and use in their code: {operation: {service: [drills]}}. */
 App.codeIndex = function () {
   const index = {};
-  for (const source of ['api', 'iam']) {
-    for (const d of App.codeDrills) {
-      for (const v of d.verify) {
-        const [, kind, service, op] = v.match(/^(\w+):([\w-]+):(\w+)/) || [];
-        if (kind !== source) continue;
-        const drills = ((index[op] ||= {})[service] ||= []);
-        if (!drills.includes(d)) drills.push(d);
-      }
+  for (const d of App.codeDrills) {
+    const words = new Set(d.code.replace('____', d.options[d.answer[0]]).match(/[\w-]+/g).map(App.plainName));
+    for (const v of d.verify) {
+      const [, service, op] = v.match(/^(?:api|iam):([\w-]+):(\w+)/) || [];
+      if (!op || !words.has(App.plainName(op))) continue;
+      const drills = ((index[op] ||= {})[service] ||= []);
+      if (!drills.includes(d)) drills.push(d);
     }
   }
   return index;
@@ -179,17 +181,30 @@ App.codeIndex = function () {
 App.namesMethod = (text, op) =>
   new RegExp(/[a-z][A-Z]/.test(op) ? `\\b${op}\\b` : `\\b${op}\`? (API|operation|call)\\b`).test(text);
 
-/** The best drill for each method and service named in a question: [{op, drill}]. */
+/** The services a question means by an operation that several services have: the one written before it (`ecr:PutImage`,
+    "Glue CreateTable"), else those that share a docs guide with the question, else those it mentions, else all of them. */
+App.methodServices = function (q, text, op, services) {
+  const names = Object.keys(services);
+  const written = [...text.matchAll(new RegExp(`(\\w+)[: ]${op}\\b`, 'g'))].map(m => m[1].toLowerCase());
+  const guides = refs => (refs || []).map(r => r.split('/')[3]);
+  const named = names.filter(s => written.some(w => s.startsWith(w)));
+  const shared = names.filter(s => services[s].some(d => guides(d.refs).some(g => guides(q.refs).includes(g))));
+  const mentioned = names.filter(s => new RegExp(`\\b${s.split('-')[0]}\\b`, 'i').test(text));
+  return [named, shared, mentioned, names].find(list => list.length);
+};
+
+/** The best drill for each method named in a question: [{ops, drill}]. Methods with the same drill share one entry. */
 App.codeFor = function (q) {
   const text = [q.question, ...q.options, ...(q.optionNotes || []), q.explanation].join('\n');
-  const plain = s => s.toLowerCase().replace(/[^a-z0-9]/g, '');
   const found = [];
   for (const [op, services] of Object.entries(App.codeIndex())) {
     if (!App.namesMethod(text, op)) continue;
-    const score = d => 2 * (plain(d.options[d.answer[0]]) === plain(op)) + (d.skill === q.skill);
-    for (const drills of Object.values(services)) {
-      const drill = drills.reduce((best, d) => (score(d) > score(best) ? d : best));
-      if (!found.some(f => f.op === op && f.drill === drill)) found.push({ op, drill });
+    const score = d => 2 * (App.plainName(d.options[d.answer[0]]) === App.plainName(op)) + (d.skill === q.skill);
+    for (const service of App.methodServices(q, text, op, services)) {
+      const drill = services[service].reduce((best, d) => (score(d) > score(best) ? d : best));
+      const entry = found.find(f => f.drill === drill);
+      if (!entry) found.push({ ops: [op], drill });
+      else if (!entry.ops.includes(op)) entry.ops.push(op);
     }
   }
   return found;
@@ -198,14 +213,14 @@ App.codeFor = function (q) {
 /** The code of every method named in a question, open after a wrong answer. */
 App.codeRow = function (q, open) {
   const h = App.h;
-  return App.codeFor(q).map(({ op, drill }) => {
+  return App.codeFor(q).map(({ ops, drill }) => {
     const body = h('div');
     App.fill(body,
       App.codeBlock(drill, drill.answer[0], true),
       h('p', { class: 'small' }, App.rich(drill.explanation)),
       h('button', { class: 'btn small', onclick: () => App.codePractice(body, drill) }, 'Practice this code'));
     return h('details', { class: 'code-row', open },
-      h('summary', null, 'Code: ', h('code', null, op), ` - ${drill.component}`), body);
+      h('summary', null, 'Code: ', ops.map((op, i) => [i > 0 && ', ', h('code', null, op)]), ` - ${drill.component}`), body);
   });
 };
 

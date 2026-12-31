@@ -8,14 +8,14 @@ Usage: uv run codecheck.py work/<cert>/code-*.js
        uv run codecheck.py --show sagemaker.train:ModelTrainer      list the current parameters or attributes of a name
        uv run codecheck.py --show api:sagemaker:CreateEndpointConfig list the request members of an operation
        uv run codecheck.py --show cfn:AWS::Lambda::Function         list the properties of a resource type (add (A.B) to go deeper)
-       uv run codecheck.py --missing <cert>                         list the API operations that questions name and no drill verifies
+       uv run codecheck.py --missing <cert>                         list the API operations that questions name and no drill shows
 
 Each drill has a `verify` list. One entry is one of:
   py:<module>:<Name.attr>            the attribute exists, for example py:sagemaker.train:ModelTrainer.train
   py:<module>:<Callable>(<param>)    the callable takes that parameter, for example py:sklearn.metrics:f1_score(average)
   api:<service>:<Operation>          a boto3/CLI operation exists, for example api:sagemaker:CreateTrainingJob
   api:<service>:<Operation>(<A.B>)   its request has that member, nested through structures and lists
-  iam:<service>:<Action>             an IAM action that matches an API operation of the service
+  iam:<service>:<Action>             an IAM action that matches an API operation of the service, or that a saved ref page names
   cfn:<Type>                         a CloudFormation or SAM resource type exists, for example cfn:AWS::S3::Bucket
   cfn:<Type>(<A.B>)                  it has that property, nested through objects and lists (SAM types: top level only)
   doc:<text>                         the exact text is in the saved docs page of one of the drill's refs (run refs.py first)
@@ -131,6 +131,8 @@ def check(entry, refs=()):
     if not m:
         return "bad verify syntax"
     kind, where, name, param = m.groups()
+    if kind == "iam" and check_doc(f"{where}:{name}", refs) is None:
+        return None
     try:
         if kind == "py":
             obj = attr(where, name)
@@ -168,9 +170,14 @@ def show(target):
 
 
 def missing(cert):
-    """Print the API operations that the exported questions name but no drill verifies, so the answer can't show their code."""
+    """Print the API operations that the exported questions name but no drill verifies and uses in its code (the rule of App.codeIndex)."""
     content = drills(OFFLINE / f"content-{cert}.js")
-    verified = {m.group(3) for d in content["codeDrills"] for v in d["verify"] if (m := ENTRY.match(v)) and m.group(1) != "py"}
+    plain = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
+    verified = set()
+    for d in content["codeDrills"]:
+        words = {plain(w) for w in re.findall(r"[\w-]+", d["code"].replace("____", d["options"][d["answer"][0]]))}
+        entries = [ENTRY.match(v) for v in d["verify"]]
+        verified |= {m.group(3) for m in entries if m and m.group(1) != "py" and plain(m.group(3)) in words}
     named = {}
     for q in content["questions"]:
         text = " ".join([q["question"], *q["options"], *q.get("optionNotes", []), q["explanation"]])

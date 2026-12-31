@@ -14,7 +14,7 @@ All commands run in `simulation/tools/authoring/`. Write drills to `work/<cert>/
 2. Write the file.
 3. `uv run --no-project refs.py work/<cert>/code-<part>.js` (put `azure` before the file for Microsoft Learn refs) must report 0 broken. It also saves the ref pages that `doc:` checks read.
 4. `uv run codecheck.py work/<cert>/code-<part>.js` must print `0 failed checks`.
-5. After the import and export, `uv run codecheck.py --missing <cert>` lists the AWS operations that questions name but no drill verifies. An answer shows the code of each method it names, found through `verify`, so aim for 0.
+5. After the import and export, `uv run codecheck.py --missing <cert>` lists the AWS operations that questions name but no drill shows. An answer shows the code of each method it names: the method must be in the filled-in code and in an `api:` or `iam:` entry of `verify`, so aim for 0.
 
 ## Format
 ```
@@ -55,7 +55,7 @@ Each drill proves its right answer against the libraries, APIs and docs of today
 - `py:<module>:<Name.attr>`: the attribute exists, for example `py:sklearn.preprocessing:StandardScaler.transform`.
 - `py:<module>:<Callable>(<param>)`: the callable takes that parameter, for example `py:sagemaker.train:ModelTrainer(compute)`. Name the class that declares the parameter. `XGBClassifier` hides its parameters in `**kwargs`, so use `py:xgboost:XGBModel(early_stopping_rounds)`.
 - `api:<service>:<Operation>` or `api:<service>:<Operation>(<A.B>)`: a boto3 or CLI operation, and a member of its request, nested through lists. Use the botocore service name (`sagemaker`, `lambda`, `dynamodb`, `s3`, `glue`, `events`, `stepfunctions` ...) and the operation in PascalCase. A CLI flag such as `--instance-type` maps to its request member (`InstanceType`).
-- `iam:<service>:<Action>`: an IAM action that matches an API operation, for example `iam:sagemaker:CreateTrainingJob`.
+- `iam:<service>:<Action>`: an IAM action that matches an API operation or that a saved ref page names, for example `iam:sagemaker:CreateTrainingJob`.
 - `cfn:<Type>` or `cfn:<Type>(<A.B>)`: a CloudFormation resource type and a property, nested through objects and lists, for example `cfn:AWS::S3::Bucket(VersioningConfiguration.Status)`. SAM types (`AWS::Serverless::*`) check top-level properties only.
 - `doc:<text>`: the exact text appears in the saved page of one of the drill's refs. Use it where no API proves the answer: SQL functions, KQL operators, buildspec and appspec keys, ASL fields, Azure CLI flags, Bicep properties. The text must be specific (`--sku`, `ResultSelector`, `APPROX_COUNT_DISTINCT`), not a common word.
 
