@@ -12,8 +12,22 @@ CHIPS = ["Service model", "Scaling", "You pay for", "You manage"]
 # Start of the documentation links of each cloud; sources only name the rest of the path.
 DOCS = {"aws": "https://docs.aws.amazon.com/", "azure": "https://learn.microsoft.com/en-us/",
         "gcp": "https://docs.cloud.google.com/", "databricks": "https://docs.databricks.com/"}
+
+
+def link(docs, path):
+    """Address of a docs path. "github:en/x" means docs.github.com/en/x."""
+    return "https://docs.github.com/" + path.removeprefix("github:") if path.startswith("github:") else docs + path
+
+
 LEVEL = {"ai-business-strategist": ("Business", 10), "data-engineer-associate": ("Associate", 12), "security-specialty": ("Specialty", 14),
          "az-305": ("Expert", 14), "az-900": ("Fundamentals", 10), "az-104": ("Associate", 12),
+         "sc-900": ("Fundamentals", 10), "dp-900": ("Fundamentals", 10), "ai-901": ("Fundamentals", 10), "ab-731": ("Business", 10),
+         "az-140": ("Specialty", 14), "az-120": ("Specialty", 14), "dp-420": ("Associate", 12),
+         "sc-100": ("Expert", 14), "az-401": ("Expert", 14), "ai-500": ("Expert", 14),
+         "az-700": ("Associate", 12), "sc-300": ("Associate", 12), "sc-200": ("Associate", 12), "sc-500": ("Associate", 12),
+         "dp-300": ("Associate", 12), "dp-800": ("Associate", 12), "dp-700": ("Associate", 12), "dp-600": ("Associate", 12),
+         "pl-300": ("Associate", 12), "dp-750": ("Associate", 12), "ai-103": ("Associate", 12), "ai-200": ("Associate", 12),
+         "ai-300": ("Associate", 12),
          "gcp-cloud-digital-leader": ("Foundational", 10)}
 
 
@@ -68,7 +82,7 @@ def parse(path, cert):
             apply(p, key, rest.strip())
         except (ValueError, IndexError, KeyError) as e:
             raise SystemExit(f"{path}:{no}: {e!r}: {line[:90]}")
-    p["refs"] = [DOCS[cloud(cert)] + u for u in p["refs"]]
+    p["refs"] = [link(DOCS[cloud(cert)], u) for u in p["refs"]]
     ids = [f["id"] for f in p["flows"]]
     for s in p["scenes"]:
         s["flows"] = ids if s["flows"] == ["all"] else s["flows"]

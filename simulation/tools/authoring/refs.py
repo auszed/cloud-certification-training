@@ -2,7 +2,7 @@
 
 Usage: uv run --no-project refs.py <file.pj | file.lab | code.js>...  check the refs of projects, labs and code drills
        uv run --no-project refs.py glue/latest/dg/x.html ...      fetch pages by path
-       uv run --no-project refs.py azure <files or paths>...      the same for Microsoft Learn
+       uv run --no-project refs.py azure <files or paths>...      the same for Microsoft Learn; "github:en/x" means docs.github.com/en/x
        uv run --no-project refs.py gcp <files or paths>...        the same for Google Cloud (docs.cloud.google.com)
 """
 import re
@@ -19,6 +19,9 @@ DOCS = Path(__file__).parent / "docs"
 def markdown(path):
     """Address of a page's Markdown version, and the name of its saved copy."""
     page = path.split("#")[0]
+    if page.startswith("github:"):
+        page = page.removeprefix("github:")
+        return f"https://docs.github.com/api/article/body?pathname=/{page}", f"gh_{page.replace('/', '_')}.md"
     if CLOUD == "azure":
         return f"https://learn.microsoft.com/en-us/{page}?accept=text/markdown", f"az_{page.strip('/').replace('/', '_')}.md"
     if CLOUD == "gcp":
@@ -59,7 +62,9 @@ for a in args:
                 paths.update(line.split()[1:])
     elif a.endswith(".js"):  # code drills: the docs links in their refs
         site = {"azure": r"learn\.microsoft\.com/en-us", "gcp": r"docs\.cloud\.google\.com"}.get(CLOUD, r"docs\.aws\.amazon\.com")
-        paths.update(re.findall(rf'"https://{site}/([^"#?]+)', Path(a).read_text(encoding="utf-8")))
+        text = Path(a).read_text(encoding="utf-8")
+        paths.update(re.findall(rf'"https://{site}/([^"#?]+)', text))
+        paths.update("github:" + p for p in re.findall(r'"https://docs\.github\.com/([^"#?]+)', text))
     else:
         fetched.append(a)
 with ThreadPoolExecutor(2 if CLOUD == "azure" else 6) as pool:

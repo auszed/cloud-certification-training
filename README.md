@@ -49,7 +49,7 @@ flowchart LR
 | Cloud | Ready | Planned |
 |---|---|---|
 | AWS | 12 certifications, 10 microcredentials | |
-| Azure | 3 certifications | 23 certifications |
+| Azure | 26 certifications | |
 | Google Cloud | | 15 certifications |
 | Databricks | | 8 certifications |
 
@@ -96,13 +96,36 @@ AWS microcredentials are hands-on exams with no multiple-choice questions, so he
 </details>
 
 <details>
-<summary><b>Azure certifications</b>: 905 questions, 125 projects</summary>
+<summary><b>Azure certifications</b>: 7,645 questions, 844 projects</summary>
 
 | Certification | Questions | Projects |
 |---|---|---|
+| AI Transformation Leader (AB-731) | 156 | 20 |
 | Azure Fundamentals (AZ-900) | 277 | 32 |
+| Azure AI Fundamentals (AI-901) | 145 | 17 |
+| Azure Data Fundamentals (DP-900) | 150 | 22 |
+| Security, Compliance, and Identity Fundamentals (SC-900) | 232 | 30 |
 | Azure Administrator Associate (AZ-104) | 358, with 5 case studies | 50 |
+| Azure Network Engineer Associate (AZ-700) | 574, with 5 case studies | 57 |
+| Azure AI Cloud Developer Associate (AI-200) | 165, with 5 case studies | 17 |
+| Azure AI Apps and Agents Developer Associate (AI-103) | 286, with 5 case studies | 32 |
+| Machine Learning Operations Engineer Associate (AI-300) | 262, with 5 case studies | 26 |
+| Azure Database Administrator Associate (DP-300) | 406, with 5 case studies | 37 |
+| Azure Cosmos DB AI Developer Associate (DP-420) | 254, with 5 case studies | 26 |
+| Fabric Analytics Engineer Associate (DP-600) | 194, with 5 case studies | 25 |
+| Fabric Data Engineer Associate (DP-700) | 246, with 5 case studies | 27 |
+| Azure Databricks Data Engineer Associate (DP-750) | 338, with 5 case studies | 31 |
+| SQL AI Developer Associate (DP-800) | 322, with 5 case studies | 27 |
+| Power BI Data Analyst Associate (PL-300) | 342, with 5 case studies | 32 |
+| Security Operations Analyst Associate (SC-200) | 246, with 5 case studies | 31 |
+| Identity and Access Administrator Associate (SC-300) | 422, with 5 case studies | 45 |
+| Cloud and AI Security Engineer Associate (SC-500) | 378, with 5 case studies | 37 |
 | Azure Solutions Architect Expert (AZ-305) | 270, with 5 case studies | 43 |
+| Agentic DevOps Engineer Expert (AZ-401, beta) | 334, with 5 case studies | 35 |
+| Multi-Agent AI Solutions Expert (AI-500) | 250, with 5 case studies | 28 |
+| Cybersecurity Architect Expert (SC-100) | 354, with 5 case studies | 41 |
+| Azure for SAP Workloads Specialty (AZ-120) | 342, with 5 case studies | 33 |
+| Azure Virtual Desktop Specialty (AZ-140) | 342, with 5 case studies | 43 |
 
 </details>
 

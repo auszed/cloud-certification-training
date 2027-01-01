@@ -205,6 +205,8 @@ table.table th { color: var(--muted); font: 700 .72rem/1.4 var(--mono); text-tra
 .hint { border-left: 4px solid var(--warn); background: var(--warn-soft); padding: 8px 12px; margin: 10px 0; }
 .explain { border-left: 4px solid var(--mark); background: var(--surface2); padding: 10px 14px; margin: 12px 0; }
 .refs a { margin-right: 10px; font-size: .85rem; }
+/* Long AWS names and docs paths have no spaces, so let them break on phones */
+.refs a, .q-stem, .option, .explain, .card li, .amap-card { overflow-wrap: anywhere; }
 .verdict { font-weight: 700; display: flex; align-items: center; gap: 6px; margin: 12px 0 4px; }
 .verdict.ok { color: var(--ok); }
 .verdict.bad { color: var(--bad); }

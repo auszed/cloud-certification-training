@@ -1,6 +1,7 @@
 """Compile .pj sources, fix and check their layout in an isolated Chrome (no server), and write .js files beside them.
 
-Usage: uv run --no-project --with playwright build.py <cert> <file.pj>... [--shot scene]
+Usage: uv run --no-project --with playwright build.py <cert> <file.pj>... [--shot scene] [--fix]
+--fix moves callouts that the layout check rejects.
 """
 import json
 import sys
@@ -8,6 +9,7 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
+import callouts
 import pj
 from site_page import open_page
 
@@ -48,6 +50,8 @@ def main():
         i = args.index("--shot")
         shot = int(args[i + 1])
         del args[i:i + 2]
+    fix = "--fix" in args
+    args = [a for a in args if a != "--fix"]
     cert, files = args[0], args[1:]
     js = (Path(__file__).parent / "layout.js").read_text(encoding="utf-8")
     failed = 0
@@ -55,6 +59,8 @@ def main():
         page = open_page(pw, cert)
         ctx = context(cert, set(page.evaluate("Object.keys(App.productIcons)")))
         for f in files:
+            for line in callouts.move(page, js, Path(f), cert) if fix else []:
+                print(f"  {Path(f).stem} {line}")
             p = pj.parse(f, cert)
             problems = lint(p, ctx)
             if not validate.errors:

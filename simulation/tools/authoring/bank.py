@@ -112,7 +112,7 @@ class Source:
         self.out["q"][-1]["library"] = rest.split()
 
     def on_qr(self, rest):
-        self.out["q"][-1]["refs"] = [self.docs + u for u in rest.split()]
+        self.out["q"][-1]["refs"] = [pj.link(self.docs, u) for u in rest.split()]
 
 
 def read(path, prefix, docs):

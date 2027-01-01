@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["sagemaker", "six", "boto3", "scikit-learn", "xgboost", "pandas", "torch", "cfn-lint", "aws-sam-translator", "azure-identity", "azure-storage-blob", "azure-storage-file-datalake", "azure-keyvault-secrets", "azure-keyvault-keys", "azure-cosmos", "azure-monitor-query", "azure-servicebus", "azure-eventhub", "azure-mgmt-resource", "azure-mgmt-storage", "azure-mgmt-compute", "azure-mgmt-network", "azure-mgmt-sql", "azure-mgmt-monitor", "azure-mgmt-authorization", "azure-mgmt-recoveryservicesbackup", "azure-mgmt-cosmosdb", "azure-mgmt-keyvault"]  # sagemaker-core imports six without declaring it
+# dependencies = ["sagemaker", "six", "boto3", "scikit-learn", "xgboost", "pandas", "torch", "cfn-lint", "aws-sam-translator", "azure-identity", "azure-storage-blob", "azure-storage-file-datalake", "azure-keyvault-secrets", "azure-keyvault-keys", "azure-cosmos", "azure-monitor-query", "azure-servicebus", "azure-eventhub", "azure-mgmt-resource", "azure-mgmt-storage", "azure-mgmt-compute", "azure-mgmt-network", "azure-mgmt-sql", "azure-mgmt-monitor", "azure-mgmt-authorization", "azure-mgmt-recoveryservicesbackup", "azure-mgmt-cosmosdb", "azure-mgmt-keyvault", "azure-ai-projects", "azure-ai-contentunderstanding", "azure-ai-textanalytics", "azure-ai-contentsafety", "azure-cognitiveservices-speech", "azure-search-documents", "azure-monitor-ingestion", "openai", "agent-framework-core", "agent-framework-orchestrations", "langgraph"]  # sagemaker-core imports six without declaring it
 # ///
 """Prove that the right answer of every code drill exists in the current libraries, AWS APIs and templates.
 
@@ -102,6 +102,8 @@ def cfn_properties(rtype, path=""):
 def saved_page(url):
     """Saved Markdown copy of a docs page, named the way refs.py names it."""
     page = url.split("#")[0]
+    if "docs.github.com/" in page:
+        return DOCS / f"gh_{page.split('docs.github.com/')[1].strip('/').replace('/', '_')}.md"
     if "learn.microsoft.com/en-us/" in page:
         return DOCS / f"az_{page.split('/en-us/')[1].strip('/').replace('/', '_')}.md"
     path = page.split("docs.aws.amazon.com/")[-1].removesuffix(".html") + ".md"
@@ -109,11 +111,11 @@ def saved_page(url):
 
 
 def check_doc(text, refs):
-    pages = [saved_page(r) for r in refs if "docs.aws.amazon.com/" in r or "learn.microsoft.com/" in r]
+    pages = [saved_page(r) for r in refs if "docs.aws.amazon.com/" in r or "learn.microsoft.com/" in r or "docs.github.com/" in r]
     saved = [p for p in pages if p.exists()]
     if not saved:
         return "no saved docs page for the refs: run refs.py on the file first"
-    return None if any(text in p.read_text(encoding="utf-8") for p in saved) else "text not in the saved refs pages"
+    return None if any(text in p.read_text(encoding="utf-8").replace("\\_", "_") for p in saved) else "text not in the saved refs pages"
 
 
 def check(entry, refs=()):

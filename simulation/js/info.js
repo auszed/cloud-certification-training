@@ -55,12 +55,13 @@ App.formatCards = function () {
 
 App.domainWeights = function () {
   const h = App.h, prev = App.guide.domains.every(d => d.previousWeight != null);
+  const top = Math.max(...App.guide.domains.map(d => d.weight));
   return h('table', { class: 'table' },
     h('tr', null, h('th', null, 'Domain'), h('th', null, App.guide.code), h('th', { style: 'width:35%' }, ''), prev && h('th', null, App.guide.previousCode)),
     App.guide.domains.map(d => h('tr', null,
       h('td', null, h('span', { class: `badge d${d.id}` }, `D${d.id}`), ' ', d.name),
       h('td', null, h('strong', null, App.weightText(d))),
-      h('td', null, h('div', { class: 'bar' }, h('span', { style: `width:${d.weight * 3}%` }))),
+      h('td', null, h('div', { class: 'bar' }, h('span', { style: `width:${d.weight / top * 100}%` }))),
       prev && h('td', { class: 'muted' }, `${d.previousWeight}%`))));
 };
 
@@ -76,7 +77,7 @@ App.outline = function () {
       h('strong', null, `Task ${t.id}: ${t.name}`),
       h('table', { class: 'table' }, t.skills.map(s => h('tr', null,
         h('td', { style: 'width:60px' }, s.id),
-        h('td', null, s.text, ' ', s.new && h('span', { class: 'badge new' }, 'New')),
+        h('td', { style: 'overflow-wrap:anywhere' }, s.text, ' ', s.new && h('span', { class: 'badge new' }, 'New')),
         h('td', { class: 'small', style: 'width:110px' }, counts[s.id] ? h('a', { href: `#/practice/skill/${s.id}` }, `${counts[s.id]} questions`) : h('span', { class: 'muted' }, '0 questions')),
         h('td', { class: 'small num', style: 'width:110px' }, acc[s.id] ? `${App.pct(acc[s.id].c, acc[s.id].n)}% (${acc[s.id].c}/${acc[s.id].n})` : h('span', { class: 'muted' }, 'not practiced'))))))))));
 };
