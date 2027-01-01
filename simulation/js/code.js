@@ -193,10 +193,26 @@ App.methodServices = function (q, text, op, services) {
   return [named, shared, mentioned, names].find(list => list.length);
 };
 
+/** True if the text uses this name as code. A plain word such as `table` only counts as a call or in backticks of its own. */
+App.namesCode = (text, name) => new RegExp(/^[A-Z]?[a-z]+$/.test(name)
+  ? `(?<!\\w)${name}\\(|(?<!\`)\`\\.?${name}\`(?!\`)` : `(?<!\\w)${name}(?!\\w)`).test(text);
+
+/** Drills that list the functions and statements they show in `names`, for clouds without an API index: [{ops, drill}]. */
+App.codeByName = function (q, text) {
+  const best = new Map();
+  for (const d of App.codeDrills) {
+    for (const name of d.names || []) {
+      if (!App.namesCode(text, name)) continue;
+      if (!best.has(name) || (d.skill === q.skill && best.get(name).skill !== q.skill)) best.set(name, d);
+    }
+  }
+  return [...new Set(best.values())].map(drill => ({ ops: [...best.keys()].filter(n => best.get(n) === drill), drill }));
+};
+
 /** The best drill for each method named in a question: [{ops, drill}]. Methods with the same drill share one entry. */
 App.codeFor = function (q) {
   const text = [q.question, ...q.options, ...(q.optionNotes || []), q.explanation].join('\n');
-  const found = [];
+  const found = App.codeByName(q, text);
   for (const [op, services] of Object.entries(App.codeIndex())) {
     if (!App.namesMethod(text, op)) continue;
     const score = d => 2 * (App.plainName(d.options[d.answer[0]]) === App.plainName(op)) + (d.skill === q.skill);

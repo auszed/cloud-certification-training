@@ -61,6 +61,8 @@ Each drill proves its right answer against the libraries, APIs and docs of today
 
 Prefer `py:`, `api:` and `cfn:` when they fit; they prove more than `doc:`.
 
+Databricks drills: run `codecheck.py` with the packages named in its usage text. The optional list `names` holds the functions and statements that the code shows, for example `["MERGE INTO"]`. An answer that names one of them shows this drill.
+
 ## The blank
 - It is the name the component is known by: a method, class, parameter, CLI flag, template property, JSON or YAML key, IAM action, SQL function, or a value whose choice is the lesson (an instance type, a content type, a storage class). Never a variable name, a string you made up, or punctuation.
 - The 4 options are real names of the same library or service, or of a neighbouring one that a learner could confuse (DynamoDB `put_item` next to Feature Store `put_record`). Never invented names. Each must be plausible in the blank's place.

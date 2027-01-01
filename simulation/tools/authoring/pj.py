@@ -11,15 +11,20 @@ ROWS = {"a": 0, "b": -4.2, "c": 4.0}
 CHIPS = ["Service model", "Scaling", "You pay for", "You manage"]
 # Start of the documentation links of each cloud; sources only name the rest of the path.
 DOCS = {"aws": "https://docs.aws.amazon.com/", "azure": "https://learn.microsoft.com/en-us/",
-        "gcp": "https://docs.cloud.google.com/", "databricks": "https://docs.databricks.com/"}
+        "gcp": "https://docs.cloud.google.com/", "databricks": "https://docs.databricks.com/aws/en/"}
+# Other documentation sites, written as "github:en/x" or "spark:sql-programming-guide.html".
+SITES = {"github": "https://docs.github.com/", "spark": "https://spark.apache.org/docs/latest/", "mlflow": "https://mlflow.org/docs/latest/"}
 
 
 def link(docs, path):
-    """Address of a docs path. "github:en/x" means docs.github.com/en/x."""
-    return "https://docs.github.com/" + path.removeprefix("github:") if path.startswith("github:") else docs + path
+    """Address of a docs path, which may start with the name of another site."""
+    site, _, rest = path.partition(":")
+    return SITES[site] + rest if site in SITES else docs + path
 
 
-LEVEL = {"ai-business-strategist": ("Business", 10), "data-engineer-associate": ("Associate", 12), "security-specialty": ("Specialty", 14),
+LEVEL = {**{f"dbx-{c}-associate": ("Associate", 12) for c in ("data-engineer", "data-analyst", "apache-spark-developer", "machine-learning", "genai-engineer", "context-engineer")},
+         "dbx-data-engineer-professional": ("Professional", 14), "dbx-machine-learning-professional": ("Professional", 14),
+         "ai-business-strategist": ("Business", 10), "data-engineer-associate": ("Associate", 12), "security-specialty": ("Specialty", 14),
          "az-305": ("Expert", 14), "az-900": ("Fundamentals", 10), "az-104": ("Associate", 12),
          "sc-900": ("Fundamentals", 10), "dp-900": ("Fundamentals", 10), "ai-901": ("Fundamentals", 10), "ab-731": ("Business", 10),
          "az-140": ("Specialty", 14), "az-120": ("Specialty", 14), "dp-420": ("Associate", 12),

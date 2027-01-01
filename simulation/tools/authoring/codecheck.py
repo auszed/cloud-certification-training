@@ -10,6 +10,9 @@ Usage: uv run codecheck.py work/<cert>/code-*.js
        uv run codecheck.py --show cfn:AWS::Lambda::Function         list the properties of a resource type (add (A.B) to go deeper)
        uv run codecheck.py --missing <cert>                         list the API operations that questions name and no drill shows
 
+Databricks drills need their own packages, which don't fit beside the others:
+       uv run --no-project --with boto3,cfn-lint,pyspark,pandas,pyarrow,mlflow,scikit-learn,optuna,databricks-sdk python codecheck.py <files>
+
 Each drill has a `verify` list. One entry is one of:
   py:<module>:<Name.attr>            the attribute exists, for example py:sagemaker.train:ModelTrainer.train
   py:<module>:<Callable>(<param>)    the callable takes that parameter, for example py:sklearn.metrics:f1_score(average)
@@ -106,12 +109,15 @@ def saved_page(url):
         return DOCS / f"gh_{page.split('docs.github.com/')[1].strip('/').replace('/', '_')}.md"
     if "learn.microsoft.com/en-us/" in page:
         return DOCS / f"az_{page.split('/en-us/')[1].strip('/').replace('/', '_')}.md"
+    for site, name in (("docs.databricks.com/aws/en/", "dbx"), ("spark.apache.org/docs/latest/", "spark"), ("mlflow.org/docs/latest/", "mlflow")):
+        if site in page:
+            return DOCS / f"{name}_{page.split(site)[1].strip('/').replace('/', '_')}.md"
     path = page.split("docs.aws.amazon.com/")[-1].removesuffix(".html") + ".md"
     return DOCS / path.replace("/", "_")
 
 
 def check_doc(text, refs):
-    pages = [saved_page(r) for r in refs if "docs.aws.amazon.com/" in r or "learn.microsoft.com/" in r or "docs.github.com/" in r]
+    pages = [saved_page(r) for r in refs]
     saved = [p for p in pages if p.exists()]
     if not saved:
         return "no saved docs page for the refs: run refs.py on the file first"

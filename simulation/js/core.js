@@ -65,9 +65,10 @@ App.fill = function (el, ...kids) {
   return App.append(el, kids);
 };
 
-/** Text with `inline code` spans rendered as <code>. */
+/** Text with `inline code` rendered as <code>, and ```several lines of code``` as a block. */
 App.rich = function (text) {
-  return String(text).split('`').map((part, i) => (i % 2 ? App.h('code', null, part) : part));
+  const inline = t => t.split('`').map((part, i) => (i % 2 ? App.h('code', null, part) : part));
+  return String(text).split('```').flatMap((part, i) => (i % 2 ? App.h('span', { class: 'code-block' }, part) : inline(part)));
 };
 
 App.shuffle = function (arr) {
@@ -120,7 +121,10 @@ App.indexData = function () {
 
 App.domainName = id => App.guide.domains.find(d => d.id === Number(id)).name;
 
-App.snippet = (text, n) => (text.length > n ? text.slice(0, n - 1) + '...' : text);
+App.snippet = function (text, n) {
+  const plain = text.replace(/`+/g, m => (m.length > 2 ? ' ' : ''));
+  return plain.length > n ? plain.slice(0, n - 1) + '...' : plain;
+};
 
 /** Share of the exam: the official range such as "25-30%" where the provider publishes one. */
 App.weightText = d => d.range || `${d.weight}%`;

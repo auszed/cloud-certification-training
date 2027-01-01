@@ -22,7 +22,7 @@ KINDS = {"visual": "addVisuals", "library": "addLibrary", "lesson": "addLessons"
          "code": "addCodeDrills"}
 # Official documentation of each cloud; every fact links there.
 DOCS = {"aws": ("https://docs.aws.amazon.com/",), "azure": ("https://learn.microsoft.com/en-us/", "https://docs.github.com/en/"),
-        "gcp": ("https://docs.cloud.google.com/", "https://cloud.google.com/"), "databricks": ("https://docs.databricks.com/",)}
+        "gcp": ("https://docs.cloud.google.com/", "https://cloud.google.com/"), "databricks": ("https://docs.databricks.com/", "https://spark.apache.org/docs/latest/", "https://mlflow.org/docs/latest/")}
 # Question bank target per domain, by certification; certifications without targets only get the per-skill check.
 TARGETS = {"mla-c02": {1: 120, 2: 104, 3: 104, 4: 104}}
 GUIDE_FIELDS = ["exam", "code", "domains", "formats", "outOfScope"]
@@ -196,6 +196,10 @@ def check_code_drill(d, ctx):
             return err(where, f"missing {field}")
     if d["skill"] not in ctx["skills"]:
         err(where, f"unknown skill {d['skill']}")
+    filled = d["code"].replace("____", d["options"][d["answer"][0]])
+    for name in d.get("names", []):
+        if name not in filled:
+            err(where, f"name not in the code: {name}")
     if d["kind"] not in CODE_KINDS or d["lang"] not in CODE_LANGS:
         err(where, f"kind or lang invalid: {d['kind']}/{d['lang']}")
     if d["code"].count("____") != 1:

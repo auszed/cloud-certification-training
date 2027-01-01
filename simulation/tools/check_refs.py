@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent / "data"
 
 
-HOSTS = r"(?:docs\.)?aws\.amazon\.com|learn\.microsoft\.com|docs\.github\.com|(?:docs\.)?cloud\.google\.com|(?:docs|www)\.databricks\.com"
+HOSTS = r"(?:docs\.)?aws\.amazon\.com|learn\.microsoft\.com|docs\.github\.com|(?:docs\.)?cloud\.google\.com|(?:docs|www)\.databricks\.com|spark\.apache\.org|mlflow\.org"
 
 
 def links():

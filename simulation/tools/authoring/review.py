@@ -16,6 +16,7 @@ BAD = {"aws": r"Kendra|Q Business|Agents Classic|Clarify|Model Monitor|SageMaker
                  r"App Runner|Proton|OpsWorks|CodeStar\b|CloudTrail Lake|Audit Manager|Incident Manager|Change Manager|Application Discovery|Migration Hub|"
                  r"Snowball|App Mesh|Data Pipeline|message data protection|X-Ray SDK|Performance Insights|QuickSight|Schema Conversion Tool|Lookout|QLDB|"
                  r"Kinesis Data Firehose|Kinesis Data Analytics|Studio Classic|\b15 minutes|900 seconds",
+       "databricks": r"Delta Live Tables|\bDLT\b|APPLY CHANGES|Databricks Workflows|Asset Bundles?|Delta Sharing|Vector Search|Genie [Ss]paces?|Databricks Assistant|Lakehouse Monitoring|(?<!Unity )AI Gateway|Multi-Agent Supervisor|Databricks Repos|Data Intelligence Platform|[Ss]ingle user access|[Ss]hared access mode|SQL endpoint|Mosaic AI|DBFS mounts?|hive_metastore",
        "azure": r"Azure AD\b|Azure Active Directory|AD B2C|Cache for Redis|\(classic\)|Azure CDN|NSG flow log|Log Analytics agent|URL ping|SQL Data Sync|Synapse Link|"
                 r"Basic (Load Balancer|SKU|public IP)|[Uu]nmanaged disk|Blueprints|Data Box Heavy|Unified Catalog|Data Map\b|(?<!formerly )Azure Migrate|Azure Security Center|Contoso|Fabrikam|Litware|Northwind|Adventure ?Works|Tailwind"}
 AIB = re.compile(r"EC2|Lambda|VPC|CloudFront|\bRDS\b|\bS3\b|\bECS\b|\bEKS\b|CodePipeline|CloudFormation|\bKMS\b|IoT")

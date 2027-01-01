@@ -229,7 +229,9 @@ def s_validates(cv, t):
     caption(cv, t, 0, S["validates_captions"])
 
 
-PER_DOMAIN = 4.6
+def per_domain() -> float:
+    """Seconds for each domain: shorter if there are more than six."""
+    return 4.6 if len(S["domains"]) <= 6 else 3.4
 
 
 def s_domains(cv, t):
@@ -239,27 +241,31 @@ def s_domains(cv, t):
     row, dy, size = (110, 26, 24) if n <= 4 else (90, 26, 24) if n == 5 else (78, 22, 22)
     bar_y = dy + 38 if n <= 5 else dy + 30
     title(cv, t, S["domains_title"], "Share of scored content per domain")
-    active = min(n - 1, int(max(0, t - 3) / PER_DOMAIN))
+    if n > 6:
+        row, dy, size, bar_y = 460 // n, 0, 19, 27
+    bar_h = 18 if n <= 6 else 12
+    active = min(n - 1, int(max(0, t - 3) / per_domain()))
     for i, (name, weight, _) in enumerate(domains):
         y = 170 + i * row
         p = prog(t, 0.6 + i * 0.35, 1.0)
         hi = t > 3 and i == active
-        cv.text((100, y), f"DOMAIN {i + 1}", mono(18), "accent" if hi else "muted", p)
+        if n <= 6:
+            cv.text((100, y), f"DOMAIN {i + 1}", mono(18), "accent" if hi else "muted", p)
         cv.text((100, y + dy), name, bold(size), "text", p)
-        cv.rect((100, y + bar_y, 100 + 520, y + bar_y + 18), "surface2")
+        cv.rect((100, y + bar_y, 100 + 520, y + bar_y + bar_h), "surface2")
         bar = int(520 * weight / top * p)
         for x in range(100, 100 + bar, 10):
-            cv.rect((x, y + bar_y, min(x + 7, 100 + bar), y + bar_y + 18), "accent" if hi or t <= 3 else "line")
-        cv.text((640, y + bar_y + 9), ranges[i] if "ranges" in S else f"{round(weight * p)}%", mono(26), "text", p, anchor="lm")
+            cv.rect((x, y + bar_y, min(x + 7, 100 + bar), y + bar_y + bar_h), "accent" if hi or t <= 3 else "line")
+        cv.text((640, y + bar_y + bar_h // 2), ranges[i] if "ranges" in S else f"{round(weight * p)}%", mono(26 if n <= 6 else 20), "text", p, anchor="lm")
     if t > 3:
         name, weight, tasks = domains[active]
-        p = prog(t, 3 + active * PER_DOMAIN, 0.4)
+        p = prog(t, 3 + active * per_domain(), 0.4)
         cv.panel((760, 170, 1180, 590), "surface", "accent")
         cv.text((790, 200), f"DOMAIN {active + 1}  -  {ranges[active]}", mono(20), "accent", p)
         y = cv.para((790, 240), name, bold(28), 360, "text", p)
         y += 16
         for j, task in enumerate(tasks):
-            q = prog(t, 3.3 + active * PER_DOMAIN + j * 0.3, 0.4)
+            q = prog(t, 3.3 + active * per_domain() + j * 0.3, 0.4)
             cv.rect((790, y + 10, 802, y + 22), "accent", q)
             y = cv.para((820, y), task, sans(23), 330, "text", q) + 18
     caption(cv, t, 0, S["domains_captions"])
@@ -299,7 +305,7 @@ def s_format(cv, t):
     cv.text((100, 420), S.get("questions_label", f"{q} QUESTIONS"), mono(30), "text", prog(t, 2.6, 0.5))
     cv.text((100, 462), S.get("questions_sub") or f"{S['scored']} scored + {u} unscored (not identified)", sans(24), "muted", prog(t, 4, 0.5))
     cv.text((100, 510), S["minutes_label"], mono(30), "text", prog(t, 5, 0.5))
-    types = [("MULTIPLE CHOICE", "1 correct of 4 options", 4, {1}), ("MULTIPLE RESPONSE", "2+ correct of 5+ options; select all of them", 5, {0, 3})]
+    types = [("MULTIPLE CHOICE", "1 correct of 4 options", 4, {1}), ("MULTIPLE RESPONSE", "2+ correct of 5+ options; select all of them", 5, {0, 3})][:S.get("types", 2)]
     for i, (head, body, n, good) in enumerate(types):
         p = prog(t, 6.5 + i * 1.5, 0.5)
         if p <= 0:
@@ -312,10 +318,10 @@ def s_format(cv, t):
         for k in range(n):
             lit = k in good and t > 7.3 + i * 1.5
             cv.rect((x + 24 + k * 60, y + 100, x + 70 + k * 60, y + 136), "ok" if lit else "surface2")
-    cv.text((935, 600), "No penalty for guessing: answer every question.", sans(23), "warn", prog(t, 11, 0.6), anchor="mm")
+    cv.text((935, 600), S.get("answer_note", "No penalty for guessing: answer every question."), sans(23), "warn", prog(t, 11, 0.6), anchor="mm")
     caption(cv, t, 16, [(0.5, S.get("questions_caption") or f"{q} questions. {u} of them are unscored and you cannot tell which."),
                         (6.5, S.get("types_caption", "Two question types: multiple choice and multiple response.")),
-                        (11, "Unanswered questions count as wrong, so never leave one blank.")])
+                        (11, S.get("answer_caption", "Unanswered questions count as wrong, so never leave one blank."))])
 
 
 def s_score(cv, t):
@@ -346,6 +352,27 @@ def s_score(cv, t):
             cv.panel((760, 200 + i * 125, 1180, 300 + i * 125), "surface", "line", 6)
             cv.para((785, 222 + i * 125), n, sans(24), 375, "text", p)
     caption(cv, t, 12, [(0.5, f"Your result is a scaled score between {low} and 1,000."), (5, f"Score {passing} or more overall and you pass.")])
+
+
+def s_target(cv, t):
+    """Scoring without a published pass mark: a bar in percent with this simulator's own target."""
+    title(cv, t, "SCORING", S["score_sub"])
+    goal = S["target"]
+    done = lerp(0, goal, prog(t, 1, 3.5))
+    for k in range(50):
+        x = 140 + k * 20
+        cv.rect((x, 260, x + 15, 330), ("ok" if done >= goal - 0.5 else "accent") if k * 2 < done else "surface2")
+    x = 140 + goal * 10
+    cv.rect((x - 3, 240, x + 1, 350), "warn", prog(t, 3, 0.5))
+    cv.text((x, 218), f"OUR TARGET {goal}%", mono(22), "warn", prog(t, 3, 0.5), anchor="mm")
+    cv.text((140, 368), "0%", mono(20), "muted", anchor="mm")
+    cv.text((1135, 368), "100%", mono(20), "muted", anchor="mm")
+    for i, n in enumerate(S["score_notes"]):
+        p = prog(t, 5 + i * 1.2, 0.5)
+        if p > 0:
+            cv.panel((100 + i * 365, 420, 430 + i * 365, 560), "surface", "line", 6)
+            cv.para((122 + i * 365, 442), n, sans(23), 290, "text", p)
+    caption(cv, t, 12, S["score_captions"])
 
 
 def s_dates(cv, t):
@@ -401,10 +428,10 @@ def use(slug: str):
     S.update(SPECS[slug])
     paint(S.get("cloud", "aws"))
     validates = round(0.8 + STEP * len(S["validates"]) + 2.5)
-    domains = round(3 + PER_DOMAIN * len(S["domains"]) + 0.6)
+    domains = round(3 + per_domain() * len(S["domains"]) + 0.6)
     SCENES = [(s_intro, 10), (s_who, 13), (s_validates, validates), (s_domains, domains)]
     SCENES += [(s_new, 14)] if S.get("new") else []
-    SCENES += [(s_format, 16), (s_score, 12), (s_dates, 11), (s_outro, 9)]
+    SCENES += [(s_format, 16), (s_target if "target" in S else s_score, 12), (s_dates, 11), (s_outro, 9)]
     TOTAL = sum(d for _, d in SCENES)
 
 
@@ -446,7 +473,7 @@ def scene_start(fn) -> float:
 def audio_cues() -> dict[str, list[float]]:
     """Sound effect times: a blip per scene change, a coin when the gauge reaches the pass mark, a chime on PRESS START."""
     return {"scene": [scene_start(fn) for fn, _ in SCENES[1:]],
-            "coin": [scene_start(s_score) + 4.2], "start": [scene_start(s_outro) + 3.5]}
+            "coin": [scene_start(s_target if "target" in S else s_score) + 4.2], "start": [scene_start(s_outro) + 3.5]}
 
 
 def render_frames(path: Path):

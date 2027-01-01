@@ -70,7 +70,7 @@ dbx-volume | Unity Catalog volume | Storage
 .##########.
 ............
 
-dbx-delta-sharing | Delta Sharing | Governance
+dbx-delta-sharing | OpenSharing | Governance
 .........##.
 ........####
 ......##.##.
@@ -126,7 +126,7 @@ dbx-git-folder | Git folder | Development
 .##########.
 ............
 
-dbx-bundle | Asset bundle | Development
+dbx-bundle | Automation Bundle | Development
 .....##.....
 ...##..##...
 .##......##.
@@ -322,7 +322,7 @@ dbx-dashboard | AI/BI dashboard | Analytics
 ............
 ............
 
-dbx-genie | AI/BI Genie | Analytics
+dbx-genie | Genie Agents | Analytics
 .##########.
 #..........#
 #..#....#..#
@@ -378,7 +378,7 @@ dbx-feature-store | Feature Store | AI and machine learning
 ............
 ............
 
-dbx-vector-search | Vector Search | AI and machine learning
+dbx-vector-search | AI Search | AI and machine learning
 ..#.....#...
 .###........
 ..#..####...
@@ -406,7 +406,7 @@ dbx-agent | Agent Bricks agent | AI and machine learning
 ...#....#...
 ..##....##..
 
-dbx-ai-gateway | AI Gateway | AI and machine learning
+dbx-ai-gateway | Unity Gateway | AI and machine learning
 ............
 .##########.
 ##........##
@@ -432,4 +432,130 @@ dbx-secrets | Secret scope | Governance
 .#....#...#.
 .#........#.
 .##########.
+............
+
+dbx-view | View | Analytics
+............
+############
+#..........#
+#.########.#
+#..........#
+#...####...#
+#..#.##.#..#
+#..#.##.#..#
+#...####...#
+#..........#
+############
+............
+
+dbx-metric-view | Metric view | Analytics
+............
+############
+#..........#
+#.......##.#
+#.......##.#
+#....##.##.#
+#....##.##.#
+#.##.##.##.#
+#.##.##.##.#
+#..........#
+############
+............
+
+dbx-alert | Alert | Analytics
+.....##.....
+....####....
+...######...
+..########..
+..########..
+..########..
+..########..
+.##########.
+############
+............
+....####....
+.....##.....
+
+dbx-federation | Lakehouse Federation | Data engineering
+.####..####.
+.#..#..#..#.
+.####..####.
+...#....#...
+...######...
+.....##.....
+.....##.....
+..########..
+..#......#..
+..########..
+..#......#..
+..########..
+
+dbx-clean-room | Clean room | Governance
+############
+#..........#
+#.##....##.#
+#.##....##.#
+#..........#
+#...####...#
+#...#..#...#
+#...####...#
+#...####...#
+#..........#
+#..........#
+############
+
+dbx-data-profiling | Data profiling | Governance
+............
+#...........
+#.......#...
+#......#.#..
+#..#..#...#.
+#.#.##.....#
+##..........
+#...........
+#.#.#.#.#.#.
+#...........
+############
+............
+
+dbx-genie-code | Genie Code | Development
+............
+...#....#...
+..#......#..
+.#...##...#.
+#....##....#
+#..######..#
+#....##....#
+.#...##...#.
+..#......#..
+...#....#...
+............
+............
+
+dbx-mcp | MCP server | AI and machine learning
+...#....#...
+...#....#...
+...#....#...
+.##########.
+.##########.
+.##########.
+..########..
+...######...
+.....##.....
+.....##.....
+.....######.
+............
+
+dbx-prompt | Prompt Registry | AI and machine learning
+############
+#..........#
+#.#........#
+#..#.......#
+#...#......#
+#..#.......#
+#.#..#####.#
+#..........#
+############
+...##.......
+..##........
 ............

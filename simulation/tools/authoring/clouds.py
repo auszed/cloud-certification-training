@@ -151,6 +151,7 @@ def release(cid):
     rows = [json.loads(j) for (j,) in pj.db().execute("SELECT json FROM certifications ORDER BY pos")]
     row = next(r for r in rows if r["id"] == cid)
     media = {"video": f"video/{cid}-explainer.mp4", "poster": f"video/{cid}-explainer.jpg"}
+    row.setdefault("code", json.loads(pj.db().execute("SELECT json FROM guides WHERE cert=?", (cid,)).fetchone()[0])["code"])
     assert row["code"] and all((pj.SITE / f).is_file() for f in media.values()), media
     row.update(status="ready", **media)
     load("", "certifications", "addCertifications", rows)

@@ -4,7 +4,9 @@ Usage: uv run --no-project refs.py <file.pj | file.lab | code.js>...  check the 
        uv run --no-project refs.py glue/latest/dg/x.html ...      fetch pages by path
        uv run --no-project refs.py azure <files or paths>...      the same for Microsoft Learn; "github:en/x" means docs.github.com/en/x
        uv run --no-project refs.py gcp <files or paths>...        the same for Google Cloud (docs.cloud.google.com)
+       uv run --no-project refs.py databricks <files or paths>... the same for Databricks; "spark:x.html" and "mlflow:x" mean the Spark and MLflow docs
 """
+import html
 import re
 import sys
 import time
@@ -22,6 +24,12 @@ def markdown(path):
     if page.startswith("github:"):
         page = page.removeprefix("github:")
         return f"https://docs.github.com/api/article/body?pathname=/{page}", f"gh_{page.replace('/', '_')}.md"
+    if page.startswith("spark:"):  # HTML only
+        return f"https://spark.apache.org/docs/latest/{page[6:]}", f"spark_{page[6:].strip('/').replace('/', '_')}.md"
+    if page.startswith("mlflow:"):
+        return f"https://mlflow.org/docs/latest/{page[7:].strip('/')}.md", f"mlflow_{page[7:].strip('/').replace('/', '_')}.md"
+    if CLOUD == "databricks":
+        return f"https://docs.databricks.com/aws/en/{page.strip('/')}.md", f"dbx_{page.strip('/').replace('/', '_')}.md"
     if CLOUD == "azure":
         return f"https://learn.microsoft.com/en-us/{page}?accept=text/markdown", f"az_{page.strip('/').replace('/', '_')}.md"
     if CLOUD == "gcp":
@@ -39,6 +47,8 @@ def fetch(path, tries=8):
     try:
         with urllib.request.urlopen(req, timeout=30) as resp:
             body = resp.read()
+            if path.startswith("spark:"):
+                body = re.sub(r"\n\s*\n+", "\n\n", html.unescape(re.sub(r"(?s)<(script|style|nav).*?</\1>|<[^>]+>", "", body.decode("utf-8")))).encode("utf-8")
             if body.lstrip()[:5].lower() == b"<!doc":
                 return path, "no such page", ""
             (DOCS / name).write_bytes(body)
@@ -53,7 +63,7 @@ def fetch(path, tries=8):
 
 
 args = sys.argv[1:]
-CLOUD = args.pop(0) if args[0] in ("azure", "gcp") else "aws"
+CLOUD = args.pop(0) if args[0] in ("azure", "gcp", "databricks") else "aws"
 paths, fetched = set(), []
 for a in args:
     if a.endswith((".pj", ".lab", ".bank")):
@@ -61,10 +71,11 @@ for a in args:
             if line.startswith(("r ", "qr ", "doc ")):
                 paths.update(line.split()[1:])
     elif a.endswith(".js"):  # code drills: the docs links in their refs
-        site = {"azure": r"learn\.microsoft\.com/en-us", "gcp": r"docs\.cloud\.google\.com"}.get(CLOUD, r"docs\.aws\.amazon\.com")
+        site = {"azure": r"learn\.microsoft\.com/en-us", "gcp": r"docs\.cloud\.google\.com", "databricks": r"docs\.databricks\.com/aws/en"}.get(CLOUD, r"docs\.aws\.amazon\.com")
         text = Path(a).read_text(encoding="utf-8")
         paths.update(re.findall(rf'"https://{site}/([^"#?]+)', text))
-        paths.update("github:" + p for p in re.findall(r'"https://docs\.github\.com/([^"#?]+)', text))
+        for name, other in (("github", r"docs\.github\.com"), ("spark", r"spark\.apache\.org/docs/latest"), ("mlflow", r"mlflow\.org/docs/latest")):
+            paths.update(f"{name}:{p}" for p in re.findall(rf'"https://{other}/([^"#?]+)', text))
     else:
         fetched.append(a)
 with ThreadPoolExecutor(2 if CLOUD == "azure" else 6) as pool:

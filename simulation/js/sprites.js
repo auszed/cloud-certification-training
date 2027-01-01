@@ -235,7 +235,7 @@ App.sprite = function (name, size = 32, domain) {
 };
 
 /** Sprite name for each exam domain. */
-App.DOMAIN_SPRITES = { 1: 'data', 2: 'model', 3: 'deploy', 4: 'shield', 5: 'lock', 6: 'gear' };
+App.DOMAIN_SPRITES = { 1: 'data', 2: 'model', 3: 'deploy', 4: 'shield', 5: 'lock', 6: 'gear', 7: 'lakehouse', 8: 'tower', 9: 'planet' };
 
 /** 9x9 pixel icons ('#' lit), drawn at 2x in the current text color. */
 App.icons = {

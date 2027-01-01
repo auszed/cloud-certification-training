@@ -51,7 +51,7 @@ flowchart LR
 | AWS | 12 certifications, 10 microcredentials | |
 | Azure | 26 certifications | |
 | Google Cloud | | 15 certifications |
-| Databricks | | 8 certifications |
+| Databricks | 8 certifications | |
 
 Code drills are ready for every credential in this table.
 
@@ -126,6 +126,22 @@ AWS microcredentials are hands-on exams with no multiple-choice questions, so he
 | Cybersecurity Architect Expert (SC-100) | 354, with 5 case studies | 41 |
 | Azure for SAP Workloads Specialty (AZ-120) | 342, with 5 case studies | 33 |
 | Azure Virtual Desktop Specialty (AZ-140) | 342, with 5 case studies | 43 |
+
+</details>
+
+<details>
+<summary><b>Databricks certifications</b>: 1,454 questions, 187 projects</summary>
+
+| Certification | Questions | Projects |
+|---|---|---|
+| Databricks Certified Data Engineer Associate | 181 | 24 |
+| Databricks Certified Data Engineer Professional | 185 | 30 |
+| Databricks Certified Data Analyst Associate | 180 | 21 |
+| Databricks Certified Associate Developer for Apache Spark | 181 | 19 |
+| Databricks Certified Machine Learning Associate | 182 | 23 |
+| Databricks Certified Machine Learning Professional | 180 | 22 |
+| Databricks Certified Generative AI Engineer Associate | 185 | 25 |
+| Databricks Certified Context Engineer Associate | 180 | 23 |
 
 </details>
 

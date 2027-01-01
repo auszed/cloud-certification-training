@@ -49,6 +49,7 @@ class Source:
         self.out["lib"][-1]["related"] = rest.split()
 
     def on_doc(self, rest):
+        assert " " not in rest, f"one link only: {rest}"
         self.out["lib"][-1]["docs"] = self.docs + rest
 
     def on_vis(self, rest):
@@ -99,6 +100,13 @@ class Source:
         q["visual"]["map"].append(None if col == "-" else col)
         q["type"] = "multi" if len(q["answer"]) > 1 else "single"
 
+    def code(self, line):
+        """A line that starts with ">" is code under the question or option above it."""
+        q = self.out["q"][-1]
+        group, at = (q["options"], -1) if q["options"] else (q, "question")
+        text = group[at]
+        group[at] = f"{text[:-3]}\n{line}```" if text.endswith("```") else f"{text}```{line}```"
+
     def on_right(self, rest):
         self.on_a(rest, right=True)
 
@@ -119,6 +127,9 @@ def read(path, prefix, docs):
     src = Source(prefix, docs)
     for no, raw in enumerate(Path(path).read_text(encoding="utf-8").splitlines(), 1):
         if not raw.strip() or raw.startswith("#"):
+            continue
+        if raw.startswith(">"):
+            src.code(raw[2:].rstrip())
             continue
         key, _, rest = raw.partition(" ")
         try:

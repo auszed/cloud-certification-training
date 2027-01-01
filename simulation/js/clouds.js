@@ -33,6 +33,7 @@ App.clouds = [
     levels: ['Associate', 'Professional'],
     steps: { professional: 'Professional' },
     nameParts: /^Databricks Certified | (Associate|Professional)$/g,
+    report: 'Here a domain "Meets competencies" at 70% or more, which is our own limit.',
     docs: 'https://docs.databricks.com/aws/en/', training: 'Databricks Academy', practice: 'answer the sample questions in the official exam guide',
   },
 ];

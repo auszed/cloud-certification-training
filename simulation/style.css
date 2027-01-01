@@ -9,7 +9,7 @@
   --border: #d6cdb8; --line: #1e1c2b; --shade: #d9cfb8; --dot: #e5dfcf;
   --accent: #3d3fc8; --accent-soft: #e5e4fa; --pop: #3d3fc8; --on-pop: #ffffff; --mark: #3d3fc8; --mark-soft: #e5e4fa; --on-fill: #ffffff;
   --ok: #17703a; --ok-soft: #dcefdd; --bad: #be2f2a; --bad-soft: #f9e1dd; --warn: #8f5400; --warn-soft: #f7e7c8;
-  --d1: #257de0; --d2: #f47230; --d3: #00b894; --d4: #f2a600; --d5: #c2409a; --d6: #8a5a2b;
+  --d1: #257de0; --d2: #f47230; --d3: #00b894; --d4: #f2a600; --d5: #c2409a; --d6: #8a5a2b; --d7: #6a4fd0; --d8: #6b8420; --d9: #5f7285;
   --hud: #13121d; --hud2: #262439; --hud-text: #ece9f6; --hud-muted: #a6a2bd; --hud-accent: #9094ff; --hud-warn: #f0b04a;
   --mono: ui-monospace, "Cascadia Mono", "Cascadia Code", Consolas, "SF Mono", Menlo, monospace;
   /* Notched pixel outline: four hard shadows, then a drop shadow is added per component. */
@@ -22,7 +22,7 @@
     --border: #34314a; --line: #6a6492; --shade: #08070e; --dot: #1b1a29;
     --accent: #9094ff; --accent-soft: #2a2858; --pop: #9094ff; --on-pop: #13121d; --mark: #9094ff; --mark-soft: #2a2858; --on-fill: #13121d;
     --ok: #57c98a; --ok-soft: #16301f; --bad: #ff8076; --bad-soft: #3b1d1f; --warn: #f0b04a; --warn-soft: #372913;
-    --d1: #338ced; --d2: #e76624; --d3: #00a888; --d4: #d28e05; --d5: #e070b8; --d6: #c4905c;
+    --d1: #338ced; --d2: #e76624; --d3: #00a888; --d4: #d28e05; --d5: #e070b8; --d6: #c4905c; --d7: #9c86f0; --d8: #a3bb55; --d9: #93a8bb;
     --hud: #08070e; --hud2: #1c1b2a;
   }
 }
@@ -156,7 +156,8 @@ label.inline { display: inline-flex; align-items: center; gap: 6px; }
 .badge.ok { color: var(--ok); border-color: var(--ok); background: var(--ok-soft); }
 .badge.bad { color: var(--bad); border-color: var(--bad); background: var(--bad-soft); }
 .badge.d1 { --dc: var(--d1); } .badge.d2 { --dc: var(--d2); } .badge.d3 { --dc: var(--d3); } .badge.d4 { --dc: var(--d4); } .badge.d5 { --dc: var(--d5); } .badge.d6 { --dc: var(--d6); }
-.badge.d1, .badge.d2, .badge.d3, .badge.d4, .badge.d5 { color: var(--text); border-color: var(--dc); box-shadow: inset 6px 0 0 var(--dc); padding-left: 12px; }
+.badge.d7 { --dc: var(--d7); } .badge.d8 { --dc: var(--d8); } .badge.d9 { --dc: var(--d9); }
+.badge.d1, .badge.d2, .badge.d3, .badge.d4, .badge.d5, .badge.d6, .badge.d7, .badge.d8, .badge.d9 { color: var(--text); border-color: var(--dc); box-shadow: inset 6px 0 0 var(--dc); padding-left: 12px; }
 .alert { padding: 10px 14px; border: 2px solid var(--border); background: var(--surface2); margin: 10px 0; }
 .alert.ok { border-color: var(--ok); background: var(--ok-soft); }
 .alert.bad { border-color: var(--bad); background: var(--bad-soft); }
@@ -206,7 +207,10 @@ table.table th { color: var(--muted); font: 700 .72rem/1.4 var(--mono); text-tra
 .explain { border-left: 4px solid var(--mark); background: var(--surface2); padding: 10px 14px; margin: 12px 0; }
 .refs a { margin-right: 10px; font-size: .85rem; }
 /* Long AWS names and docs paths have no spaces, so let them break on phones */
-.refs a, .q-stem, .option, .explain, .card li, .amap-card { overflow-wrap: anywhere; }
+.refs a, .q-stem, .option, .explain, .card li, details.card > summary, .amap-card { overflow-wrap: anywhere; }
+/* Code inside questions and options: keeps its lines and scrolls inside its own box */
+.code-block { display: block; margin: 8px 0 2px; padding: 8px 10px; background: var(--surface2); font: .82rem/1.5 var(--mono); white-space: pre; overflow-x: auto; overflow-wrap: normal; }
+.option > span:last-child, .amap-card > div { min-width: 0; }
 .verdict { font-weight: 700; display: flex; align-items: center; gap: 6px; margin: 12px 0 4px; }
 .verdict.ok { color: var(--ok); }
 .verdict.bad { color: var(--bad); }

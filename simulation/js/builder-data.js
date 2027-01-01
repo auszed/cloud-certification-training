@@ -335,4 +335,13 @@ App.builderDesc = {
   "dbx-agent": "An AI agent built and tuned on your data with Agent Bricks.",
   "dbx-ai-gateway": "Governs and monitors access to AI models and endpoints.",
   "dbx-secrets": "Stores credentials for use in notebooks and jobs.",
+  "dbx-view": "A saved query that people read like a table, without a copy of the data.",
+  "dbx-metric-view": "Defines business metrics once in Unity Catalog, so every tool calculates them the same way.",
+  "dbx-alert": "Runs a query on a schedule and notifies people when a condition is met.",
+  "dbx-federation": "Queries data in other database systems without moving it first.",
+  "dbx-clean-room": "A protected place where several parties analyze shared data without seeing each other's raw data.",
+  "dbx-data-profiling": "Calculates statistics and drift of a table over time.",
+  "dbx-genie-code": "AI assistant that writes, explains and fixes code in notebooks and the SQL editor.",
+  "dbx-mcp": "Gives AI agents tools and data through the Model Context Protocol.",
+  "dbx-prompt": "Stores prompts with versions and aliases.",
 };

@@ -34,7 +34,7 @@ cs     section title                                  the sections are tabs: Ove
 ct     paragraph       ci   bullet                    of the section above
 skill  ...  q ...                                     its 4-6 questions, each with its own skill line
 ```
-No `|` inside texts. `inline code` in backticks.
+No `|` inside texts. `inline code` in backticks. Lines that start with `> ` are a code block under the question or option above them; `|` is allowed there.
 
 ## Questions
 - Single: 4 options, 1 right. Multiple response: 5 options, 2 right (or 6 and 3), and the text ends with "(Select TWO.)" or "(Select THREE.)". About 1 in 5 is multiple response.

@@ -1,5 +1,6 @@
 """Texts of each certification's explainer video, keyed by URL slug. Facts come from the official exam guides."""
 from video_azure import AZURE
+from video_databricks import DATABRICKS
 
 
 SPECS = {
@@ -702,4 +703,4 @@ SPECS = {
         "projects": "32 Azure stories, told scene by scene",
         "learn": "Exam facts, service pages, and diagrams",
     },
-} | AZURE
+} | AZURE | DATABRICKS
